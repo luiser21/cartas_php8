@@ -1,0 +1,3524 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Módulo de Gestión",
+        "description": "Documentación de los servicios del API REST de Módulo de Gestión\n\n <b>Para tener en cuenta:</b>\n\n 1. Todos los servicios en su cabecera solicitarán un método de autorización que será de tipo <b>API Key</b>. Cada aplicación debe utilizar el token asignado y es responsabilidad de cada aplicación garantizar que solo será usado entre aplicaciones y no se usará para pruebas, ni para otros fines, en caso de auditoria y/o seguimiento cada uno será responsable de las peticiones que se realice con dicho token.\n\n 2. En la petición de cada servicio se solicitará el parámetro <b>userId</b> de tipo numérico que será la identificación del usuario que se encuentra realizando la transacción en cada aplicación, es decir, es la identificación del usuario logueado en Módulo de Gestión, esto con fines de auditoria y seguimiento.\n\n 3. Para aplicaciones externas que no usen la base de datos <b>GESTION</b>, deberán gestionar con control de accesos un usuario de aplicación, genérico y único en Módulo de Gestión",
+        "version": "1.3"
+    },
+    "servers": [
+        {
+            "url": "http://{ambiente}/Api/index.php",
+            "description": "Dirección básica del Api",
+            "variables": {
+                "ambiente": {
+                    "enum": [
+                        "10.244.143.67:8000"
+                    ],
+                    "default": "10.244.143.67:8000"
+                }
+            }
+        }
+    ],
+    "security": [
+        {
+            "ApiKeyAuth":[]
+        }
+    ],
+    "paths": {
+        "/RSWorkOrder/GetAccountInfoWorkOrder/{account}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetAccountInfoWorkOrder",
+                "description": "Servicio para obtener toda la información de las últimas siete (7) ordenes de trabajo y/o llamadas de servicio asociadas al número de cuenta del suscriptor.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 1 Segundo\n\n<b>Para tener en cuenta:</b>\n\n 1. Se visualizará las ordenes de trabajo ó llamadas de servicio en orden descendente de acuerdo a la fecha asigna para el día de la agenda.\n 2. En cada orden de trabajo o llamada de servicio se detalla toda la información de la agenda programada inlcuido su estado y el tipo de agendamiento realizado.\n 3. Se muestra el estado de la configuración de atención inmediata, de acuerdo su tipo de trabajoy ciudad, será (A) activo para cuando dicha configuración este habilitada, de lo contrario será (I) inactivo. \n\n <b>Canales Autorizados:</b>\n 1. Capa Media (ESB) (5)\n 2. WhatsApp 2020 (6)\n 3. My Claro App (7)",
+                "operationId": "GetAccountInfo",
+                "parameters": [
+                    {
+                        "name": "account",
+                        "in": "path",
+                        "description": "Número de Cuenta",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 305565806
+                        },
+                        "example": 305565806
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "security": [
+                    {"ApiKeyAuth":[]}
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AccountInfoResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetTypesInfoWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetTypesInfoWorkOrder",
+                "description": "Permite la visualización del simulador y su definición de tipo y subtipo para una orden o llamada de servicio especificada",
+                "operationId": "GetTypesInfo",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "simulator",
+                        "in": "query",
+                        "description": "Bandera para simulación",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "true"
+                        },
+                        "example": "true"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AccessAIResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetRestrictionsWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetRestrictionsWorkOrder",
+                "description": "Servicio para obtener las parametrizaciones configuradas en Módulo de Gestión en la opción de <b>“Restricciones Tipo de Trabajo”</b>, de manera que sean aplicadas en cada acción (agendar, reagendar, cancelar, anular) que se desee realizar con las ordenes de trabajo y llamadas de servicio.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 9 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Cuando el tipo de restricción es <b>“Warning”</b>, la aplicación front deberá mostrar un mensaje de confirmación de manera que el usuario decida si desea continuar con el proceso.\n 2. Cuando el tipo de restricción es <b>“Restriction”</b>, la aplicación front deberá mostrar un mensaje de alerta y no deberá continuar con el proceso.\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n 2. Visor Único (4)\n 3. WhatsApp 2020 (6)\n 4. My Claro App (7)\n 5. E-Commerce (8)\n 6. EAP - EAF (9)",
+                "operationId": "GetRestrictions",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 305565806
+                        },
+                        "example": 305565806
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RestrictionResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetDiagnosisWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetDiagnosisWorkOrder",
+                "description": "Servicio para obtener la configuración en Módulo de Gestión en la opción de <b>“Matriz Variable Diagnosticador”</b>, de manera que se valide la restricción para iniciar el proceso de agendamiento o reagendamiento sobre llamadas de servicio, este servicio valida si existe un incidente masivo en la zona del cliente, a través del servicio web del ESB y complementa la respuesta con los mensajes configurados donde la condición de advertencia o restricción del agendamiento está atada a la razón digitada en RR.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 2 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Cuando la alerta es de tipo <b>“Restriction”</b>, la aplicación front deberá mostrar un mensaje de alerta y no deberá continuar con el proceso.\n 2. Si es de tipo <b>“Warning”</b> se mostrará un mensaje de confirmación de manera que el usuario decida si desea continuar con el proceso.\n 3. Cuando la respuesta es <b>“None”</b> significa que no existe impedimento para continuar.\n 4. Depende del servicio web del <b>ESB “diagnosticarMGW”</b>.\n\n <b>Canales Autorizados:</b>\n 1. WhatsApp 2020 (6)\n 2. My Claro App (7)\n 3. EAP - EAF (9)",
+                "operationId": "GetDiagnosis",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/DiagnosticianResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetConfirmWorkOrder/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetConfirmWorkOrder",
+                "description": "Servicio destinado para enviar la información solicitada en la pestaña <b>“Confirmación”</b> ubicada en la opción de Agendamiento WFM en Módulo de Gestión, esta información es usuada para el envío de correos en cada acción de la agenda y solicitud su respectiva solicitud de pin.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 4 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. El correo electrónico registrado en esta opción será la dirección opcional de envío, ya que se valida si en RR esta configurado el correo electrónico del cliente, el cual sera la dirección principal donde se envié toda la comunicación de correos electrónicos.\n 2. El número de celular de la persona de contacto registrado será el usado para la solicitud de pin en cada acción de la agenda.\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n 2. Visor Único (4)\n 3. My Claro App (7)\n 4. E-Commerce (8)",
+                "operationId": "SetConfirm",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "Nombre de la persona de contacto",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "Eliana Marcela Ortiz"
+                        },
+                        "example": "Eliana Marcela Ortiz"
+                    },
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "description": "Correo electrónico de la persona de contacto",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "correo@dominio.com"
+                        },
+                        "example": "correo@dominio.com"
+                    },
+                    {
+                        "name": "phone",
+                        "in": "query",
+                        "description": "Número celular de la persona de contacto",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3115432111
+                        },
+                        "example": 3115432111
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetResourcesWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetResourcesWorkOrder",
+                "description": "Servicio .\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 20 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del Api de OFSC. (<b>https://api.etadirect.com</b>)\n 2. En construcción.\n 3. En construcción.\n 4. En construcción.\n\n <b>Canales Autorizados:</b>\n 1. Modulo de Gestión (2)",
+                "operationId": "GetResources",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/QuotaResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetQuotasWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetQuotasWorkOrder",
+                "description": "Servicio para obtener la capacidad disponible de cupos para realizar el agendamiento y reagendamiento de ordenes de trabajo y llamadas de servicio.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 10 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del Api de OFSC. (<b>https://api.etadirect.com</b>)\n 2. Identifica la primera fecha con cupo disponible.\n 3. Muestra una semana de disponibilidad.\n 4. Únicamente muestra las franjas con cupo disponible.\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n 2. Visor Único (4)\n 3. WhatsApp 2020 (6)\n 4. My Claro App (7)\n 5. E-Commerce (8)",
+                "operationId": "GetQuotas",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/QuotaResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetScheduleWorkOrder/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetScheduleWorkOrder",
+                "description": "Servicio destinado para asignar la fecha, el cupo seleccionado y poder realizar el agendamiento de ordenes de trabajo y llamadas de servicio por agenda tradicional.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 24 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del PcmlServices del ESB (<b>PcmlServices</b>)\n 2. Tiene dependencia del ConsultaOrdenTT del ESB (<b>ConsultaOrdenTT</b>)\n 3. Tiene dependencia del Api de OFSC (<b>https://api.etadirect.com</b>)\n 4. Puede realizar el registro de información solicitada para la confirmación de la agenda en la misma petición.\n 5. Realiza el envió de correo de forma implícita para la acción de agendamiento.\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n 2. Visor Único (4)\n 3. My Claro App (7)\n 4. E-Commerce (8)",
+                "operationId": "SetSchedule",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "description": "Fecha de la agenda en formato yyyy-mm-dd",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "2020-09-29"
+                        },
+                        "example": "2020-09-29"
+                    },
+                    {
+                        "name": "timeSlot",
+                        "in": "query",
+                        "description": "Franja seleccionada para la agenda",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "17-18:30"
+                        },
+                        "example": "17-18:30"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    },
+                    {
+                        "name": "confirmation[name]",
+                        "in": "query",
+                        "description": "Nombre de la persona de contacto",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Marcela Ortiz"
+                        },
+                        "example": "Marcela Ortiz"
+                    },
+                    {
+                        "name": "confirmation[email]",
+                        "in": "query",
+                        "description": "Correo electrónico de la persona de contacto",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "correo@midominio.com"
+                        },
+                        "example": "correo@midominio.com"
+                    },
+                    {
+                        "name": "confirmation[phone]",
+                        "in": "query",
+                        "description": "Número celular de la persona de contacto",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3125487766
+                        },
+                        "example": 3125487766
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ScheduleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetInfoTechnicianWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetInfoTechnicianWorkOrder",
+                "description": "Servicio para obtener la información del técnico asignado a la orden de trabajo o llamada de servicio.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 3 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del Api de OFSC (<b>https://api.etadirect.com</b>)\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n 2. Visor Único (4)\n 3. WhatsApp 2020 (6)",
+                "operationId": "GetInfoTechnician",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TechnicianResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetCheckStartedWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetCheckStartedWorkOrder",
+                "description": "Servicio para validar en OFSC si la orden de trabajon o llamada de servicio esta iniciada, si la actividad esta en estado <b>“started”</b> en OFSC se actualiza el estado de la agenda en Módulo de Gestión.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 3 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del Api de OFSC (<b>https://api.etadirect.com</b>)\n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión (2) \n",
+                "operationId": "GetCheckStarted",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 305565806
+                        },
+                        "example": 305565806
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetReasonWorkOrder/": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetReasonWorkOrder",
+                "description": "Servicio para obtener los códigos y descripciones de los diferentes motivos solicitados en cada acción de la agenda: reagendar, cancelar, anular.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 1 Segundo\n\n <b>Para tener en cuenta:</b>\n\n 1. Muestra la configuración relizada en Módulo de Gestión\n\n <b>Canales Autorizados:</b>\n 1. WhatsApp 2020 (6)\n 2. My Claro App (7)",
+                "operationId": "GetReason",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "in": "query",
+                        "description": "Nombre de la acción (REAGENDAR, CANCELAR, ANULAR)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "REAGENDAR"
+                        },
+                        "example": "REAGENDAR"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ReasonResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetPinWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetPinWorkOrder",
+                "description": "Servicio diseñado para enviar un código pin al suscriptor, de manera que a través de esta confirmación autorice el reagendamiento, la cancelación o la anulación de la orden de trabajo o llamada de servicio.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 3 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Aplica solo para canales o aplicaciones con intermediarios en la comunicación con el cliente.  \n 2. Tiene dependencia del servicio web del <b>ESB “GeneratePin”</b>. \n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión",
+                "operationId": "GetPin",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "method",
+                        "in": "query",
+                        "description": "Tipo de método de envió del PIN (SMS, EMAIL)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "SMS"
+                        },
+                        "example": "SMS"
+                    },
+                    {
+                        "name": "action",
+                        "in": "query",
+                        "description": "Nombre de la acción (REAGENDAR, CANCELAR, ANULAR)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "REAGENDAR"
+                        },
+                        "example": "REAGENDAR"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetValidatePinWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetValidatePinWorkOrder",
+                "description": "Servicio diseñado para validar un código pin enviado al suscriptor, de manera que a través de esta confirmación autorice el reagendamiento, la cancelación o la anulación de la orden de trabajo o llamada de servicio.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 4 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Aplica solo para canales o aplicaciones con intermediarios en la comunicación con el cliente.  \n 2. Tiene dependencia del servicio web del <b>ESB “GeneratePin”</b>. \n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión",
+                "operationId": "GetValidatePin",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "action",
+                        "in": "query",
+                        "description": "Nombre de la acción (REAGENDAR, CANCELAR, ANULAR)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "REAGENDAR"
+                        },
+                        "example": "REAGENDAR"
+                    },
+                    {
+                        "name": "pin",
+                        "in": "query",
+                        "description": "Número de PIN",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1234
+                        },
+                        "example": 1234
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetReScheduleWorkOrder/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetReScheduleWorkOrder",
+                "description": "Servicio diseñado para asignar la fecha, el cupo seleccionado y poder realizar el reagendamiento de ordenes de trabajo y llamadas de servicio, incluida la revalidación de la disponibilidad del cupo y la verificación del pin enviado al cliente.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 10 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del Api de OFSC (<b>https://api.etadirect.com</b>)\n\n <b>Canales Autorizados:</b>\n 1. WhatsApp 2020 (6)\n 2. My Claro App (7)",
+                "operationId": "SetReSchedule",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "reason",
+                        "in": "query",
+                        "description": "Identificador de la razón de reagendamiento",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 61
+                        },
+                        "example": 61
+                    },
+                    {
+                        "name": "observation",
+                        "in": "query",
+                        "description": "Observación de reagendamiento",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "la razón que da el cliente"
+                        },
+                        "example": "la razón que da el cliente"
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "description": "Fecha de la reagenda en formato yyyy-mm-dd",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "2020-09-29"
+                        },
+                        "example": "2020-09-29"
+                    },
+                    {
+                        "name": "timeSlot",
+                        "in": "query",
+                        "description": "Franja seleccionada para la reagenda",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "17-18:30"
+                        },
+                        "example": "17-18:30"
+                    },
+                    {
+                        "name": "pin",
+                        "in": "query",
+                        "description": "Código pin enviado al celular del cliente para autorizar el reagendamiento",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1525
+                        },
+                        "example": 1525
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ScheduleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetTokenAIWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetTokenAIWorkOrder",
+                "description": "Se requiere que al momento de registrar una venta desde Visor Mobile, se envíe un SMS al usuario con la URL para que pueda usar el módulo de atención inmediata con el objetivo de gestionar el agendamiento de una venta o una post venta incluido un token de validación, este será un portal de autogestión del cliente que no es interfazado por ninguna aplicación corporativa.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 20 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Valida la configuración de atención inmediata de Módulo de Gestión. \n 2. Tiene dependencia de la short URL del proyecto de atención inmediata para la autogestión del cliente. \n 3. Encripta la información que se envía a atención inmediata.\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n 2. Visor Único (4)",
+                "operationId": "GetTokenAI",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TokenAIResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetAccessAIWorkOrder/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetAccessAIWorkOrder",
+                "description": "Permite el acceso a las aplicaciones corporativas claro, al gif y mapa de Atención Inmediata, para selección de técnico y horario de atención deseado.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 15 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Depende del servicio web del EAP “API_ATENCION_INMEDIATA”.\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n 2. Visor Único (4)\n 3. My Claro App (7)",
+                "operationId": "GetAccessAI",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AccessAIResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetScheduleAIWorkOrder/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetScheduleAIWorkOrder",
+                "description": "Permite agendar y reagendar una orden de trabajo o llamada de servicio por Atención Inmediata.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 22 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del Api de OFSC (https://api.etadirect.com)\n 2. Puede realizar la confirmación de la agenda en la misma petición.\n 3. Realiza el envió de correo de forma implícita.\n\n <b>Canales Autorizados:</b>\n 1. EAP - EAF (9)",
+                "operationId": "SetScheduleAI",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "technicianId",
+                        "in": "query",
+                        "description": "Identificación del técnico",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1049604204
+                        },
+                        "example": 1049604204
+                    },
+                    {
+                        "name": "start",
+                        "in": "query",
+                        "description": "Hora de llegada del técnico",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "18:30"
+                        },
+                        "example": "18:30"
+                    },
+                    {
+                        "name": "end",
+                        "in": "query",
+                        "description": "Hora de salida del técnico",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "23:59"
+                        },
+                        "example": "23:59"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    },
+                    {
+                        "name": "confirmation[name]",
+                        "in": "query",
+                        "description": "Nombre de la persona de contacto",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Marcela Ortiz"
+                        },
+                        "example": "Marcela Ortiz"
+                    },
+                    {
+                        "name": "confirmation[email]",
+                        "in": "query",
+                        "description": "Correo electrónico de la persona de contacto",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "correo@midominio.com"
+                        },
+                        "example": "correo@midominio.com"
+                    },
+                    {
+                        "name": "confirmation[phone]",
+                        "in": "query",
+                        "description": "Número celular de la persona de contacto",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3125487766
+                        },
+                        "example": 3125487766
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SheduleAIResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetUpgradeWorkOrder/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetUpgradeWorkOrder",
+                "description": "Servicio diseñado para actualizar la información de una orden de trabajo o llamada de servicio teniendo en cuenta los cambios realizados en RR durante la instalación del servicio, la solicitud se desencadena si solo si el técnico hace clic en botón desde OFSC antes de completar y cerrar la orden de trabajo o llamada de servicio.\n\n <b>Metodología:</b> Proceso Asíncrono\n\n <b>Tiempo Promedio:</b> 0,8 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Tiene dependencia del Api de OFSC (<b>https://api.etadirect.com</b>)\n\n <b>Canales Autorizados:</b>\n 1. Capa Media (ESB) (5)",
+                "operationId": "SetUpgrade",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UpgradeResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetMailWorkOrder/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetMailWorkOrder",
+                "description": "Permite enviar un correo electrónico para la orden de trabajo o llamada de servicio de acuerdo a la configuración realizada en el Módulo de Gestión, para las diferente acciones que puede tener el proceso de venta, agendamiento y finalización de visitas técnicas.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 27 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Solo envía correo electrónico a las reglas configuradas en Módulo de Gestión.\n 2. Tiene la posibilidad de configurar la dirección de envío principal de correo y la copia del mismo.\n 3. Si se omite la escritura de los parámetros opcionales se enviará el correo electrónico a la dirección configurada en la confirmación de la agenda de trabajo.\n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión (2)",
+                "operationId": "SetMail",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "idRule",
+                        "in": "query",
+                        "description": "Identificador de la regla a aplicar en el envío",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 841
+                        },
+                        "example": 841
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario válido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    },
+                    {
+                        "name": "simulator",
+                        "in": "query",
+                        "description": "Bandera que indica si el envío es desde el simulador (true) o no (false)",
+                        "required": true,
+                        "schema": {
+                            "type": "boolean",
+                            "example": "true"
+                        },
+                        "example": "true"
+                    },
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "description": "Correo electrónico dado al cual enviar el mensaje, sin tener en cuenta el registrado en MG",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "micorreo@dominio.com"
+                        },
+                        "example": "micorreo@dominio.com"
+                    },
+                    {
+                        "name": "copy",
+                        "in": "query",
+                        "description": "Correo electrónico a enviar como copia el mensaje, sin tener en cuenta el configurado en MG",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "copia@otrodominio.com"
+                        },
+                        "example": "copia@otrodominio.com"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SimpleResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetResentMailWorkOrder/{idMessage}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetResentMailWorkOrder",
+                "description": "Permite reenviar un correo electrónico enviado previamente para la orden de trabajo o llamada de servicio.\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 24 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. Funcionalidad exclusiva para Módulo de Gestión ya que depende del identificador de mensajes registrado en la misma aplicación.\n 2. Permite configurar la copia del correo electrónico reenviado.\n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión (2)",
+                "operationId": "SetResentMail",
+                "parameters": [
+                    {
+                        "name": "idMessage",
+                        "in": "path",
+                        "description": "Identificador del mensaje enviado previamente",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 15713099
+                        },
+                        "example": 15713099
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    },
+                    {
+                        "name": "copy",
+                        "in": "query",
+                        "description": "Correo electrónico a enviar como copia el mensaje",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "otrocorreo@dominio.com"
+                        },
+                        "example": "otrocorreo@dominio.com"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SimpleResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/SetCancelWorkOrder/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "SetCancelWorkOrder",
+                "description": "Servicio diseñado para cancelar una orden de trabajo o llamada de servicio en OFSC y en Módulo de Gestión, incluida verificación del pin enviado al cliente\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 15 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. De acuerdo al proceso desde donde se desencadene se cancelará la orden de trabajo en los diferentes sistemas, por ejemplo: RR, Módulo de Gestión y OFSC\n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión (2) \n",
+                "operationId": "SetCancel",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSWorkOrder/GetExternalIdWorkOrder/{resourceId}": {
+            "get": {
+                "tags": [
+                    "WorkOrder"
+                ],
+                "summary": "GetExternalIdWorkOrder",
+                "description": "Sevicio \n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 15 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. En construcción\n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión (2) \n",
+                "operationId": "GetExternalId",
+                "parameters": [
+                    {
+                        "name": "resourceId",
+                        "in": "path",
+                        "description": "Identifcador de Recurso",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSProvisioning/GetValidationSerialsProvisioning/{workOrder}/{type}": {
+            "get": {
+                "tags": [
+                    "Provisioning"
+                ],
+                "summary": "GetValidationSerialsProvisioning",
+                "description": "Permite realizar la validación de los seriales de equipos de Venta Ultra Wifi (Mesh)\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 22 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. En construcción\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)",
+                "operationId": "GetValidationSerials",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "service",
+                        "in": "query",
+                        "description": "Código del servicio para aprovisionar la venta ultra wifi",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "CMF"
+                        },
+                        "example": "CMF"
+                    },
+                    {
+                        "name": "technician",
+                        "in": "query",
+                        "description": "Identificación del técnico que digito la venta ultra wifi",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 8055437
+                        },
+                        "example": 8055437
+                    },
+                    {
+                        "name": "serials[]",
+                        "in": "query",
+                        "description": "Seriales asociados a la venta ultra wifi digitada desde visor movilidad",
+                        "required": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minItems": 1,
+                                "maxItems": 10
+                            },
+                            "uniqueItems": true
+                        },
+                        "example": "7495E8C5FAD30CB0, D65C88C5FAD3E0D90"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSProvisioning/SetMeshProvisioning/{workOrder}/{type}": {
+            "post": {
+                "tags": [
+                    "Provisioning"
+                ],
+                "summary": "SetMeshProvisioning",
+                "description": "Permite realizar el aprovisionamiento de equipos de Venta Ultra Wifi (Mesh)\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 37 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. En construcción\n\n <b>Canales Autorizados:</b>\n 1. Visor Movilidad (3)\n",
+                "operationId": "SetMesh",
+                "parameters": [
+                    {
+                        "name": "workOrder",
+                        "in": "path",
+                        "description": "Número de orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 291704488
+                        },
+                        "example": 291704488
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "description": "Tipo de la orden de trabajo",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "O"
+                        },
+                        "example": "O"
+                    },
+                    {
+                        "name": "service",
+                        "in": "query",
+                        "description": "Código del servicio para aprovisionar la venta ultra wifi",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "UW5"
+                        },
+                        "example": "UW5"
+                    },
+                    {
+                        "name": "technician",
+                        "in": "query",
+                        "description": "Identificación del técnico que digito la venta ultra wifi",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 8055437
+                        },
+                        "example": 8055437
+                    },
+                    {
+                        "name": "serials[]",
+                        "in": "query",
+                        "description": "Seriales asociados a la venta ultra wifi digitada desde visor movilidad",
+                        "required": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minItems": 1,
+                                "maxItems": 10
+                            },
+                            "uniqueItems": true
+                        },
+                        "example": "7495E8C5FAD30CB0, D65C88C5FAD3E0D90"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SimpleResponse"
+                                        },
+                                        "code": {
+                                            "description": "código de respuesta",
+                                            "type": "integer",
+                                            "example": 200
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSSystem/GetJobSystem/{idJob}": {
+            "get": {
+                "tags": [
+                    "System"
+                ],
+                "summary": "GetJobSystem",
+                "description": "Servicio que permite consultar el resultado de un trabajo encolado previamente, ya sea desde un servicio web o un proceso aislado como asíncrono para disminución de tiempos de otros servicios web\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 3 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. En construcción\n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión (2)",
+                "operationId": "GetJob",
+                "parameters": [
+                    {
+                        "name": "idJob",
+                        "in": "path",
+                        "description": "Identificador del proceso encolado",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 210
+                        },
+                        "example": 210
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JobResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/RSSystem/SetRunJobSystem/{idJob}": {
+            "post": {
+                "tags": [
+                    "System"
+                ],
+                "summary": "SetRunJobSystem",
+                "description": "Servicio que permite consultar el resultado de un trabajo encolado previamente, ya sea desde un servicio web o un proceso aislado como asíncrono para disminución de tiempos de otros servicios web\n\n <b>Metodología:</b> Proceso Síncrono\n\n <b>Tiempo Promedio:</b> 3 Segundos\n\n <b>Para tener en cuenta:</b>\n\n 1. En construcción\n\n <b>Canales Autorizados:</b>\n 1. Módulo de Gestión (2)",
+                "operationId": "SetRunJob",
+                "parameters": [
+                    {
+                        "name": "idJob",
+                        "in": "path",
+                        "description": "Identificador del proceso encolado",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 210
+                        },
+                        "example": 210
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Identificador del usuario que realiza la petición, un usuario valido de MG",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1111
+                        },
+                        "example": 1111
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Transacción Exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JobResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Error de autenticación o autorización",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Error conocido de condición no cumplida, falta información y otras validaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error desconocido en el sistema",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServerError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AccountInfoResponse": {
+                "description": "Información de las orden de trabajo asociadas a la cuenta suscriptor",
+                "properties": {
+                    "account": {
+                        "description": "Número de Cuenta",
+                        "type": "integer",
+                        "example": 305565806
+                    },
+                    "schedules": {
+                        "description": "Listado de las ordenes de trabajo asociadas a la cuenta",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SchedulesInfoResponse"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "SchedulesInfoResponse": {
+                "description": "Listado de las ordenes de trabajo asociadas a la cuenta",
+                "properties": {
+                    "cuenta": {
+                        "description": "Número de Cuenta",
+                        "type": "integer",
+                        "example": 305565806
+                    },
+                    "orden": {
+                        "description": "Número de la orden de trabajo",
+                        "type": "integer",
+                        "example": 2495093
+                    },
+                    "tipoOrden": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "L"
+                    },
+                    "regional": {
+                        "description": "Region Asignada a la orden de trabajo",
+                        "type": "string",
+                        "example": "CCC - CABLECENTRO CENTRO"
+                    },
+                    "ciudad": {
+                        "description": "Ciudad Asignada a la orden de trabajo",
+                        "type": "string",
+                        "example": "ZLE - LETICIA CABLECENTRO"
+                    },
+                    "nodo": {
+                        "description": "Nodo de la orden de trabajo",
+                        "type": "string",
+                        "example": "HLETIC - DTH LETICIA AMAZO DTHACTCL"
+                    },
+                    "tipoTrabajo": {
+                        "description": "Tipo de trabajo de la orden",
+                        "type": "string",
+                        "example": "DTH"
+                    },
+                    "subTipoTrabajo": {
+                        "description": "Subtipo de trabjao de la orden",
+                        "type": "string",
+                        "example": ""
+                    },
+                    "idActividad": {
+                        "description": "Actividad registrada en OFSC",
+                        "type": "integer",
+                        "example": 2495093
+                    },
+                    "ordenOFSC": {
+                        "description": "Orden de trabajo asignada en OFSC",
+                        "type": "string",
+                        "example": "2495093_L_CO_1041"
+                    },
+                    "fechaSolicitud": {
+                        "description": "Fecha en que se crea la solicitud",
+                        "type": "string",
+                        "example": "2019-10-09"
+                    },
+                    "fechaServicio": {
+                        "description": "Fecha en que se presatara el servicio",
+                        "type": "string",
+                        "example": "2019-10-12"
+                    },
+                    "horario": {
+                        "description": "Franja de Atención",
+                        "type": "string",
+                        "example": "1400-1700"
+                    },
+                    "direccion": {
+                        "description": "Dirección asociada a la cuenta",
+                        "type": "string",
+                        "example": "CR 11 N 8A-31"
+                    },
+                    "apartamento": {
+                        "description": "Apartamento asociado a la cuenta",
+                        "type": "string",
+                        "example": "112"
+                    },
+                    "barrio": {
+                        "description": "Barrio asociado a la cuenta",
+                        "type": "string",
+                        "example": "Modelia"
+                    },
+                    "aliado": {
+                        "description": "Aliado",
+                        "type": "string",
+                        "example": "COMCEL AMAZONIA.COM"
+                    },
+                    "tecnico": {
+                        "description": "Nombre del técnico encargado del servicio",
+                        "type": "string",
+                        "example": "EDSON FRAN CORDOBA CARVALLO"
+                    },
+                    "horaLLegada": {
+                        "description": "Hora llegada del técnico",
+                        "type": "string",
+                        "example": "2019-10-12 15:10:00"
+                    },
+                    "horaSalida": {
+                        "description": "Hora finalización del técnico",
+                        "type": "string",
+                        "example": "2019-10-12 19:10:23"
+                    },
+                    "estado": {
+                        "description": "Estado en que se encuentra la orden de trabajo",
+                        "type": "string",
+                        "example": "COMPLETADO"
+                    },
+                    "tipoAgenda": {
+                        "description": "Tipo de agenda realizada",
+                        "type": "string",
+                        "example": "ANTIGUA"
+                    },
+                    "configAI": {
+                        "description": "Configuración de Atención Inmediata",
+                        "type": "string",
+                        "example": "I"
+                    },
+                    "notas": {
+                        "description": "Notas del Servicio",
+                        "type": "string",
+                        "example": "GESTION ORDEN: 2495093 ASESOR: LEANDRO MOLANO HORA  ENTRADA : 15:00"
+                    }
+                },
+                "type": "object"
+            },
+            "RestrictionResponse": {
+                "description": "Información del datos de la restricción",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 305565806
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "message": {
+                        "description": "Mensaje",
+                        "type": "string",
+                        "example": "Se encontraron restricciones en la orden que deben ser validados"
+                    },
+                    "restrictions": {
+                        "description": "Lista de restricciones",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/restrictionElement"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "restrictionElement": {
+                "description": "Información de la restricción",
+                "properties": {
+                    "type": {
+                        "description": "Tipo de la restricción",
+                        "type": "string",
+                        "example": "Warning"
+                    },
+                    "category": {
+                        "description": "Categoría de la restricción",
+                        "type": "string",
+                        "example": "Estado Cuenta Matriz"
+                    },
+                    "message": {
+                        "description": "Mensaje de la restricción",
+                        "type": "string",
+                        "example": "El Estado Cuenta Matriz 1 esta restringido"
+                    },
+                    "actions": {
+                        "description": "Eventos donde aplica la restricción",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/actionsElement"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "actionsElement": {
+                "description": "Eventos donde aplica la restricción",
+                "example": [
+                        "schedule",
+                        "reshedule",
+                        "cancel"
+                ],
+                "type": "object"
+            },
+            "DiagnosticianResponse": {
+                "description": "Información del diagnostico",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 5780275
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "integer",
+                        "example": "L"
+                    },
+                    "message": {
+                        "description": "Mensaje del diagnostico",
+                        "type": "string",
+                        "example": "No existe diagnostico"
+                    },
+                    "alert": {
+                        "description": "Tipo de Alerta",
+                        "type": "string",
+                        "example": "None"
+                    }
+                },
+                "type": "object"
+            },
+            "QuotaResponse": {
+                "description": "Información de los cupos disponibles",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 302875640
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "bucket": {
+                        "description": "Bucket de la orden de trabajo",
+                        "type": "string",
+                        "example": "DCE021"
+                    },
+                    "quotas": {
+                        "description": "Listado de cupos disponibles",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/quotasElement"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "quotasElement": {
+                "description": "Información de los cupos disponibles",
+                "properties": {
+                    "date": {
+                        "description": "Fecha del Cupo",
+                        "type": "string",
+                        "example": "2020-09-19"
+                    },
+                    "timeSlot": {
+                        "description": "Franja del Cupo",
+                        "type": "string",
+                        "example": "07-10"
+                    },
+                    "availables": {
+                        "description": "Cantidad de cupos disponibles",
+                        "type": "integer",
+                        "example": 146
+                    }
+                },
+                "type": "object"
+            },
+            "ScheduleResponse": {
+                "description": "Proceso realizado con éxito al Agendar o Reagendar",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 30543211
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "message": {
+                        "description": "Mensaje de la acción realizada",
+                        "type": "string",
+                        "example": "Orden agendada correctamente"
+                    },
+                    "date": {
+                        "description": "Fecha en la que se realiza la agenda o el reagendamiento",
+                        "type": "string",
+                        "example": "2020-09-20"
+                    },
+                    "timeSlot": {
+                        "description": "Franja definida para el agendamiento o reagendamiento",
+                        "type": "string",
+                        "example": "07-10:30"
+                    },
+                    "agreed": {
+                        "description": "Si para cuando la acción fue conveniente (se definio la fecha con el cliente, diferente a la primera disponible)",
+                        "type": "string",
+                        "example": "Si"
+                    }
+                },
+                "type": "object"
+            },
+            "TechnicianResponse": {
+                "description": "Información del técnico",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 30543211
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "identification": {
+                        "description": "Número de cedula del técnico",
+                        "type": "integer",
+                        "example": 1152224216
+                    },
+                    "name": {
+                        "description": "Nombre del técnico",
+                        "type": "string",
+                        "example": "ROBIN ALEJANDRO TABORDA GIRALDO"
+                    },
+                    "codeSap": {
+                        "description": "Código SAP del técnico",
+                        "type": "string",
+                        "example": "00197881"
+                    },
+                    "idAlly": {
+                        "description": "Identificador del aliado al que pertenece el técnico",
+                        "type": "integer",
+                        "example": 8110420872
+                    },
+                    "immediateBoss": {
+                        "description": "Nombre del jefe inmediato",
+                        "type": "string",
+                        "example": "Carlos Mario Escobar"
+                    },
+                    "phone": {
+                        "description": "Número de celular registrado",
+                        "type": "integer",
+                        "example": 3213967481
+                    },
+                    "parentId": {
+                        "description": "Bucked asignado",
+                        "type": "string",
+                        "example": "DCE045"
+                    },
+                    "jobTitle": {
+                        "description": "Nombre del cargo que tiene el técnico",
+                        "type": "string",
+                        "example": "TECNICO OPERACIONES"
+                    },
+                    "status": {
+                        "description": "Estado del técnico",
+                        "type": "string",
+                        "example": "A"
+                    }
+                },
+                "type": "object"
+            },
+            "ReasonResponse": {
+                "description": "Información de las razones",
+                "properties": {
+                    "code": {
+                        "description": "Identificador de la razón",
+                        "type": "integer",
+                        "example": 57
+                    },
+                    "description": {
+                        "description": "Nombre de la razón",
+                        "type": "string",
+                        "example": "Falta permisos de administración"
+                    }
+                },
+                "type": "object"
+            },
+            "TokenAIResponse": {
+                "description": "Información del token de AI",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 302875640
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "token": {
+                        "description": "Token generado y almacenado en BD",
+                        "type": "string",
+                        "example": "a2pIVkFO"
+                    },
+                    "expiration": {
+                        "description": "Fecha y hora de expiracion del token",
+                        "type": "string",
+                        "example": "2020-10-16 09:09:31"
+                    },
+                    "access": {
+                        "description": "Acceso al front de autogestión de Atención Inmediata, codificado en base 64",
+                        "type": "string",
+                        "example": "aHR0cDovLzEwLjI0NC4xNDMuNjc6ODAwMC9NR1cvTUdXL0F0ZW5jaW9uSW5tZWRpYXRhL3JhZGFyVGVjbmljb3MudHBsLnBocD9hcHB0TnVtYmVyPXZPMGhxRU41QlNlcmZ5b3NDaEcrVEE9PSZyZXF1ZXN0PXpNaFdxd3dSbXc5WDNsaFhZdHhoR1VvT0VySWl1RThaUWxCREJZV05MVmt4UjdkNFYwOWxGZ2UyZDFCRUpHSmJnby9GZ1ltbzFEQlZLWFllNUtIaVJHbzh6dWE4K3VpWUVjazQrQ2pIMGpuTHpPNTB1RWJmNjNJeU1BUjNzRnl0YlI1eitNV05RdEx2SFdMQ3BDNEh6UFFzZ0VUSjlDSlF2bFJiUFE5TkJ4VnNpa3FCTGU1bnhaUG9rZDllZkFGU09SNmtPWEI0Z2NyRE85ejJTYTFKb0p6NzQzcTdCelFaK3Y4Vi9UVUJLV1h3Q3BXRFg2UGtjRTYrZjRjdnhZaWcmY2xpZW50PXpNaFdxd3dSbXc5WDNsaFhZdHhoR1pmMjhERFIrQXRBZmFRRGlCMEl5NjRKbkd5TWU1dnlqNWhMdzBHSkZ3WllFTndSV0NrME1VZEtScmJhM2hCSm5OMlpqYVl1clJ0UHdjdC9CZU15Wlh1QmJHemRtTll0L1lWSEhtU1FPR0YwMFFQV2JDY0s5Y3dOOUN6NU5relYvb0JreTNneUtwc2M5eHRIVXlHK0Z4SDk4RXBvVzVyOHY4MFRjRU91Z2lvSw=="
+                    }
+                },
+                "type": "object"
+            },
+            "AccessAIResponse": {
+                "description": "Información del acceso de Atención Inmediata para aplicaciónes Claro",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 302875640
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "rol": {
+                        "description": "Rol que se debe validar para el acceso",
+                        "type": "string",
+                        "example": "ATNIN01"
+                    },
+                    "access": {
+                        "description": "Acceso al front de Atención Inmediata, codificado en base 64",
+                        "type": "string",
+                        "example": "aHR0cDovLzEwLjI0NC4xNDMuNjc6ODAwMC9NR1cvTUdXL0F0ZW5jaW9uSW5tZWRpYXRhL3JhZGFyVGVjbmljb3MudHBsLnBocD9hcHB0TnVtYmVyPXZPMGhxRU41QlNlcmZ5b3NDaEcrVEE9PSZyZXF1ZXN0PXpNaFdxd3dSbXc5WDNsaFhZdHhoR1VvT0VySWl1RThaUWxCREJZV05MVmt4UjdkNFYwOWxGZ2UyZDFCRUpHSmJnby9GZ1ltbzFEQlZLWFllNUtIaVJHbzh6dWE4K3VpWUVjazQrQ2pIMGpuTHpPNTB1RWJmNjNJeU1BUjNzRnl0YlI1eitNV05RdEx2SFdMQ3BDNEh6UFFzZ0VUSjlDSlF2bFJiUFE5TkJ4VnNpa3FCTGU1bnhaUG9rZDllZkFGU09SNmtPWEI0Z2NyRE85ejJTYTFKb0p6NzQzcTdCelFaK3Y4Vi9UVUJLV1h3Q3BXRFg2UGtjRTYrZjRjdnhZaWcmY2xpZW50PXpNaFdxd3dSbXc5WDNsaFhZdHhoR1pmMjhERFIrQXRBZmFRRGlCMEl5NjRKbkd5TWU1dnlqNWhMdzBHSkZ3WllFTndSV0NrME1VZEtScmJhM2hCSm5OMlpqYVl1clJ0UHdjdC9CZU15Wlh1QmJHemRtTll0L1lWSEhtU1FPR0YwMFFQV2JDY0s5Y3dOOUN6NU5relYvb0JreTNneUtwc2M5eHRIVXlHK0Z4SDk4RXBvVzVyOHY4MFRjRU91Z2lvSw=="
+                    }
+                },
+                "type": "object"
+            },
+            "SheduleAIResponse": {
+                "description": "Información de la agenda atención inmediata",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 302875640
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "message": {
+                        "description": "Mensaje de agendamiento",
+                        "type": "string",
+                        "example": "Orden agendada correctamente"
+                    },
+                    "start": {
+                        "description": "Hora de llegada del técnico",
+                        "type": "string",
+                        "example": "07:00:00"
+                    },
+                    "end": {
+                        "description": "Hora de salida del técnico",
+                        "type": "string",
+                        "example": "23:59:00"
+                    }
+                },
+                "type": "object"
+            },
+            "UpgradeResponse": {
+                "description": "Información asincrona de la respuesta",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 302875640
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "message": {
+                        "description": "Mensaje del proceso",
+                        "type": "string",
+                        "example": "El proceso UpdateWorkOrderJob fue encolado correctamente"
+                    },
+                    "idJob": {
+                        "description": "Identificador del Job generado",
+                        "type": "integer",
+                        "example": 1401
+                    },
+                    "links": {
+                        "description": "Acceso al servicio de consulta, para ver el resultado del proceso encolado",
+                        "type": "string",
+                        "example": "Api/index.php/RSSystem/GetJobSystem/1401"
+                    }
+                },
+                "type": "object"
+            },
+            "JobResponse": {
+                "description": "Resultado del proceso asíncrona",
+                "properties": {
+                    "idJob": {
+                        "description": "Identificador del proceso asíncrono",
+                        "type": "integer",
+                        "example": 210
+                    },
+                    "name": {
+                        "description": "Nombre del proceso asíncrono",
+                        "type": "string",
+                        "example": "UpdateWorkOrderJob"
+                    },
+                    "result": {
+                        "description": "Detalles de la ejecución del proceso asíncrono",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/jobElement"
+                        }
+                    },
+                    "status": {
+                        "description": "Resultado de la ejecución del proceso asíncrono",
+                        "type": "string",
+                        "example": "Fallo"
+                    }
+                },
+                "type": "object"
+            },
+            "jobElement": {
+                "description": "Detalles de la ejecución del proceso asíncrono",
+                "properties": {
+                    "success": {
+                        "description": "Estado de la ejecución",
+                        "type": "string",
+                        "example": "false"
+                    },
+                    "message": {
+                        "description": "Mensaje de la ejecución",
+                        "type": "string",
+                        "example": "La agenda esta vencida. Se debe reagendar la orden"
+                    },
+                    "parameters": {
+                        "description": "Detalle de los parámetros enviados en el proceso asíncrono",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/parametersElement"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "parametersElement": {
+                "description": "Detalle de los parámetros enviados en el proceso asíncrono",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 6515978
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "L"
+                    }
+                },
+                "type": "object"
+            },
+            "SimpleResponse": {
+                "description": "Proceso realizado con éxito y no existen datos complejos (array,objetc,listas), solo es un texto informativo",
+                "properties": {
+                    "workOrder": {
+                        "description": "Número de orden de trabajo",
+                        "type": "integer",
+                        "example": 302875640
+                    },
+                    "type": {
+                        "description": "Tipo de la orden de trabajo",
+                        "type": "string",
+                        "example": "O"
+                    },
+                    "message": {
+                        "description": "Mensaje de la Respuesta",
+                        "type": "string",
+                        "example": "Acción realizada correctamente"
+                    }
+                },
+                "type": "object"
+            },
+            "UnauthorizedError": {
+                "description": "Error en el proceso de autenticación y/o autorización",
+                "properties": {
+                    "error": {
+                        "description": "Mensaje de la Respuesta",
+                        "type": "string",
+                        "example": "No se encuentra el API Key definido en la petición"
+                    },
+                    "code": {
+                        "description": "Código de la Respuesta",
+                        "type": "integer",
+                        "example": 401
+                    }
+                },
+                "type": "object"
+            },
+            "ErrorResponse": {
+                "description": "Precondición no cumplida, validaciones del proceso y/o parámetros incompletos",
+                "properties": {
+                    "error": {
+                        "description": "Mensaje de la Respuesta",
+                        "type": "string",
+                        "example": "El parámetro es obligatorio"
+                    },
+                    "code": {
+                        "description": "Código de la Respuesta",
+                        "type": "integer",
+                        "example": 412
+                    }
+                },
+                "type": "object"
+            },
+            "ServerError": {
+                "description": "Error desconocido en el Sistema",
+                "properties": {
+                    "error": {
+                        "description": "Mensaje de la Respuesta",
+                        "type": "string",
+                        "example": "Existe un error desconocido"
+                    },
+                    "code": {
+                        "description": "Código de la Respuesta",
+                        "type": "integer",
+                        "example": 500
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "description": "Token entregado, especifico por cada aplicación que va a usar el API, permite autenticar al cliente y validar su acceso",
+                "name": "token",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Client",
+            "description": "Funcionalidades con datos del cliente para la validacion previa o posterior al proceso de agendamiento de visitas técnicas"
+        },
+        {
+            "name": "WorkOrder",
+            "description": "Funcionalidades con Ordenes de Trabajo y Llamadas de Servicio para el proceso de agendamiento de visitas técnicas"
+        },
+        {
+            "name": "Provisioning",
+            "description": "Funcionalidades con número de cuentas y dispositivos para el aprovisionamiento de los servicios solicitados por el cliente"
+        },
+        {
+            "name": "System",
+            "description": "Funcionalidades propias del API, para uso de desarrollo o actividades del sistema, ajenó al flujo del negocio"
+        }
+    ]
+}

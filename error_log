@@ -1,0 +1,268 @@
+[04-Feb-2020 02:57:41 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[04-Feb-2020 02:57:41 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[04-Feb-2020 02:58:09 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[04-Feb-2020 02:58:09 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[04-Feb-2020 02:58:30 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:58:30 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:58:45 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:58:45 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:16 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:16 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:27 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:27 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:30 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:30 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:43 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 02:59:43 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:00:08 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:00:08 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:00:41 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:00:41 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:01:19 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:01:20 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:01:48 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:01:48 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 8
+[04-Feb-2020 03:05:53 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[04-Feb-2020 03:05:53 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[04-Feb-2020 03:05:59 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[04-Feb-2020 03:05:59 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[04-Feb-2020 03:06:14 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[04-Feb-2020 03:06:14 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[04-Feb-2020 03:06:25 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[04-Feb-2020 03:06:25 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:46:11 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:46:11 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:47:43 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:47:43 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:48:00 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:48:00 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:48:10 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:48:10 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:48:14 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:48:14 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 6
+[12-Feb-2020 01:48:40 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:48:40 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:49:54 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:49:54 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:50:07 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:50:07 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:50:39 UTC] PHP Notice:  Undefined variable: dbgestion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:50:39 UTC] PHP Fatal error:  Call to a member function rotulo_figuras() on null in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 7
+[12-Feb-2020 01:55:48 UTC] PHP Parse error:  syntax error, unexpected '?>' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 124
+[12-Feb-2020 03:10:01 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[12-Feb-2020 03:10:29 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[12-Feb-2020 03:10:57 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[26-Feb-2020 19:59:00 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/reportes.php on line 3
+[26-Feb-2020 19:59:01 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 123
+[26-Feb-2020 19:59:01 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 183
+[26-Feb-2020 19:59:01 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 310
+[07-Apr-2020 16:04:26 America/Bogota] PHP Fatal error:  Call to undefined function imprimir() in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 35
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  mysqli::mysqli(): (42000/1044): Access denied for user 'cartas_db'@'localhost' to database '1' in /home/ichwy5gpohii/public_html/clases/sql.php on line 39
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  sql::sql(): Couldn't fetch mysqli in /home/ichwy5gpohii/public_html/clases/sql.php on line 41
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/ichwy5gpohii/public_html/clases/sql.php on line 332
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  sql::Consulta(): Couldn't fetch mysqli in /home/ichwy5gpohii/public_html/clases/sql.php on line 335
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, null given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:19:34 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 20
+[07-Apr-2020 21:19:34 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 21
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/ichwy5gpohii/public_html/clases/sql.php on line 332
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  sql::Consulta(): Couldn't fetch mysqli in /home/ichwy5gpohii/public_html/clases/sql.php on line 335
+[07-Apr-2020 21:19:34 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, null given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 16:19:34 America/Bogota] PHP Notice:  Undefined offset: -1 in /home/ichwy5gpohii/public_html/html2pdf/_class/myPdf.class.php on line 1275
+[07-Apr-2020 21:28:10 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:10 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 20
+[07-Apr-2020 21:28:10 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 21
+[07-Apr-2020 21:28:10 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 16:28:10 America/Bogota] PHP Notice:  Undefined offset: -1 in /home/ichwy5gpohii/public_html/html2pdf/_class/myPdf.class.php on line 1275
+[07-Apr-2020 21:28:22 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:22 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 973
+[07-Apr-2020 21:28:22 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:22 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:22 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:22 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:26 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:26 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 973
+[07-Apr-2020 21:28:26 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:39 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:39 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 973
+[07-Apr-2020 21:28:39 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:39 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:39 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:39 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:43 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:43 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 973
+[07-Apr-2020 21:28:43 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:43 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:43 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[07-Apr-2020 21:28:43 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[04-Jun-2020 11:12:15 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[04-Jun-2020 11:13:42 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[04-Jun-2020 12:28:24 UTC] PHP Notice:  Undefined variable: _respuesta in /home/ichwy5gpohii/public_html/clases/metodos.class.php on line 105
+[04-Jun-2020 12:28:36 UTC] PHP Notice:  Undefined variable: _respuesta in /home/ichwy5gpohii/public_html/clases/metodos.class.php on line 105
+[04-Jun-2020 12:29:14 UTC] PHP Notice:  Undefined variable: _respuesta in /home/ichwy5gpohii/public_html/clases/metodos.class.php on line 105
+[05-Jun-2020 01:01:44 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(160): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[05-Jun-2020 01:02:05 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(160): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[05-Jun-2020 01:02:11 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(160): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[05-Jun-2020 01:17:18 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(160): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[08-Jun-2020 14:10:08 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(160): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[08-Jun-2020 16:02:38 UTC] PHP Warning:  fopen(): Filename cannot be empty in /home/ichwy5gpohii/public_html/clases/cargarArchivo_Edicionmasiva.class.php on line 115
+[08-Jun-2020 16:02:46 UTC] PHP Warning:  fopen(): Filename cannot be empty in /home/ichwy5gpohii/public_html/clases/cargarArchivo_Edicionmasiva.class.php on line 115
+[08-Jun-2020 16:02:59 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[08-Jun-2020 16:03:05 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[08-Jun-2020 22:28:24 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 85
+[08-Jun-2020 22:33:57 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 577
+[09-Jun-2020 15:01:16 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/account.php on line 3
+[09-Jun-2020 15:01:16 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/clases/account.class.php on line 21
+[09-Jun-2020 15:01:16 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 183
+[09-Jun-2020 15:01:16 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 310
+[09-Jun-2020 10:14:11 America/Bogota] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[09-Jun-2020 10:14:11 America/Bogota] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 259
+[09-Jun-2020 10:14:11 America/Bogota] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[09-Jun-2020 10:14:11 America/Bogota] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 259
+[09-Jun-2020 10:14:11 America/Bogota] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[09-Jun-2020 10:14:11 America/Bogota] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 259
+[09-Jun-2020 10:14:11 America/Bogota] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[09-Jun-2020 10:14:11 America/Bogota] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 259
+[09-Jun-2020 10:14:11 America/Bogota] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[09-Jun-2020 10:14:11 America/Bogota] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 259
+[09-Jun-2020 16:30:47 UTC] PHP Notice:  Undefined index: id_frecuencias in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 14
+[09-Jun-2020 16:30:47 UTC] PHP Notice:  Undefined index: id_aplicacion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 14
+[09-Jun-2020 16:30:47 UTC] PHP Notice:  Undefined index: id_lubricantes in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 14
+[09-Jun-2020 16:30:47 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[09-Jun-2020 16:30:47 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 1806
+[09-Jun-2020 16:30:47 UTC] PHP Notice:  Undefined offset: 0 in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 1809
+[09-Jun-2020 16:30:47 UTC] PHP Fatal error:  Using $this when not in object context in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 16
+[09-Jun-2020 16:40:13 UTC] PHP Fatal error:  Using $this when not in object context in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 14
+[09-Jun-2020 16:40:48 UTC] PHP Fatal error:  Call to undefined function vardump() in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 14
+[09-Jun-2020 16:41:11 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 86
+[09-Jun-2020 17:26:18 UTC] PHP Notice:  Undefined index: id_frecuencias in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 15
+[09-Jun-2020 17:26:18 UTC] PHP Notice:  Undefined index: id_aplicacion in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 15
+[09-Jun-2020 17:26:18 UTC] PHP Notice:  Undefined index: id_lubricantes in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 15
+[09-Jun-2020 17:27:38 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 49
+[10-Jun-2020 01:06:46 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 49
+[10-Jun-2020 01:06:46 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 49
+[11-Jun-2020 12:01:44 UTC] PHP Notice:  Undefined variable: _respuesta in /home/ichwy5gpohii/public_html/clases/metodos.class.php on line 105
+[11-Jun-2020 12:10:37 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[11-Jun-2020 12:11:36 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[11-Jun-2020 12:18:05 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[14-Jun-2020 13:11:01 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[14-Jun-2020 13:11:20 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[14-Jun-2020 13:11:52 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[15-Jun-2020 19:35:01 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[15-Jun-2020 14:35:01 America/Bogota] PHP Notice:  Undefined offset: -1 in /home/ichwy5gpohii/public_html/html2pdf/_class/myPdf.class.php on line 1275
+[15-Jun-2020 19:35:53 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[15-Jun-2020 19:36:03 UTC] PHP Warning:  mysqli_fetch_assoc() expects parameter 1 to be mysqli_result, boolean given in /home/ichwy5gpohii/public_html/clases/sql.php on line 338
+[15-Jun-2020 19:53:26 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[15-Jun-2020 19:54:07 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[15-Jun-2020 20:02:08 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[15-Jun-2020 20:04:52 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[15-Jun-2020 20:05:07 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting ']' in /home/ichwy5gpohii/public_html/rotulos_figura.php on line 42
+[16-Jun-2020 14:00:02 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/account.php on line 3
+[16-Jun-2020 14:00:02 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/clases/account.class.php on line 21
+[16-Jun-2020 14:00:02 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 183
+[16-Jun-2020 14:00:02 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 310
+[17-Jun-2020 12:05:44 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(156): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[17-Jun-2020 12:07:43 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(156): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[17-Jun-2020 12:07:52 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(156): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[17-Jun-2020 13:01:44 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(156): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[17-Jun-2020 13:02:01 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(156): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[17-Jun-2020 13:02:42 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Error numero: 1054 <hr> Verificar:Unknown column 'id_lubricante' in 'field list'<hr> Consulta:INSERT INTO simbologia (id_frecuencia, id_aplicacion, id_lubricante, descripcion, ruta, id_usuario) VALUES
+         (3,6,14,'Semanal_Amarillo_VERDE CLARO_Circulo_VERDE CLARO_ISO 46.png','EPM/imagenes/rotulos/',2)' in /home/ichwy5gpohii/public_html/clases/sql.php:212
+Stack trace:
+#0 /home/ichwy5gpohii/public_html/clases/crearHtml.class.php(956): sql->QuerySql('INSERT INTO sim...')
+#1 /home/ichwy5gpohii/public_html/rotulos_figura.php(156): crearHtml->insertar_rotulo_figuras('3', '6', '14', 'Semanal_Amarill...', 'EPM/imagenes/ro...', '2')
+#2 {main}
+  thrown in /home/ichwy5gpohii/public_html/clases/sql.php on line 212
+[17-Jun-2020 14:11:18 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/rotulos.php on line 3
+[17-Jun-2020 14:11:18 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 123
+[17-Jun-2020 14:11:18 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 183
+[17-Jun-2020 14:11:18 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 310
+[17-Jun-2020 14:11:18 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/rotulos.class.php on line 115
+[17-Jun-2020 14:11:18 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 1554
+[20-Jun-2020 12:16:11 UTC] PHP Notice:  Undefined variable: _respuesta in /home/ichwy5gpohii/public_html/clases/metodos.class.php on line 105
+[20-Jun-2020 13:43:59 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php<br>Línea : 1321<br><br>Imposible cargar la imagen <b>EPM/imagenes/rotulos/Por condici�n_Amarillo_NEGRO_Circulo_ROJO_ISO 68 AW.png</b>
+  thrown in /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php on line 1321
+[20-Jun-2020 13:45:24 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php<br>Línea : 1321<br><br>Imposible cargar la imagen <b>EPM/imagenes/rotulos/Por condici�n_Amarillo_NEGRO_Circulo_ROJO_ISO 68 AW.png</b>
+  thrown in /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php on line 1321
+[20-Jun-2020 13:49:06 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php<br>Línea : 1321<br><br>Imposible cargar la imagen <b>EPM/imagenes/rotulos/Por condici�n_Amarillo_NEGRO_Circulo_ROJO_ISO 68 AW.png</b>
+  thrown in /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php on line 1321
+[20-Jun-2020 19:35:25 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/reportes.php on line 3
+[20-Jun-2020 19:35:25 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 123
+[20-Jun-2020 19:35:25 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 183
+[20-Jun-2020 19:35:25 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 310
+[20-Jun-2020 19:35:52 UTC] PHP Parse error:  syntax error, unexpected '{' in /home/ichwy5gpohii/public_html/vistaImprimir.php on line 226
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/clasificaciones.php on line 3
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 123
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: bdatos in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 183
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 310
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: id_usuario in /home/ichwy5gpohii/public_html/clases/clasificaciones.class.php on line 61
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/clasificaciones.class.php on line 86
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 1543
+[20-Jun-2020 20:27:34 UTC] PHP Notice:  Undefined index: tipo_usuario in /home/ichwy5gpohii/public_html/clases/crearHtml.class.php on line 1554
+[22-Jun-2020 14:23:05 UTC] PHP Warning:  unlink(EPM/grupo1,2,3sist.ag.mot.airecomp.3.jpg): No such file or directory in /home/ichwy5gpohii/public_html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[24-Jun-2020 08:53:56 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php<br>Línea : 1321<br><br>Imposible cargar la imagen <b>EPM/compuertasistemadetransmision2.jpg</b>
+  thrown in /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php on line 1321
+[24-Jun-2020 09:06:24 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php<br>Línea : 1321<br><br>Imposible cargar la imagen <b>EPM/compuertasistemadetransmision2.jpg</b>
+  thrown in /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php on line 1321
+[24-Jun-2020 09:26:25 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php<br>Línea : 1321<br><br>Imposible cargar la imagen <b>EPM/compuertasistemadetransmision2.jpg</b>
+  thrown in /home/ichwy5gpohii/public_html/html2pdf/html2pdf.class.php on line 1321
+[24-Jun-2020 14:27:27 UTC] PHP Warning:  unlink(EPM/compuertasistemadetransmision2.jpg): No such file or directory in /home/ichwy5gpohii/public_html/carga_imagenes/clases/cargar_imagenes.class.php on line 227

@@ -1,0 +1,8 @@
+
+RewriteEngine on
+RewriteCond %{HTTP_HOST} ^desarrollo\.cartasdelubricacion\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.desarrollo\.cartasdelubricacion\.com$
+RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
+RewriteCond %{REQUEST_URI} !^/\.well-known/pki-validation/[A-F0-9]{32}\.txt(?:\ Comodo\ DCV)?$
+RewriteRule ^/?$ "https\:\/\/54\.67\.99\.38\/" [R=301,L]
+
