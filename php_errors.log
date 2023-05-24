@@ -1,0 +1,139 @@
+[31-Jan-2023 20:32:29 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[31-Jan-2023 21:10:11 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[31-Jan-2023 21:10:25 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[31-Jan-2023 21:10:38 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[31-Jan-2023 21:13:40 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[31-Jan-2023 21:14:03 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[31-Jan-2023 21:32:10 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[07-Feb-2023 19:32:40 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[07-Feb-2023 19:33:13 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[07-Feb-2023 14:40:37 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[07-Feb-2023 14:48:45 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[07-Feb-2023 14:50:03 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[07-Feb-2023 14:54:33 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[07-Feb-2023 14:56:19 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[07-Feb-2023 14:57:55 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[07-Feb-2023 15:04:08 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 06:50:21 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 07:46:04 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 07:48:52 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 11:46:53 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 11:47:13 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 11:48:01 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 12:46:11 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b>SMURFIT/conveyerpallethandler(1).jpg</b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[08-Feb-2023 18:18:42 UTC] PHP Warning:  unlink(SMURFIT/conveyerpallethandler(1).jpg): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[08-Feb-2023 18:19:32 UTC] PHP Warning:  unlink(SMURFIT/conveyerpallethandler(2).jpg): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[08-Feb-2023 18:19:42 UTC] PHP Warning:  unlink(SMURFIT/conveyerpallethandler(3).jpg): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[08-Feb-2023 18:19:51 UTC] PHP Warning:  unlink(SMURFIT/conveyerpallethandler(4).jpg): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[08-Feb-2023 18:20:01 UTC] PHP Warning:  unlink(SMURFIT/conveyerpallethandler(5).jpg): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[21-Feb-2023 20:09:25 America/Bogota] PHP Warning:  explode(): Empty delimiter in /var/www/html/vistaImprimir.php on line 218
+[25-Feb-2023 15:17:03 America/Bogota] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 61934385 bytes) in /var/www/html/html2pdf/_tcpdf_5.0.002/tcpdf.php on line 17028
+[06-Mar-2023 23:19:47 UTC] PHP Warning:  fopen(): Filename cannot be empty in /var/www/html/clases/cargarArchivo_cartas.class.php on line 118
+[07-Mar-2023 14:03:01 America/Bogota] PHP Fatal error:  Uncaught <span style="color: #AA0000; font-weight: bold;">ERROR n°6</span><br>Fichero : /var/www/html/html2pdf/html2pdf.class.php<br>Línea : 1319<br><br>Imposible cargar la imagen <b></b>
+  thrown in /var/www/html/html2pdf/html2pdf.class.php on line 1319
+[03-Apr-2023 14:20:56 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:21:15 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:21:17 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:22:34 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:22:44 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:22:45 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:24:58 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:26:45 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:26:51 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:37:15 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[03-Apr-2023 14:37:16 UTC] PHP Fatal error:  Uncaught exception 'Exception' with message 'Campo consecutivo es numerico!' in /var/www/html/clases/crearHtml.class.php:1877
+Stack trace:
+#0 /var/www/html/clases/mecanismos.class.php(298): crearHtml->save(Array)
+#1 [internal function]: mecanismos->guardarMecanismos()
+#2 /var/www/html/clases/crearHtml.class.php(133): call_user_func(Array)
+#3 /var/www/html/mecanismos.php(9): crearHtml->Iniciar()
+#4 {main}
+  thrown in /var/www/html/clases/crearHtml.class.php on line 1877
+[18-Apr-2023 18:43:33 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[18-Apr-2023 18:46:09 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[18-Apr-2023 18:53:40 UTC] PHP Warning:  unlink(): No such file or directory in /var/www/html/carga_imagenes/clases/cargar_imagenes.class.php on line 227
+[06-May-2023 12:47:43 UTC] PHP Warning:  fopen(): Filename cannot be empty in /var/www/html/clases/cargarArchivo_cartas.class.php on line 118

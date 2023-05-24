@@ -144,7 +144,7 @@ class Index extends crearHtml {
                                         <label for="nombre">Orden:</label>
                                         '.
                                         
-                                        $this->create_input('text','orden','orden','Orden de la imagen',false,'form-control required').
+                                        $this->create_input('number','orden','orden','Orden de la imagen','0',false,'form-control required').
                                         
                                         '
                                         
@@ -153,7 +153,7 @@ class Index extends crearHtml {
                                         <label for="nombre">width-ancho:</label>
                                         '.
                                         
-                                        $this->create_input('number','width','width','Ancho de la Imagen',false,'form-control required').
+                                        $this->create_input('number','width','width','Ancho de la Imagen','700',false,'form-control required').
                                         
                                         '
                                         
@@ -162,7 +162,7 @@ class Index extends crearHtml {
                                         <label for="nombre">height-alto:</label>
                                         '.
                                         
-                                        $this->create_input('number','height','height','Alto de la imagen',false,'form-control required').
+                                        $this->create_input('number','height','height','Alto de la imagen','500',false,'form-control required').
                                         
                                         '
                                         

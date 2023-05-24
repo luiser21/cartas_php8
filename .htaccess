@@ -1,8 +1,11 @@
+Options -Indexes
 
-RewriteEngine on
-RewriteCond %{HTTP_HOST} ^desarrollo\.cartasdelubricacion\.com$ [OR]
-RewriteCond %{HTTP_HOST} ^www\.desarrollo\.cartasdelubricacion\.com$
-RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
-RewriteCond %{REQUEST_URI} !^/\.well-known/pki-validation/[A-F0-9]{32}\.txt(?:\ Comodo\ DCV)?$
-RewriteRule ^/?$ "https\:\/\/54\.67\.99\.38\/" [R=301,L]
-
+php_flag html_errors off
+php_flag display_errors off
+php_flag log_errors on
+php_flag ignore_repeated_errors off
+php_flag ignore_repeated_source off
+php_flag report_memleaks on
+php_flag track_errors on
+php_value docref_root 0
+php_value docref_ext 0

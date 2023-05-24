@@ -179,9 +179,6 @@ class crearHtml extends sql{
     
     function menuAdmin(){
         $open = ( strpos($_SERVER['SCRIPT_NAME'],'generarOt.php') )? 'open' : ''; 
-         
-		$html ='';
-        if($_SESSION["bdatos"]<>'cartas_inicio'){
         $html = '<li class="nav-dropdown">
                             <a href="#" title="CONFIGURAR CARTAS">
                                 <i class="fa  fa-fw fa-cogs"></i>CONFIGURAR CARTAS
@@ -269,11 +266,6 @@ class crearHtml extends sql{
                                          Unidades
                                     </a>
                                 </li>
-                                <li>
-                                    <a href="cargarArchivo_Edicionmasiva.php" title="Edicion Masiva">
-                                         Edicion Masiva
-                                    </a>
-                                </li>
                         </ul>
 <li class="nav-dropdown">
                                 <a href="#" title="CONFIGURAR CARTAS">
@@ -319,7 +311,7 @@ class crearHtml extends sql{
                                          Usuarios
                                     </a>
                                 </li> ';
-              if($_SESSION["tipo_usuario"]==2 || $_SESSION["tipo_usuario"]==1){
+                  if($_SESSION["dueno"]==1){
                       $html .= '<li>
                                     <a href="parametros.php" title="Parametros">
                                          Parametros
@@ -353,9 +345,9 @@ class crearHtml extends sql{
                                                                                          
                             </ul>
                         </li>';
- 			$sql = 'SELECT lubrimaq FROM parametros';
+			$sql = 'SELECT lubrimaq FROM parametros';
         		$datos = $this->Consulta($sql);
-                        if(@$datos[0]['lubrimaq'] == 1){
+                        if($datos['lubrimaq'] == 1){
                             $html .= '
                         <li class="nav-dropdown  '.$open.'">
                             <a href="#" title="Forms">
@@ -367,7 +359,7 @@ class crearHtml extends sql{
                                 <li><a href="verOt.php" title="Buscar una programaci&oacute;n">Ver Programaci&oacute;n</a> </li>
                                 <li><a href="editarOt.php" title="Editar una programaci&oacute;n">Editar Programaci&oacute;n</a> </li>
                                 <li><a href="cargarArchivo.php" title="Editar una programaci&oacute;n">Editar Programaci&oacute;n Masivo</a> </li>
-                                <li><a href="exportarotscerradas.php" title="Exportar OTs Cerradas">Exportar OTs Cerradas</a></li>                                
+                              <!--  <li><a href="#" title="Cerrar ot">Cerrar Ot</a></li>-->                                
                             </ul>
                         </li>';
                         }
@@ -385,9 +377,6 @@ class crearHtml extends sql{
                                 <li>
                                     <a href="reportes.php" title="Informes">Imprimir Cartas</a>
                                 </li>
-								 <li>
-                                    <a href="https://'.$_SERVER['HTTP_HOST'].'/leerqr.php" title="Informes">Leer Codigo QR</a>
-                                </li>
                                                              
                             </ul>
                         </li>
@@ -399,15 +388,14 @@ class crearHtml extends sql{
                             </a>
                             <ul class="nav-sub">
                                 <li>
-                                    <a href="lubricanteplanta.php" title="Lubricantes por planta">Lubricantes por planta</a>
+                                    <a href="informes.php" title="Informes">Lubricantes por carta</a>
                                 </li>
                                 <li>
-                                    <a href="rotuloplanta.php" title="Rotulos por planta">Rotulos por planta</a>
+                                    <a href="javascript;" title="Cantidad de rotulos">Cantidad de Rotulos</a>
                                 </li>
                             </ul>
                         </li>
                     ';
-        }
                     return $html;
     }
     
@@ -641,7 +629,7 @@ function menuLogueado(){
     <td align="center">&nbsp;</td>
   </tr>
   <tr>
-    <td align="center" style="font-size:14px;">Informaci?n importante:</td>
+    <td align="center" style="font-size:14px;">Información importante:</td>
   </tr>
   <tr>
     <td align="center">&nbsp;</td>
@@ -721,7 +709,7 @@ function menuLogueado(){
     <td align="center">&nbsp;</td>
   </tr>
   <tr>
-    <td align="center" style="font-size:14px;">Informaci?n importante:</td>
+    <td align="center" style="font-size:14px;">Información importante:</td>
   </tr>
   <tr>
     <td align="center">&nbsp;</td>
@@ -790,7 +778,7 @@ function menuLogueado(){
     function generarreporte($planta,$seccion,$equipo){
         
         $sql = 'select e.descripcion as MAQUINA, e.CODIGO_CARTA, SE.descripcion AS SECCION
-,e.id_fabricante, e.id_equipos, pl.descripcion as PLANTA,pl.ubicacion as UBICACION,e.CODIGO_EMPRESA from equipos e
+,e.id_fabricante, e.id_equipos, pl.descripcion as PLANTA,e.CODIGO_EMPRESA from equipos e
 INNER JOIN secciones SE ON SE.id_secciones=e.id_secciones
 INNER JOIN plantas pl on pl.id_planta=SE.id_planta
 where e.activo=1 AND SE.activo=1 ';
@@ -804,29 +792,11 @@ where e.activo=1 AND SE.activo=1 ';
     if($equipo<>0){
         $sql.=" AND e.id_equipos=".$equipo;
     }
-    $sql.=" ORDER BY pl.consecutivo, SE.consecutivo,e.consecutivo  ";
+    $sql.=" ORDER BY pl.consecutivo, SE.consecutivo,e.CODIGO_CARTA ";
    
 /*$sql.=" AND e.id_equipos in 
 (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,
 47,48,49,50,51)";*/
-       
-        $tipo = $this->Consulta($sql);
-        
-        return $tipo;
-    }
-	function generarreporte_qr($mecanismo){
-        
-        $sql = 'select e.descripcion as MAQUINA, e.CODIGO_CARTA, SE.descripcion AS SECCION
-,e.id_fabricante, e.id_equipos, pl.descripcion as PLANTA,pl.ubicacion as UBICACION,e.CODIGO_EMPRESA from equipos e
-INNER JOIN secciones SE ON SE.id_secciones=e.id_secciones
-INNER JOIN plantas pl on pl.id_planta=SE.id_planta
-INNER JOIN componentes CO ON CO.id_equipos=e.id_equipos
-INNER JOIN mecanismos ME ON ME.id_componente = CO.id_componentes
-where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
-
-    
-    $sql.=" ORDER BY pl.consecutivo, SE.consecutivo,e.consecutivo  ";
-   
        
         $tipo = $this->Consulta($sql);
         
@@ -842,7 +812,7 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
         
         return $tipo;
         
-    } 
+    }
     function generarreporte2($equipos){
         
         $sql = 'SELECT
@@ -850,8 +820,6 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
             	CO.descripcion AS COMPONENTE,
             	ME.id_mecanismos AS ID_MECA,
             	ME.descripcion AS MECANISMO,
-				ME.codigoempresa AS CODIGOEMPRESA,
-                ME.consecutivo AS CONSECUTIVO,
             	LU.CLASE,
             	LU.TIPO,
             	LU.CATEGORIA,
@@ -882,83 +850,13 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
             WHERE
             	CO.id_equipos = '.$equipos.'
             ORDER BY
-            	CO.consecutivo,ME.consecutivo ';
+            	CO.consecutivo ';
         //  echo  $sql;exit();
         $tipo = $this->Consulta($sql);
         
         return $tipo;
     }
     
-	function generarreporte2_qr($mecanismo){
-        
-        $sql = 'SELECT
-            	CO.id_componentes,
-            	CO.descripcion AS COMPONENTE,
-            	ME.id_mecanismos AS ID_MECA,
-            	ME.descripcion AS MECANISMO,
-				ME.codigoempresa AS CODIGOEMPRESA,
-                ME.consecutivo AS CONSECUTIVO,
-            	LU.CLASE,
-            	LU.TIPO,
-            	LU.CATEGORIA,
-            	LU.descripcion AS NOM_LUBRICANTE,
-            	LU.MARCA,
-            	CL.descripcion AS CLASIFICACION,
-            	MET.descripcion AS METODO,
-        	    TA.descripcion AS TAREAS,
-	            FRE.dias_horas AS FRECUENCIAS,
-	            MEC.PUNTOS,
-                MEC.cantidad,
-                UNI.abreviatura,
-                UNIF.abreviatura as abreviaturaf,
-                SIM.ruta AS RUTA,
-                SIM.descripcion AS ROTULO,
-				max(OT.fecha_real) AS ultejec
-            FROM
-            	componentes CO
-            INNER JOIN mecanismos ME ON ME.id_componente = CO.id_componentes
-            INNER JOIN mec_met MEC ON MEC.id_mecanismos=ME.id_mecanismos
-            LEFT JOIN lubricantes LU ON LU.id_lubricantes=MEC.cod_lubricante
-            LEFT JOIN clasificaciones CL ON CL.id_clasificaciones=LU.cod_clasificacion
-            LEFT JOIN metodos MET ON MET.id_metodos=MEC.id_metodos
-            LEFT JOIN tareas TA ON TA.id_tareas=MEC.id_tareas
-			LEFT JOIN ot_detalle OT ON OT.id_mecanismos=MEC.id_mecanismos AND OT.id_tareas=TA.id_tareas AND OT.ejecutado=1
-            LEFT JOIN frecuencias FRE ON FRE.id_frecuencias=MEC.id_frecuencias
-            LEFT JOIN unidades UNI ON UNI.id_unidades=MEC.id_unidad_cant
-            LEFT JOIN unidades UNIF ON UNIF.id_unidades=FRE.id_unidad
-            LEFT JOIN simbologia SIM ON SIM.id_simbologia=MEC.id_simbologia
-            WHERE
-            	ME.id_mecanismos = '.$mecanismo.'
-            ORDER BY
-            	CO.consecutivo,ME.consecutivo ';
-        //  echo  $sql;exit();
-        $tipo = $this->Consulta($sql);
-        
-        return $tipo;
-    }
-	function generarreporte3_qr(){
-        
-        $sql = 'SELECT id_mecanismos ID_MECA, descripcion as MECANISMO,codigoempresa AS CODIGOEMPRESA from mecanismos WHERE activo = 1 and qr=1';
-        //  echo  $sql;exit();
-        $tipo = $this->Consulta($sql);
-        
-        return $tipo;
-    }
-    function updateMasivo($tabla='',$arryaData=array(),$id_detalle=''){
-        $contador=0;
-        foreach($arryaData as $valor){
-            $contador++;
-            $Query1="UPDATE ".$tabla." SET
-                    minutos_ejec_real=".$valor['minutos_ejec_real']."
-                    ,cantidad_real=".$valor['cantidad_real']."
-                    ,fecha_real=trim('".$valor['fecha_real']."')
-                    ,ejecutado=".$valor['ejecutado']."
-                    ,observaciones_ejec='".$valor['observaciones_ejec']."'
-                    WHERE ".$id_detalle."=".$valor['id_detalle'];
-            $this->QuerySql( $Query1 ); 
-        }
-        return $contador;
-    }
     function rotulo_figuras($frecuencia=0,$aplicacion=0,$lubricante=0){
           
         if($frecuencia==0 && $aplicacion==0 && $lubricante==0){
@@ -1006,65 +904,6 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
                     where m.id_frecuencias > 0
                     and m.cod_lubricante > 0
                     and m.id_aplicacion > 0 ";
-                    if($frecuencia<>0){
-                        $sql.=" AND m.id_frecuencias=$frecuencia ";
-                    }
-                    if($aplicacion<>0){
-                        $sql.=" AND m.id_aplicacion=$aplicacion ";
-                    }
-                    if($lubricante<>0){
-                        $sql.=" AND m.cod_lubricante=$lubricante ";
-                    }
-                    $sql.=" order by m.id_frecuencias, m.id_aplicacion, m.cod_lubricante ";
-                    //echo $sql;
-        $tipo = $this->Consulta($sql); 
-        
-        return $tipo;
-    }
-	 function rotulo_figuras_nuevas($frecuencia=0,$aplicacion=0,$lubricante=0){
-          
-        if($frecuencia==0 && $aplicacion==0 && $lubricante==0){
-            $Query1="DELETE FROM simbologia";
-            $this->QuerySql( $Query1 ); 
-        }
-        $sql = "SELECT DISTINCT f.descripcion Frecuencia,l.figura Figura,
-                    CASE l.clase
-                    	WHEN 'Mineral' THEN 'Amarillo'
-                    	WHEN 'Sintetico' THEN 'Azul'
-                    	WHEN 'Vegetal' THEN 'Verde'
-                    ELSE 'NA'
-                    END as Color_Borde,
-                    c.descripcion Color_Fig_Ext,
-                    CASE l.categoria
-                            WHEN 'H1' THEN 'Cuadrado'
-                            WHEN 'H2' THEN 'Circulo'
-                            WHEN 'H3' THEN 'Triangulo'
-                            ELSE 'NA'
-                    END as Fig_Interna,
-                    l.figura Color_Fig_Interna, cl.abreviatura Texto_Fig_Interna,
-                    CONCAT(l.figura, '_', CASE l.clase
-                                  	WHEN 'Mineral' THEN 'Amarillo'
-                            		WHEN 'Sintetico' THEN 'Azul'
-                                    WHEN 'Vegetal' THEN 'Verde'
-                                  	ELSE 'NA'
-                    END, '_', c.descripcion, '_', CASE l.categoria
-                                  	WHEN 'H1' THEN 'Cuadrado'
-                            		WHEN 'H2' THEN 'Circulo'
-                                    WHEN 'H3' THEN 'Triangulo'
-                                  	ELSE 'NA'
-                    END, '_',l.figura, '_', cl.abreviatura, '.png') Archivo,
-                    m.id_frecuencias,
-                    m.id_aplicacion,
-                    m.cod_lubricante,
-                    c.hexadecimal hexa_color_ext
-                    FROM mec_met m
-                    inner join lubricantes l on (m.cod_lubricante=l.id_lubricantes)
-                    inner join aplicaciones_lub a on (m.id_aplicacion=a.id_aplicacion)
-                    inner join clasificaciones cl on (l.cod_clasificacion=cl.id_clasificaciones)
-                    inner join frecuencias f on (m.id_frecuencias=f.id_frecuencias)
-                    inner join colores c on (l.color=c.id_colores)
-                    where m.id_frecuencias > 0
-                    and m.cod_lubricante > 0 ";
                     if($frecuencia<>0){
                         $sql.=" AND m.id_frecuencias=$frecuencia ";
                     }
@@ -1674,26 +1513,14 @@ $html .='    });
     function Imagenes($Campo, $Accion = 0,$formulario='formCrear'){
         switch( $Accion ){
             case 0:
-                if(	$_SESSION["tipo_usuario"]==3){
                 return <<<OE
-                CONCAT(  '<div class="fa fa-edit" style="cursor:pointer" title="Editar"  />' ) Editar
-OE;
-                }else{
-                    return <<<OE
                 CONCAT(  '<div class="fa fa-edit" style="cursor:pointer" title="Editar" ONCLICK=javascript:fn_editar(',  `$Campo` ,  ',\'{$this->_file}\'); />' ) Editar
 OE;
-                }
             break;
             case 1:
-                if(	$_SESSION["tipo_usuario"]==3){
                 return <<<OE
-                CONCAT(  '<div class="icon-ban" style="cursor:pointer" title="Inactivar"  />' ) Eliminar
-OE;
-                }else{
-                    return <<<OE
                 CONCAT(  '<div class="icon-ban" style="cursor:pointer" title="Inactivar" ONCLICK=javascript:fn_eliminar(',  `$Campo` ,  ',\'{$this->_file}\',\'{$formulario}\'); />' ) Eliminar
 OE;
-                }
             break;
             case 2:
                 return <<<OE
@@ -1721,50 +1548,20 @@ OE;
 OE;
                 break;
             case 7:
-                if(	$_SESSION["tipo_usuario"]==3){
                 return <<<OE
-                CONCAT(  '<div class="fa fa-edit" style="cursor:pointer" title="Editar"  />' ) Editar
-OE;
-                }else{
-                    return <<<OE
                 CONCAT(  '<div class="fa fa-edit" style="cursor:pointer" title="Editar" ONCLICK=javascript:fn_editar(', t.`$Campo` ,  ',\'{$this->_file}\'); />' ) Editar
 OE;
-                }
                 break;
             case 8:
-                if(	$_SESSION["tipo_usuario"]==3){
                 return <<<OE
-                CONCAT(  '<div class="icon-ban" style="cursor:pointer" title="Inactivar"  />' ) Eliminar
-OE;
-                }else{
-                    return <<<OE
                 CONCAT(  '<div class="icon-ban" style="cursor:pointer" title="Inactivar" ONCLICK=javascript:fn_eliminar(',  t.`$Campo` ,  ',\'{$this->_file}\',\'{$formulario}\'); />' ) Eliminar
 OE;
-                }
                 break;
             case 9:
                 return <<<OE
                 CONCAT('<a class="thumbnail" href="#thumb"><img src="',s.ruta,s.descripcion,'" width="50" height="50" /><span><img src="',s.ruta,s.descripcion,'" class="imgderecha" /></span></a>') imagen
 OE;
                 break;
-            case 10:
-                return <<<OE
-                CONCAT(  '<div class="fa fa-reorder" style="cursor:pointer" title="Ver Programacion" ONCLICK=javascript:irProgramacion(',  `$this->PrimaryKey` ,  '); />' ) Ver_Programacion
-OE;
-            case 11:
-                return <<<OE
-                CONCAT(  '<div class="icon-ban" style="cursor:pointer"   />' ) TIPOUSUARIO
-OE;
-                break;
-            case 12:
-                return <<<OE
-                CONCAT('<a class="thumbnail" href="#thumb"><img src="',e.LOGO,'" width="100" height="100" /><span></span></a>') Logo_Empresa
-OE;
-                break;
-            case 13:
-                return <<<OE
-                CONCAT('<a class="thumbnail" href="#thumb"><img src="',e.LOGO2,'" width="100" height="100" /><span></span></a>') Logo_cliente
-OE;
             default:
                 return "";
             break;
@@ -1883,7 +1680,7 @@ function save($Data = array(), $Parametros = array() ){
         
 }    
 
-function guardar_imagen($tabla,$equipo,$file,$ruta,$orden,$width,$height){
+function guardar_imagen($tabla,$equipo,$file,$ruta){
     
         $New = false;
         $sql="SELECT count(1) as CONTAR FROM $tabla WHERE file = '".$file."' and id_equipos='".$equipo."'";
@@ -1892,44 +1689,17 @@ function guardar_imagen($tabla,$equipo,$file,$ruta,$orden,$width,$height){
             $New = true;
             if( $New ){
                 
-                $Query = "INSERT INTO $tabla (description,file,id_equipos,orden,width,height) VALUES ('".$ruta."','".$file."',$equipo,$orden,$width,$height)";
+                $Query = "INSERT INTO $tabla (description,file,id_equipos) VALUES ('".$ruta."','".$file."',$equipo)";
             }
             try{
                 $_respuesta = "El archivo $file se ha almacenado de forma exitosa.<br>";
                 $this->QuerySql( $Query );
-                $Query2="DELETE FROM $tabla WHERE file='' AND  description=''";
-                $this->QuerySql( $Query2 );
             }catch(Exception $e){
                 $_respuesta =  $e->getMessage();
             }
         }else{
             $_respuesta = "Imagen $file ya Existe Verificar.<br>";
         }
-        return $_respuesta;
-        
-    }  
-    function guardar_imagen_empresa($tabla,$equipo,$nombre,$tipo,$ubicacion,$file,$ruta,$file2){
-        
-     
-                 
-        $Query = "UPDATE $tabla SET NOMBRE='".$nombre."', TIPOACTIVIDAD='".$tipo."',ubicacion='".$ubicacion."' ";
-        if($file<>'' && $file2<>''){
-            $Query.= ",LOGO='".$ruta.$file."',LOGO2='".$ruta.$file2."' ";
-        }elseif($file<>'' && $file2==''){
-            $Query.= ",LOGO='".$ruta.$file."' ";
-        }elseif($file=='' && $file2<>''){
-            $Query.= ",LOGO2='".$ruta.$file2."' ";
-        }
-        $Query.= " WHERE id_empresa='".$equipo."' ";
-       
-        try{
-            $_respuesta = "El archivo $file se ha almacenado de forma exitosa.<br>";
-            $this->QuerySql( $Query );
-           
-        }catch(Exception $e){
-            $_respuesta =  $e->getMessage();
-        }
-       
         return $_respuesta;
         
     }  
@@ -2035,129 +1805,6 @@ function tablaCheckbox($ArrayValores,$Nombre,$Id){
 		
 		return $Check;		
 	   }
-    }
-    
-    function EnviarCorreo($Desde, $ParaQuienArray, $Titulo, $Cuerpo, $HTML = false,
-        $CCArray = array(), $CCOArray = array(), $Respuesta = "",
-        $AttachmentArray = array(), $bind = 0
-        ){
-            require_once("phpmailer/class.phpmailer.php");
-            require_once("phpmailer/class.smtp.php");
-            
-            $nivel_error=0;
-            $isValidaConexion=FALSE;
-            
-            $mail = new PHPMailer();
-            $mail->IsSMTP();                               // send via SMTP
-
-            $httpHost = explode('.',$_SERVER['HTTP_HOST']);           
-                
-            $mail->Host     = "localhost"; // SMTP servers
-            $mail->SMTPAuth = false;     // turn on SMTP authentication
-            $mail->Username = $httpHost[1]."@".$httpHost[1].".com";  // SMTP username
-            $mail->Password = $httpHost[1]; // SMTP password
-            $mail->language = 'es';    
-            
-            /**
-             *
-             * porcion de codigo para validar que halla conectividad con el servidor de smtp
-             */
-            $nivel_error=error_reporting();
-            
-            error_reporting(E_ERROR);
-            $isValidaConexion=$mail->SmtpConnect();
-            
-            error_reporting($nivel_error);
-            /**
-             *
-             * fin porcion de codigo para validar que halla conectividad con el servidor de smtp
-             */
-            if($isValidaConexion)
-            {
-                
-                
-                if (strpos($Desde,"|")===false) {$offset = 0;} else {$offset = 1;}
-                $NombreDe = substr($Desde,0,strpos($Desde,"|"));
-                $De = substr($Desde,strpos($Desde,"|")+$offset);
-                
-                $mail->From     = $De;
-                $mail->FromName = $NombreDe;
-                
-                foreach ($ParaQuienArray as $IdParaQuien => $ParaQuien)
-                {
-                    if (strpos($ParaQuien,"|")===false) {$offset = 0;} else {$offset = 1;}
-                    $NombrePara = substr($ParaQuien,0,strpos($ParaQuien,"|"));
-                    $Para = substr($ParaQuien,strpos($ParaQuien,"|")+$offset);
-                    
-                    $mail->AddAddress($Para, $NombrePara);
-                }
-                
-                $mail->WordWrap = 50;                              // set word wrap
-                
-                foreach ($CCArray as $IdCC => $CC)
-                {
-                    if (strpos($CC,"|")===false) {$offset = 0;} else {$offset = 1;}
-                    $NombreCC = substr($CC,0,strpos($CC,"|"));
-                    $CC = substr($CC,strpos($CC,"|")+$offset);
-                    
-                    $mail->AddCC($CC, $NombreCC);
-                }
-                
-                foreach ($CCOArray as $IdCCO => $CCO)
-                {
-                    if (strpos($CCO,"|")===false) {$offset = 0;} else {$offset = 1;}
-                    $NombreCCO = substr($CCO,0,strpos($CCO,"|"));
-                    $CCO = substr($CCO,strpos($CCO,"|")+$offset);
-                    
-                    $mail->AddBCC($CCO, $NombreCCO);
-                }
-                
-                foreach ($AttachmentArray as $IdAttachment => $Attachment)
-                {
-                    $mail->AddAttachment($Attachment);      // attachment
-                }
-                
-                if ($Respuesta != "")
-                {
-                    if(!is_array($Respuesta)){
-                        if (strpos($Respuesta,"|")===false) {$offset = 0;} else {$offset = 1;}
-                        $NombreResponderA = substr($Respuesta,0,strpos($Respuesta,"|"));
-                        $ResponderA = substr($Respuesta,strpos($Respuesta,"|")+$offset);
-                        
-                        $mail->AddReplyTo($ResponderA,$NombreResponderA);
-                    }
-                    
-                }
-                
-                $mail->IsHTML($HTML);// send as HTML
-                
-                $mail->Subject  =  $Titulo;
-                $mail->Body     =  $Cuerpo;
-                if ($HTML==true) { $mail->AltBody = HTMLToText($Cuerpo); } else { $mail->AltBody = $Cuerpo; }
-             
-                if(!$mail->Send())
-                {
-                    # Se adiciona validacion para variables bind
-                    # Julie Sarmiento <sarmientoj@globalhitss.com>
-                    # 06/04/2016
-                    if($bind == 0){
-                        echo "Correo no enviado";
-                        echo "Mailer Error: " . $mail->ErrorInfo;
-                        $isValidaConexion=FALSE;
-                    }
-                    
-                } else {
-                    # Se adiciona validacion para variables bind
-                    # Julie Sarmiento <sarmientoj@globalhitss.com>
-                    # 06/04/2016
-                    if($bind == 0){
-                        echo "Correo enviado";
-                    }
-                }
-                
-                //Correo
-                return $isValidaConexion;
-            }
     }
 }
 ?>

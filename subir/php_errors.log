@@ -1,0 +1,28 @@
+[16-Oct-2022 04:43:58 UTC] PHP Warning:  include(./clases/packege.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 04:43:58 UTC] PHP Warning:  include(): Failed opening './clases/packege.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 04:43:58 UTC] PHP Warning:  include(./clases/login.class.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 04:43:58 UTC] PHP Warning:  include(): Failed opening './clases/login.class.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 04:43:58 UTC] PHP Fatal error:  Class 'Index' not found in /var/www/html/subir/login.php on line 4
+[16-Oct-2022 04:46:42 UTC] PHP Warning:  include(./clases/packege.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 04:46:42 UTC] PHP Warning:  include(): Failed opening './clases/packege.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 04:46:42 UTC] PHP Warning:  include(./clases/login.class.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 04:46:42 UTC] PHP Warning:  include(): Failed opening './clases/login.class.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 04:46:42 UTC] PHP Fatal error:  Class 'Index' not found in /var/www/html/subir/login.php on line 4
+[16-Oct-2022 05:02:37 UTC] PHP Warning:  include(./clases/packege.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 05:02:37 UTC] PHP Warning:  include(): Failed opening './clases/packege.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 05:02:37 UTC] PHP Warning:  include(./clases/login.class.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 05:02:37 UTC] PHP Warning:  include(): Failed opening './clases/login.class.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 05:02:37 UTC] PHP Fatal error:  Class 'Index' not found in /var/www/html/subir/login.php on line 4
+[16-Oct-2022 05:05:16 UTC] PHP Warning:  include(./clases/packege.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 05:05:16 UTC] PHP Warning:  include(): Failed opening './clases/packege.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 05:05:16 UTC] PHP Warning:  include(./clases/login.class.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 05:05:16 UTC] PHP Warning:  include(): Failed opening './clases/login.class.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 05:05:16 UTC] PHP Fatal error:  Class 'Index' not found in /var/www/html/subir/login.php on line 4
+[16-Oct-2022 05:05:32 UTC] PHP Warning:  include(./clases/packege.php): failed to open stream: No such file or directory in /var/www/html/subir/forum.php on line 3
+[16-Oct-2022 05:05:32 UTC] PHP Warning:  include(): Failed opening './clases/packege.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/forum.php on line 3
+[16-Oct-2022 05:05:32 UTC] PHP Fatal error:  Class 'crearHtml' not found in /var/www/html/subir/clases/forum.class.php on line 11
+[16-Oct-2022 05:05:38 UTC] PHP Warning:  include(./clases/packege.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 05:05:38 UTC] PHP Warning:  include(): Failed opening './clases/packege.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 2
+[16-Oct-2022 05:05:38 UTC] PHP Warning:  include(./clases/login.class.php): failed to open stream: No such file or directory in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 05:05:38 UTC] PHP Warning:  include(): Failed opening './clases/login.class.php' for inclusion (include_path='.:/usr/share/php:/usr/share/pear') in /var/www/html/subir/login.php on line 3
+[16-Oct-2022 05:05:38 UTC] PHP Fatal error:  Class 'Index' not found in /var/www/html/subir/login.php on line 4

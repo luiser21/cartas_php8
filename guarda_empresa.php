@@ -11,6 +11,8 @@ ini_set('memory_limit', '512M');
 setlocale(LC_ALL, 'es_ES.UTF-8');
 $mostrar="";
 
+
+
 //Como el elemento es un arreglos utilizamos foreach para extraer todos los valores
 if(!empty($_POST["NOMBRE"])){
     
@@ -33,37 +35,45 @@ if(!empty($_POST["NOMBRE"])){
                 mkdir($directorio, 0777) or die("No se puede crear el directorio de extracci&oacute;n");
             }
             $filename=str_replace(" ", '', $filename);
-            $filename=str_replace("Ñ", '', $filename);
-            $filename=str_replace("Ñ", 'N', $filename);
-            $filename=str_replace("ñ", 'n', $filename);
+            $filename=str_replace("ï¿½", '', $filename);
+            $filename=str_replace("ï¿½", 'N', $filename);
+            $filename=str_replace("ï¿½", 'n', $filename);
             $filename=str_replace("-", '', $filename);
             $filename=str_replace("/", '', $filename);
             $filename=strtoupper($filename);
             
             $filename2=str_replace(" ", '', $filename2);
-            $filename2=str_replace("Ñ", '', $filename2);
-            $filename2=str_replace("Ñ", 'N', $filename2);
-            $filename2=str_replace("ñ", 'n', $filename2);
+            $filename2=str_replace("ï¿½", '', $filename2);
+            $filename2=str_replace("ï¿½", 'N', $filename2);
+            $filename2=str_replace("ï¿½", 'n', $filename2);
             $filename2=str_replace("-", '', $filename2);
             $filename2=str_replace("/", '', $filename2);
             $filename2=strtoupper($filename2);
             
             $dir=opendir($directorio); //Abrimos el directorio de destino
-            $target_path = $directorio.'/'.$filename; //Indicamos la ruta de destino, así como el nombre del archivo
-            $target_path2 = $directorio.'/'.$filename2; //Indicamos la ruta de destino, así como el nombre del archivo
+            $target_path = $directorio.'/'.$filename; //Indicamos la ruta de destino, asï¿½ como el nombre del archivo
+            $target_path2 = $directorio.'/'.$filename2; //Indicamos la ruta de destino, asï¿½ como el nombre del archivo
             
             //Movemos y validamos que el archivo se haya cargado correctamente
             //El primer campo es el origen y el segundo el destino
             if(move_uploaded_file($source, $target_path) && move_uploaded_file($source2, $target_path2)) {
+            	
                 $arrImagenes = $dbgestion->guardar_imagen_empresa('empresas',$_POST["id_empresa"],$_POST["NOMBRE"],
                     $_POST["TIPOACTIVIDAD"],$_POST["ubicacion"],$filename,$directorio,$filename2);
                 $mostrar.= $arrImagenes;
                 //echo "El archivo $filename se ha almacenado de forma exitosa.<br>";
             } else {
-                $_respuesta = 'Ha ocurrido un error, por favor inténtelo de nuevo.<br>';
+                $_respuesta = 'Ha ocurrido un error, por favor intï¿½ntelo de nuevo.<br>';
                 $mostrar.= $_respuesta;
             }
             closedir($dir); //Cerramos el directorio de destino
+        }else{
+        	$filename='';
+        	$filename2='';
+        	$directorio='';
+        	 $arrImagenes = $dbgestion->guardar_imagen_empresa('empresas',$_POST["id_empresa"],$_POST["NOMBRE"],
+                    $_POST["TIPOACTIVIDAD"],$_POST["ubicacion"],$filename,$directorio,$filename2);
+             $mostrar.= $arrImagenes;
         }
                
     ?>
@@ -83,7 +93,7 @@ if(!empty($_POST["NOMBRE"])){
           buttons: {
             Ok: function() {
               $( this ).dialog( "close" );
-              window.location = "empresas.php";
+              //window.location = "empresas.php";
             }
           }
         });

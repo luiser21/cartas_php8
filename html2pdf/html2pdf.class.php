@@ -1,6 +1,4 @@
 <?php
-set_time_limit(99999999); 
-ini_set('max_execution_time', 0);
 /**
  * HTML2PDF Librairy - main class
  *
