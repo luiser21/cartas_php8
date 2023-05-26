@@ -45,7 +45,7 @@ class Tareasaltoriesgo extends crearHtml{
                                         
                                     </div>
                                     <div class="form-group">
-                                        <label for="id_cursos">Codigo Empresa:</label>
+                                        <label for="id_cursos">Codigo Alto Riesgo:</label>
                                         '.$this->create_input('text','codigo_tarea','codigo_tarea','Codigo de la tarea alto riesgo',false,'form-control required').'
                                         
                                     </div> 

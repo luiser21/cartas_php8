@@ -45,7 +45,7 @@ class Rutas extends crearHtml{
                                         
                                     </div>
                                     <div class="form-group">
-                                        <label for="id_cursos">Codigo Empresa:</label>
+                                        <label for="id_cursos">Codigo Ruta:</label>
                                         '.$this->create_input('text','codigo_ruta','codigo_ruta','Codigo de la ruta',false,'form-control required').'
                                         
                                     </div> 

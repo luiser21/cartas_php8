@@ -638,6 +638,19 @@ function control(f){
     alert('Extension no valida, solo se permiten imagenes tipo jpg');
 }
 
+function controlpdf(f){
+    var ext=['pdf','PDF'];
+    var v=f.value.split('.').pop().toLowerCase();
+    for(var i=0,n;n=ext[i];i++){
+        if(n.toLowerCase()==v)
+            return
+    }
+    var t=f.cloneNode(true);
+    t.value='';
+    f.parentNode.replaceChild(t,f);
+    alert('Extension no valida, solo se permiten archivos PDF);
+}
+
 function fn_guarda_masivo_lubricante(){
     if(validar_all('required')){
         var datos = $('#formCrear').serializeArray();
@@ -978,6 +991,11 @@ function fn_generarTest(id,f,formulario){
 }
 function fn_generar_carta_equipo(id,f,formulario){
 		window.open("pdf.php?plantas=0&seccion=0&equipo=" + id, '_blank');
+		
+}
+
+function fn_generar_pdf(id,f,formulario){
+		window.open("pdf.php?id_procedimiento=" + id, '_blank');
 		
 }
 

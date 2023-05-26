@@ -533,7 +533,7 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".tareas_alto_riesgo (
   PRIMARY KEY (id_tareas_alto_riesgo)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 
-CREATE TABLE cartas_".$this->_datos['descripcion']."rutas (
+CREATE TABLE cartas_".$this->_datos['descripcion'].".rutas (
   id_rutas int(11) NOT NULL AUTO_INCREMENT,
   codigo_ruta varchar(255) NOT NULL,
   descripcion varchar(255) NOT NULL,
@@ -541,6 +541,17 @@ CREATE TABLE cartas_".$this->_datos['descripcion']."rutas (
   fecha_registro timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_usuario int(11) NOT NULL,
   PRIMARY KEY (id_rutas)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=latin1;
+
+CREATE TABLE cartas_".$this->_datos['descripcion'].".procedimientos (
+  id_procedimiento int(11) NOT NULL AUTO_INCREMENT,
+  descripcion varchar(255) NOT NULL,
+  codigo_procedimiento varchar(255) DEFAULT NULL,
+  archivo varchar(255) DEFAULT NULL,
+  activo tinyint(4) NOT NULL DEFAULT '1' COMMENT 'Indica si fue eliminado por e usuario',
+  fecha_registro timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id_usuario int(11) NOT NULL,
+  PRIMARY KEY (id_procedimiento)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=latin1;
 
 CREATE TABLE cartas_".$this->_datos['descripcion'].".tipo_usuario (

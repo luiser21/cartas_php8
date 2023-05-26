@@ -365,6 +365,11 @@ class crearHtml extends sql{
                                          Rutas
                                     </a>
                                 </li>
+								<li>
+                                    <a href="procedimientos.php" title="Procedimientos">
+                                         Procedimientos
+                                    </a>
+                                </li>
                                                                                          
                             </ul>
                         </li>';
@@ -1793,6 +1798,11 @@ OE;
                 return <<<OE
                 CONCAT('<a class="thumbnail" href="#thumb"><img src="',e.LOGO2,'" width="100" height="100" /><span></span></a>') Logo_cliente
 OE;
+			 case 14:
+                return <<<OE
+                CONCAT(  '<div class="fa fa-file-pdf-o" style="cursor:pointer" title="Descargar PDF" ONCLICK=javascript:fn_generar_pdf(',  `$Campo` ,  ',\'{$this->_file}\',\'{$formulario}\'); />' ) Archivo
+OE;
+                break;
             default:
                 return "";
             break;
@@ -1936,6 +1946,23 @@ function guardar_imagen($tabla,$equipo,$file,$ruta,$orden,$width,$height){
         return $_respuesta;
         
     }  
+	function guardar_archivo_pdf($tabla,$descripcion,$codigo,$file,$idusuario,$filename){
+    
+       
+		$Query = "INSERT INTO $tabla (descripcion,codigo_procedimiento,archivo,id_usuario) 
+				  VALUES ('".$descripcion."','".$codigo."','".$file."',$idusuario)";
+            
+		try{
+			$_respuesta = "El archivo $filename se ha almacenado de forma exitosa.<br>";
+			$this->QuerySql( $Query );
+			
+		}catch(Exception $e){
+			$_respuesta =  $e->getMessage();
+		}
+        
+        return $_respuesta;
+        
+    } 
     function guardar_imagen_empresa($tabla,$equipo,$nombre,$tipo,$ubicacion,$file,$ruta,$file2){
         
      
@@ -1969,6 +1996,15 @@ function guardar_imagen($tabla,$equipo,$file,$ruta,$orden,$width,$height){
         $datos = $this->Consulta( $sql );
         
         return $datos[0]['EMPRESA'];
+    }
+	 
+	function archivo_procedimiento($idprocedimiento){
+        
+        $New = false;
+       echo  $sql="SELECT archivo as ARCHIVO FROM procedimientos where id_procedimiento='".$idprocedimiento."'";
+        $datos = $this->Consulta( $sql );
+        
+        return $datos[0]['ARCHIVO'];
     }
 
    /**
