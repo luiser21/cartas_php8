@@ -350,11 +350,7 @@ class crearHtml extends sql{
 ';
 
                         $html .='
-                                 <li>
-                                    <a href="procedimientosTareas.php" title="Procedimientos Tareas">
-                                         Procedimientos Tareas
-                                    </a>
-                                </li>
+                                 
 								<li>
                                     <a href="tareasAltoriesgo.php" title="Tareas Alto Riesgo">
                                          Tareas Alto Riesgo
@@ -886,7 +882,11 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
                 UNI.abreviatura,
                 UNIF.abreviatura as abreviaturaf,
                 SIM.ruta AS RUTA,
-                SIM.descripcion AS ROTULO
+                SIM.descripcion AS ROTULO,
+				TAR.descripcion as TAREAALTORIESGO,
+				MEC.ejecutar_en_parada,
+				PR.codigo_procedimiento,
+				PR.archivo
             FROM
             	componentes CO
             INNER JOIN mecanismos ME ON ME.id_componente = CO.id_componentes
@@ -899,6 +899,8 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
             LEFT JOIN unidades UNI ON UNI.id_unidades=MEC.id_unidad_cant
             LEFT JOIN unidades UNIF ON UNIF.id_unidades=FRE.id_unidad
             LEFT JOIN simbologia SIM ON SIM.id_simbologia=MEC.id_simbologia
+			LEFT JOIN tareas_alto_riesgo TAR ON TAR.id_tareas_alto_riesgo=MEC.id_tareas_alto_riesgo
+			LEFT JOIN procedimientos PR ON PR.id_procedimiento=MEC.id_procedimiento
             WHERE
             	CO.id_equipos = '.$equipos.'
             ORDER BY
@@ -1954,6 +1956,28 @@ function guardar_imagen($tabla,$equipo,$file,$ruta,$orden,$width,$height){
             
 		try{
 			$_respuesta = "El archivo $filename se ha almacenado de forma exitosa.<br>";
+			$this->QuerySql( $Query );
+			
+		}catch(Exception $e){
+			$_respuesta =  $e->getMessage();
+		}
+        
+        return $_respuesta;
+        
+    } 
+	function update_archivo_pdf($tabla,$descripcion,$codigo,$file,$idusuario,$filename,$id){
+    
+       if($file<>0){
+		   $Query = "UPDATE $tabla SET descripcion='".$descripcion."',codigo_procedimiento='".$codigo."',archivo='".$file."'
+				  WHERE id_procedimiento=$id";
+	   }else{
+		   $Query = "UPDATE $tabla SET descripcion='".$descripcion."',codigo_procedimiento='".$codigo."'
+				  WHERE id_procedimiento=$id";
+	   }
+		
+            
+		try{
+			$_respuesta = "El archivo $filename se ha actualizado de forma exitosa.<br>";
 			$this->QuerySql( $Query );
 			
 		}catch(Exception $e){

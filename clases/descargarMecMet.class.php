@@ -43,7 +43,14 @@ class descarcarMecMet extends crearHtml{
   mec.cantidad,
   uni.abreviatura unidad,
   mec.ultima_fecha_ejec Ultima_prog,
-  mec.proxima_fecha_ejec Proxima_Prog
+  mec.proxima_fecha_ejec Proxima_Prog,
+  TA.id_tareas_alto_riesgo,
+  TA.codigo_tarea AS CODIGO_TAREA_ALTORIESGO,
+  TA.descripcion AS NOMBRE_TAREA_ALTORIESGO,
+  mec.ejecutar_en_parada,
+  PR.id_procedimiento,
+  PR.codigo_procedimiento,
+  PR.descripcion AS NOMBRE_PROCEDIMIENTO
 FROM
   mec_met mec
 INNER JOIN
@@ -68,6 +75,10 @@ LEFT JOIN
   frecuencias F ON F.id_frecuencias = mec.id_frecuencias
 LEFT JOIN
   aplicaciones_lub AL ON AL.id_aplicacion = mec.id_aplicacion
+LEFT JOIN
+  tareas_alto_riesgo TA ON TA.id_tareas_alto_riesgo = mec.id_tareas_alto_riesgo
+LEFT JOIN
+  procedimientos PR ON PR.id_procedimiento = mec.id_procedimiento
 ";
 
 return $this->Consulta($sql);

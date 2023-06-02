@@ -39,13 +39,23 @@ class mecMet extends crearHtml{
      $sql = 'SELECT id_aplicacion codigo, aplicacion descripcion from aplicaciones_lub';
      $arrAplicacion = $this->Consulta($sql);
      
-     
+     $ejecutatenparada=array( 0=> array( "codigo"=> "SI",
+											"descripcion"=>"SI" ),
+							1=> array( "codigo"=> "NO",
+											"descripcion"=>"NO" ));
      
      $sql = 'SELECT id_frecuencias codigo, descripcion from frecuencias WHERE activo = 1';
      $arrFrecuencias = $this->Consulta($sql);
          
      $sql = 'SELECT id_tareas codigo, descripcion from tareas WHERE activo = 1';
      $arrTareas = $this->Consulta($sql); 
+	 
+	  $sql = 'SELECT id_tareas_alto_riesgo codigo, descripcion from tareas_alto_riesgo WHERE activo = 1';
+     $arrTareasAlto = $this->Consulta($sql); 
+	
+	 
+	  $sql = 'SELECT id_procedimiento codigo, descripcion from procedimientos WHERE activo = 1';
+     $arrProcedimiento= $this->Consulta($sql); 
      
      $sql = 'SELECT  `id_unidades` codigo,  `descripcion` FROM  `unidades` WHERE  `activo` =1';
      $arrUnidades = $this->Consulta($sql);     
@@ -117,6 +127,27 @@ class mecMet extends crearHtml{
                                             '.$this->crearSelect('id_aplicacion','id_aplicacion',$arrAplicacion,false,'0','Ninguno','class="form-control noSellado"').'
                                         </div>
                                     </div>                                     
+									
+									<div class="form-group">
+                                        <label class="col-sm-2 control-label" for="id_cursos">Tareas Alto Riesgo:</label>
+                                        <div class="col-sm-10">
+                                            '.$this->crearSelect('id_tareas_alto_riesgo','id_tareas_alto_riesgo',$arrTareasAlto,false,'0','Ninguno','class="form-control noSellado"').'
+                                        </div>
+                                    </div>   
+									
+									<div class="form-group">
+                                        <label class="col-sm-2 control-label" for="id_cursos">Procedimiento:</label>
+                                        <div class="col-sm-10">
+                                            '.$this->crearSelect('id_procedimiento','id_procedimiento',$arrProcedimiento,false,'0','Ninguno','class="form-control noSellado"').'
+                                        </div>
+                                    </div>   
+									
+									<div class="form-group">
+                                        <label class="col-sm-2 control-label" for="id_cursos">Ejecutar en Parada:</label>
+                                        <div class="col-sm-10">
+                                            '.$this->crearSelect('ejecutar_en_parada','ejecutar_en_parada',$ejecutatenparada,false,'NO','NO','class="form-control noSellado"').'
+                                        </div>
+                                    </div>   
                                                                    
                                     
                                    <div class="form-group">
@@ -216,7 +247,7 @@ class mecMet extends crearHtml{
      * @return void
      */
     function getDatos(){
-        $sql = 'SELECT `id_mec_met`, `id_mecanismos`, `id_metodos`, `id_tareas`, `id_frecuencias`, `id_aplicacion`, `minutos_ejecucion`, `puntos`, `id_unidad_cant`, `id_simbologia`, `cod_lubricante`,`cantidad` FROM '.$this->Table .' WHERE '.$this->PrimaryKey.' = '.$this->_datos;
+        $sql = 'SELECT `id_mec_met`, `id_mecanismos`, `id_metodos`, `id_tareas`, `id_frecuencias`, `id_aplicacion`, `ejecutar_en_parada`,`id_procedimiento`,`id_tareas_alto_riesgo`,`minutos_ejecucion`, `puntos`, `id_unidad_cant`, `id_simbologia`, `cod_lubricante`,`cantidad` FROM '.$this->Table .' WHERE '.$this->PrimaryKey.' = '.$this->_datos;
         $res = $this->Consulta($sql);
         
         print_r( json_encode( $res[0] ) );
@@ -274,6 +305,7 @@ $sql = 'SELECT
   mec.puntos,
   mec.minutos_ejecucion,
   mec.cantidad,
+  mec.ejecutar_en_parada,
   uni.abreviatura unidad
   ,'.$editar.','.$eliminar.'
 FROM
@@ -315,7 +347,7 @@ LEFT JOIN
                         <div class="panel panel-default">
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
                             <div class="table-responsive">';
-    		$tablaHtml .= $this->print_table($_array_formu, 15, true, 'table table-striped table-bordered',"id='tablaDatos'");
+    		$tablaHtml .= $this->print_table($_array_formu, 16, true, 'table table-striped table-bordered',"id='tablaDatos'");
             $tablaHtml .='</div>
            </div>
                         </div>

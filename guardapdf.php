@@ -12,7 +12,7 @@ setlocale(LC_ALL, 'es_ES.UTF-8');
 $mostrar="";
 
 //Como el elemento es un arreglos utilizamos foreach para extraer todos los valores
-if(!empty($_POST["codigo_procedimiento"])){
+if(!empty($_POST["codigo_procedimiento"]) ){
     
     //foreach($_FILES["archivo"]['tmp_name'] as $key => $tmp_name)
     //{
@@ -45,15 +45,24 @@ if(!empty($_POST["codigo_procedimiento"])){
             //Movemos y validamos que el archivo se haya cargado correctamente
             //El primer campo es el origen y el segundo el destino
             if(move_uploaded_file($source, $target_path)) {
-                $arrImagenes = $dbgestion->guardar_archivo_pdf('procedimientos',$_POST["descripcion"],$_POST["codigo_procedimiento"],$target_path,$_SESSION['id_usuario'],$filename);
-                $mostrar.= $arrImagenes;
+                if($_POST['id_procedimiento']<>0){
+					$arrImagenes = $dbgestion->update_archivo_pdf('procedimientos',$_POST["descripcion"],$_POST["codigo_procedimiento"],$target_path,$_SESSION['id_usuario'],$filename,$_POST['id_procedimiento']);
+				}elseif($_POST['id_procedimiento']==0){
+					$arrImagenes = $dbgestion->guardar_archivo_pdf('procedimientos',$_POST["descripcion"],$_POST["codigo_procedimiento"],$target_path,$_SESSION['id_usuario'],$filename);
+                }
+				$mostrar.= $arrImagenes;
                 //echo "El archivo $filename se ha almacenado de forma exitosa.<br>";
-            } else {
+            }else {
                 $_respuesta = 'Ha ocurrido un error, por favor intentelo de nuevo.<br>';
                 $mostrar.= $_respuesta;
             }
             closedir($dir); //Cerramos el directorio de destino
-        }
+        }else{
+			if($_POST['id_procedimiento']<>0){
+				$arrImagenes = $dbgestion->update_archivo_pdf('procedimientos',$_POST["descripcion"],$_POST["codigo_procedimiento"],$target_path,$_SESSION['id_usuario'],0,$_POST['id_procedimiento']);
+				$mostrar.= $arrImagenes;
+			}
+		}
 	//	break;
     //}
     ?>

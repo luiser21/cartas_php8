@@ -20,6 +20,7 @@ function iniciar_scripts(){
     $('#guardarMecMetModal').on('click',fn_guardarMecMetModal);
     $('#guardaMecMet').on('click',fn_guardaMecMet);
     $('#descargarPlantilla').on('click',fn_generarPlantilla);
+	$('#descargarProcedimiento').on('click',fn_generarProcedimiento);
 	$('#descargarPlantillacargue').on('click',fn_generarPlantilla_cargue);
     $('#subirEmpresa').on('click',fn_subeEmpresa);
     $('#subirArchivo').on('click',fn_subeArchivo);
@@ -116,6 +117,14 @@ function iniciar_scripts(){
 //            $('#'+div).html(r);
 //        });
         var url = "equiposHorasMasivo.php?plantilla=1";
+        window.location.href = url; 
+	   //$(location).attr('href',url);        
+    }
+	function fn_generarProcedimiento(){
+        //$.post(file,{ 'process':'generarPlantilla', 'd':'1', },function(r){
+//            $('#'+div).html(r);
+//        });
+        var url = "descargarProcedimientos.php";
         window.location.href = url; 
 	   //$(location).attr('href',url);        
     }
@@ -648,7 +657,7 @@ function controlpdf(f){
     var t=f.cloneNode(true);
     t.value='';
     f.parentNode.replaceChild(t,f);
-    alert('Extension no valida, solo se permiten archivos PDF);
+    alert('Extension no valida, solo se permiten archivos PDF');
 }
 
 function fn_guarda_masivo_lubricante(){

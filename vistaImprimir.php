@@ -75,9 +75,9 @@ foreach ($arrEquipos as $value) {
          ?>
          <bookmark title='Maquina <?php echo $value['MAQUINA'] ?>' level="1" ></bookmark>
        
-        <table width="120" height="108" align="center">
+        <table width="100" height="108" align="center">
             <tr>
-                <td colspan="13" rowspan="2" align="center">&nbsp; &nbsp; &nbsp; &nbsp;<img src="<?php echo $arrEmpresas[0]['LOGO'];?>" width="150" height="80" align="middle">
+                <td colspan="16" rowspan="2" align="center">&nbsp; &nbsp; &nbsp; &nbsp;<img src="<?php echo $arrEmpresas[0]['LOGO'];?>" width="150" height="80" align="middle">
                     <span class="Estilo46">&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;CARTA DE LUBRICACION &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
                     </span>
                     <?php  //if (file_exists($arrEmpresas[0]['LOGO2'])) {?>
@@ -92,17 +92,17 @@ foreach ($arrEquipos as $value) {
             <tr>
                 <td height="6" colspan="2"><span class="Estilo44">EMPRESA: <?php echo $arrEmpresas[0]['EMPRESA'] ?></span></td>
                 <td colspan="4"><span class="Estilo44">ACT. INDUSTRIAL: <?php echo utf8_decode($arrEmpresas[0]['TIPOACTIVIDAD']) ?></span></td>
-                <td colspan="4"><span class="Estilo44">LUGAR: <?php echo utf8_decode($arrEmpresas[0]['ubicacion'])   ?></span></td>
+                <td colspan="7"><span class="Estilo44">LUGAR: <?php echo utf8_decode($arrEmpresas[0]['ubicacion'])   ?></span></td>
                 <td colspan="5"><span class="Estilo44">FECHA: <?php echo date("F j, Y, g:i a") ?></span></td>
             </tr>
             <tr>
                 <td height="6" colspan="2"><span class="Estilo44">PLANTA:  <?php echo $value['PLANTA'].' - '.$value['UBICACION'] ?></span></td>
-                <td colspan="13"><span class="Estilo44">SECCION: <?php echo $value['SECCION'] ?></span></td>
+                <td colspan="16"><span class="Estilo44">SECCION: <?php echo $value['SECCION'] ?></span></td>
             </tr>
             <tr>
                 <td height="6" colspan="6"><span class="Estilo44">MAQUINA <?php echo ($l <= 7) ? '0' . $l : $l ?>:  <?php echo $value['MAQUINA'] ?></span></td>
-                <td colspan="4"><span class="Estilo44"><?php echo $nombrcampo.' '.$value['CODIGO_EMPRESA'] ?></span></td>
-                <td colspan="5"><span class="Estilo44">FABRICANTE:</span></td>
+                <td colspan="7"><span class="Estilo44"><?php echo $nombrcampo.' '.$value['CODIGO_EMPRESA'] ?></span></td>
+                <td colspan="7"><span class="Estilo44">FABRICANTE:</span></td>
             </tr>
     <?php
    
@@ -127,34 +127,32 @@ foreach ($arrEquipos as $value) {
      <page  orientation="landscape"> 
         <br>
         <br><br>
-        <table width="120" height="108" align="center">
+        <table width="100" height="108" align="center">
             <tr>
-                <td colspan="13" rowspan="2" align="center">&nbsp; &nbsp; &nbsp; &nbsp;<img src="<?php echo $arrEmpresas[0]['LOGO'];?>" width="150" height="80" align="middle">
-                    <span class="Estilo46">&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;CARTA DE LUBRICACION &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
-                    </span>
+                <td colspan="16" rowspan="2" align="center">&nbsp; &nbsp; &nbsp; &nbsp;<img src="<?php echo $arrEmpresas[0]['LOGO'];?>" width="150" height="80" align="middle">
+                    <span class="Estilo46">&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;CARTA DE LUBRICACION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                    </span>
                     <?php  //if (file_exists($arrEmpresas[0]['LOGO2'])) {?>
                     <img src="<?php echo $arrEmpresas[0]['LOGO2'];?>" width="80" height="80" align="middle" /> 
-                    <?php //} ?>
-                </td>
+                    <?php //} ?>                </td>
                 <td colspan="2"><span class="Estilo44">Codigo Carta </span></td>
             </tr>
             <tr>
-                <td height="45" colspan="2"><span class="Estilo44">No &nbsp; <?php echo $value['CODIGO_CARTA'] ?></span></td>
+                <td height="45" colspan="3"><span class="Estilo44">No &nbsp; <?php echo $value['CODIGO_CARTA'] ?></span></td>
             </tr>
             <tr>
                 <td height="6" colspan="2"><span class="Estilo44">EMPRESA: <?php echo $arrEmpresas[0]['EMPRESA'] ?></span></td>
                 <td colspan="4"><span class="Estilo44">ACT. INDUSTRIAL: <?php echo utf8_decode($arrEmpresas[0]['TIPOACTIVIDAD']) ?></span></td>
-                <td colspan="4"><span class="Estilo44">LUGAR: <?php echo utf8_decode($arrEmpresas[0]['ubicacion'])?></span></td>
+                <td colspan="7"><span class="Estilo44">LUGAR: <?php echo utf8_decode($arrEmpresas[0]['ubicacion'])?></span></td>
                 <td colspan="5"><span class="Estilo44">FECHA: <?php echo date("F j, Y, g:i a") ?></span></td>
             </tr>
             <tr>
                 <td height="6" colspan="2"><span class="Estilo44">PLANTA:  <?php echo $value['PLANTA'].' - '.$value['UBICACION'] ?></span></td>
-                <td colspan="13"><span class="Estilo44">SECCION: <?php echo $value['SECCION'] ?></span></td>
+                <td colspan="16"><span class="Estilo44">SECCION: <?php echo $value['SECCION'] ?></span></td>
             </tr>
             <tr>
                 <td height="6" colspan="6"><span class="Estilo44">MAQUINA <?php echo ($l <= 7) ? '0' . $l : $l ?>:  <?php echo $value['MAQUINA'] ?></span></td>
-                <td colspan="4"><span class="Estilo44"><?php echo $nombrcampo.' '.$value['CODIGO_EMPRESA'] ?></span></td>
-                <td colspan="5"><span class="Estilo44">FABRICANTE:</span></td>
+                <td colspan="7"><span class="Estilo44"><?php echo $nombrcampo.' '.$value['CODIGO_EMPRESA'] ?></span></td>
+                <td colspan="7"><span class="Estilo44">FABRICANTE:</span></td>
             </tr>
         <?php 
         
@@ -166,40 +164,42 @@ foreach ($arrEquipos as $value) {
                     <tr  >
                         <td height="6" colspan="6"><span class="Estilo44">COMPONENTE <?php echo ' ' . ($y <= 7) ? '0' . $y : $y;
             echo ': ' . $value2['COMPONENTE']; ?></span></td>
-                        <td colspan="4"><span class="Estilo44">CODIGO:</span></td>
+                        <td colspan="7"><span class="Estilo44">CODIGO:</span></td>
                         <td colspan="5"><span class="Estilo44">FABRICANTE:</span></td>
                     </tr>
             <?php } 
         }if ($i == 1  or ($j==1 && $validar==true)) { ?>
         					
                         <tr  style="text-align: center; font-size: 10px;font-weight: bold;">
-                            <td width="10" rowspan="3">No</td>
-                            <td rowspan="3" >MECANISMO</td>
-                            <td height="6" colspan="8">LUBRICANTE</td>
+                            <td width="10" rowspan="2">No</td>
+                            <td rowspan="2" >MECANISMO</td>
+                            <td height="6" colspan="11">LUBRICANTE</td>
                             <td colspan="5">PROCESO</td>
                         </tr> 
                         <tr   style="text-align: center; font-size: 10px;font-weight: bold;">
-                            <td width="30" rowspan="2"  height="12">Clase</td>
-                            <td width="30" rowspan="2">Tipo</td>
-                            <td width="40" rowspan="2">Categoria</td>
-                            <td width="70" rowspan="2">Clasificaci&oacute;n</td>
-                            <td width="20" rowspan="2">Nombre</td>
-                            <td width="30" rowspan="2">Marca</td>
-                            <td width="60" rowspan="2">M&eacute;todo Lubricaci&oacute;n</td>
-                            <td width="30" rowspan="2">Tarea</td>
-                            <td width="20" rowspan="2">Ptos</td>
-                            <td width="20" rowspan="2">Frec</td>
+                            <td width="30"  height="12">Clase</td>
+                            <td width="30">Tipo</td>
+                            <td width="40">Categoria</td>
+                            <td width="70">Clasificaci&oacute;n</td>
+                            <td width="20">Nombre</td>
+                            <td width="30">Marca</td>
+                            <td width="40">Proced.</td>
+                            <td width="30">Ejec. en Parada </td>
+                            <td width="60">Alto Riesgo </td>
+                            <td width="60">M&eacute;todo Lubricaci&oacute;n</td>
+                            <td width="30">Tarea</td>
+                            <td width="20">Ptos</td>
+                            <td width="20">Frec</td>
                             <td width="30" colspan="2">Cantidad</td>
-                            <td width="10" rowspan="2" colspan="1">R&oacute;tulo</td>
+                            <td width="10" colspan="1">R&oacute;tulo</td>
                         </tr>  
-                        <tr>
-                            <td height="1" colspan="2"></td>  
-                        </tr>
+                        
             <?php } if($j<=7){
                 ?>
                         <tr>
                             <td style="font-size: 10px;" align="center" ><?php echo ($k <= 7) ? '0' . $k : $k ?></td>
                             <td style="font-size: 10px;  width:200%;"><?php  $httpHost = explode('.',$_SERVER['HTTP_HOST']);
+							
                             //session_start();
                             //$dominio = $dbgestion->getEmpresaUrl();
                             //if($dominio=='casaluker'){
@@ -223,6 +223,9 @@ foreach ($arrEquipos as $value) {
 								}*/
 							?></span></td>
                             <td style="font-size: 10px; width:60%;" align="center" ><?php echo $value2['MARCA'] ?></td>
+                            <td style="font-size: 10px; width:20%;" align="center" ><a target="_blank" href="http://<?php echo $_SERVER['HTTP_HOST'].'/'.$value2['archivo'] ?>"><?php echo $value2['codigo_procedimiento'] ?></a></td>
+                            <td style="font-size: 10px;  width:5%;" align="center" ><?php echo $value2['ejecutar_en_parada'] ?></td>
+                            <td style="font-size: 8px; width:60%;" align="center" ><?php echo $value2['TAREAALTORIESGO'] ?></td>
                             <td style="font-size: 10px; width:60%;" align="center" ><?php echo $value2['METODO'] ?></td>
                             <td style="font-size: 10px; width:60%;" align="center" ><?php echo $value2['TAREAS'] ?></td>
                             <td style="font-size: 10px;" align="center"><?php echo $value2['PUNTOS'] ?></td>
@@ -237,8 +240,7 @@ foreach ($arrEquipos as $value) {
                                 ?>
                             <img src="<?php echo $rotulo?>" width="50" height="50" align="center" />
                              <?php // } 
-                                        }?>
-                            </td>
+                                        }?>                            </td>
                         </tr>
                 <?php
                  }

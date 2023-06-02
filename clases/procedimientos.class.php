@@ -1,77 +1,4 @@
-<script>
-function fn_generar_pdf(id,f,formulario){
-		window.open("pdf.php?id_procedimiento=" + id, '_blank');
-		
-}
-function recargaDatos(formulario,Busqueda=''){
-    if(formulario){
-        var datos = $('#'+formulario).serializeArray();
-    }else{
-        var datos = '';
-    }
-    $.post(file,{ 'process':'tablaDatos', 'd':'r','m':datos},function(r){
-        $('.recargaDatos').html(r);
-        //j = $('#tablaDatos').dataTable();
-        var table = $('#tablaDatos').DataTable();
-        if(Busqueda != ''){
-            $('.dataTables_filter input').val(Busqueda);
-            table.search( Busqueda ).draw();
-        }
-    });
-}
-function fn_eliminar(id,f,formulario){
-    
-    if( confirm('¿ Realmentte desea eliminar este item? ') ){
-        $.post(f, { 'process':'runEliminar', 'd':id},function(r){
-            
-            $("#Resultado").fadeIn(3000).html(r.Mensaje);
-            if(r.Codigo == 99){
-                jQuery("#Resultado").addClass('alert alert-danger alert-dismissable');
-                return false;
-            }else{
-                jQuery("#Resultado").removeClass('alert alert-danger alert-dismissable');
-                jQuery("#Resultado").addClass('alert alert-success alert-dismissable');
-            }
-            
-        },'json').done(recargaDatos(formulario));
-    }
-  
-}
-function efectoPanel(panel){
-        $("."+panel).fadeOut("slow");
-        $("."+panel).fadeIn(1000);
-}
-function fn_editar(id,f){
-    
-    efectoPanel('panelCrear');
-    if($('#guardarImagen').length){
-        var text = $("#guardarImagen").html();
-    }
-    else if($("#guardarCurso").length){
-        var text = $("#guardarCurso").html();
-    }
-    else{
-        var text = $("#guardaMecMet").html();
-    }
-    
-    $(".btn-primary").html( text.replace('Guardar','Editar') );
-   if ( $("#limpiarForm").length < 1 ) {
-        $(".btn-primary").after(' <input type="button" style="display:none" id="limpiarForm" class="btn btn-primary" value="Registro Nuevo" onclick="fn_limpiarForm()" />');
-    }
-    $("#limpiarForm").fadeIn(3000);
-    
-    $.post(f, { 'process':'getDatos', 'd':id},function(res){ 
-        if(ckeditor != '')
-            CKEDITOR.instances.descripcionC.setData(res.descripcionCapitulo);
-        for( campo in res){
-            var tmp = campo.toLowerCase();                                    
-            if( $('#'+campo).length > 0)
-                $('#'+campo).val($.trim(res[campo]));
-        }
-    }, 'json');
-    
-}
-</script><?php
+<?php
 class Procedimientos extends crearHtml{
     
     public $_titulo = 'ADMINISTRAR TABLA PROCEDIMIENTOS';
@@ -79,8 +6,6 @@ class Procedimientos extends crearHtml{
     public $_datos = '';
     public $Table = 'procedimientos';
     public $PrimaryKey = 'id_procedimiento';
-    
-    
     
    function Contenido(){
          $html='<section class="main-content-wrapper">
@@ -124,9 +49,9 @@ class Procedimientos extends crearHtml{
     							      <label class="col-sm-2 control-label">Archivo</label>    							   
     							     	<input type="file" class="form-control required" accept=".pdf" id="archivo[]" name="archivo[]" multiple="" onchange="controlpdf(this)">
     							    </div>
-                                   '; 
+                                    <button type="button" id="descargarProcedimiento"  class="btn btn-primary" >Descargar Procedimientos</button>   '; 
                                     if(	$_SESSION["tipo_usuario"]<>3){
-                                         $html.='<button type="submit" id="guardarImagen" class="btn btn-primary">Guardar Procedimiento</button>';
+                                         $html.='<button type="submit" id="guardarCurso" class="btn btn-primary">Guardar Procedimiento</button>';
                                     }
                                     $html.='<div id="Resultado" style="display:none">RESULTADO</div>
                                 </form>
@@ -188,7 +113,7 @@ class Procedimientos extends crearHtml{
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
 		$archivo = $this->Imagenes($this->PrimaryKey,14);
-        $sql = 'SELECT t.descripcion, codigo_procedimiento,'.$archivo.','.$eliminar.' FROM '.$this->Table.' t
+        $sql = 'SELECT t.descripcion, codigo_procedimiento,'.$archivo.','.$editar.','.$eliminar.' FROM '.$this->Table.' t
           WHERE t.activo = 1';
         
         $datos = $this->Consulta($sql,1); 

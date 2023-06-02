@@ -168,13 +168,23 @@ class mecanismos extends crearHtml{
      $sql = 'SELECT id_aplicacion codigo, aplicacion descripcion from aplicaciones_lub';
      $arrAplicacion = $this->Consulta($sql);
      
-     
+     $ejecutatenparada=array( 0=> array( "codigo"=> "SI",
+											"descripcion"=>"SI" ),
+							1=> array( "codigo"=> "NO",
+											"descripcion"=>"NO" ));
      
      $sql = 'SELECT id_frecuencias codigo, descripcion from frecuencias WHERE activo = 1';
      $arrFrecuencias = $this->Consulta($sql);
          
      $sql = 'SELECT id_tareas codigo, descripcion from tareas WHERE activo = 1';
      $arrTareas = $this->Consulta($sql); 
+	 
+	$sql = 'SELECT id_tareas_alto_riesgo codigo, descripcion from tareas_alto_riesgo WHERE activo = 1';
+     $arrTareasAlto = $this->Consulta($sql); 
+	
+	 
+	  $sql = 'SELECT id_procedimiento codigo, descripcion from procedimientos WHERE activo = 1';
+     $arrProcedimiento= $this->Consulta($sql); 
      
      $sql = 'SELECT  `id_unidades` codigo,  `descripcion` FROM  `unidades` WHERE  `activo` =1';
      $arrUnidades = $this->Consulta($sql);
@@ -226,7 +236,27 @@ class mecanismos extends crearHtml{
                                             '.$this->crearSelect('id_aplicacion','id_aplicacion',$arrAplicacion,false,false,false,'class="form-control noSellado"').'
                                         </div>
                                     </div>                                     
-                                                                   
+                                    
+									<div class="form-group">
+                                        <label class="col-sm-2 control-label" for="id_cursos">Tareas Alto Riesgo:</label>
+                                        <div class="col-sm-10">
+                                            '.$this->crearSelect('id_tareas_alto_riesgo','id_tareas_alto_riesgo',$arrTareasAlto,false,'0','Ninguno','class="form-control noSellado"').'
+                                        </div>
+                                    </div>   
+									
+									<div class="form-group">
+                                        <label class="col-sm-2 control-label" for="id_cursos">Procedimiento:</label>
+                                        <div class="col-sm-10">
+                                            '.$this->crearSelect('id_procedimiento','id_procedimiento',$arrProcedimiento,false,'0','Ninguno','class="form-control noSellado"').'
+                                        </div>
+                                    </div>   
+									
+									<div class="form-group">
+                                        <label class="col-sm-2 control-label" for="id_cursos">Ejecutar en Parada:</label>
+                                        <div class="col-sm-10">
+                                            '.$this->crearSelect('ejecutar_en_parada','ejecutar_en_parada',$ejecutatenparada,false,'NO','NO','class="form-control noSellado"').'
+                                        </div>
+                                    </div>   
                                     
                                    <div class="form-group">
                                         <label class="col-sm-2 control-label" for="id_cursos">Puntos:</label>
