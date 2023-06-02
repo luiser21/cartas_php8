@@ -223,7 +223,7 @@ foreach ($arrEquipos as $value) {
 								}*/
 							?></span></td>
                             <td style="font-size: 10px; width:60%;" align="center" ><?php echo $value2['MARCA'] ?></td>
-                            <td style="font-size: 10px; width:20%;" align="center" ><a target="_blank" href="http://<?php echo $_SERVER['HTTP_HOST'].'/'.$value2['archivo'] ?>"><?php echo $value2['codigo_procedimiento'] ?></a></td>
+                            <td style="font-size: 10px; width:20%;" align="center" ><a href="http://<?php echo $_SERVER['HTTP_HOST'].'/'.$value2['archivo'] ?>"><?php echo $value2['codigo_procedimiento'] ?></a></td>
                             <td style="font-size: 10px;  width:5%;" align="center" ><?php echo $value2['ejecutar_en_parada'] ?></td>
                             <td style="font-size: 8px; width:60%;" align="center" ><?php echo $value2['TAREAALTORIESGO'] ?></td>
                             <td style="font-size: 10px; width:60%;" align="center" ><?php echo $value2['METODO'] ?></td>
