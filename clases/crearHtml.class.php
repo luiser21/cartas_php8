@@ -238,12 +238,28 @@ class crearHtml extends sql{
                                     </ul>
                                 </li>
                                 
-                                <li>
-                                    <a href="componentes.php" title="Componentes">
-                                         Componentes
+								
+								 <li class="nav-dropdown">
+                                    <a href="#" title="Componentes">
+                                        <i class="fa fa-fw fa-folder-open"></i> Componentes
                                     </a>
-                             
-                                <li>
+                                    <ul class="nav-sub">
+                                
+										<li>
+											<a href="componentes.php" title="Crear / Editar Componentes">
+												 Administrar
+											</a>
+									   </li>   
+										<li>
+											<a href="rutascomponentes.php" title="Asociar / Rutas Componentes">
+												 Asociar Rutas Componentes
+											</a>
+									   </li>  
+                                                                                                                                  
+                                    </ul>
+                                </li>
+								<li>
+								
                                     <a href="mecanismos.php" title="Mecanismos">
                                          Mecanismos
                                     </a>

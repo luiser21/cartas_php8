@@ -49,7 +49,7 @@ class Procedimientos extends crearHtml{
     							      <label class="col-sm-2 control-label">Archivo</label>    							   
     							     	<input type="file" class="form-control required" accept=".pdf" id="archivo[]" name="archivo[]" multiple="" onchange="controlpdf(this)">
     							    </div>
-                                    <button type="button" id="descargarProcedimiento"  class="btn btn-primary" >Descargar Procedimientos</button>   '; 
+                                    <button type="button" id="descargarProcedimiento"  class="btn" >Descargar Procedimientos</button>   '; 
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="submit" id="guardarCurso" class="btn btn-primary">Guardar Procedimiento</button>';
                                     }

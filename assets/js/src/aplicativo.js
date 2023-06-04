@@ -21,6 +21,7 @@ function iniciar_scripts(){
     $('#guardaMecMet').on('click',fn_guardaMecMet);
     $('#descargarPlantilla').on('click',fn_generarPlantilla);
 	$('#descargarProcedimiento').on('click',fn_generarProcedimiento);
+	$('#descargarRutascomponentes').on('click',fn_generarRutascomponentes);
 	$('#descargarPlantillacargue').on('click',fn_generarPlantilla_cargue);
     $('#subirEmpresa').on('click',fn_subeEmpresa);
     $('#subirArchivo').on('click',fn_subeArchivo);
@@ -125,6 +126,14 @@ function iniciar_scripts(){
 //            $('#'+div).html(r);
 //        });
         var url = "descargarProcedimientos.php";
+        window.location.href = url; 
+	   //$(location).attr('href',url);        
+    }
+	function fn_generarRutascomponentes(){
+        //$.post(file,{ 'process':'generarPlantilla', 'd':'1', },function(r){
+//            $('#'+div).html(r);
+//        });
+        var url = "descargarRutascomponentes.php";
         window.location.href = url; 
 	   //$(location).attr('href',url);        
     }
