@@ -22,6 +22,10 @@ function iniciar_scripts(){
     $('#descargarPlantilla').on('click',fn_generarPlantilla);
 	$('#descargarProcedimiento').on('click',fn_generarProcedimiento);
 	$('#descargarRutascomponentes').on('click',fn_generarRutascomponentes);
+	$('#descargarEdicionmasiva').on('click',fn_generardescargarEquipos);
+		$('#descargarEdicioncomponentes').on('click',fn_generardescargarComponentes);
+			$('#descargarEdicionmecanismos').on('click',fn_generardescargarMecanismos);
+			$('#descargarEdicionsecciones').on('click',fn_generardescargarSecciones);
 	$('#descargarPlantillacargue').on('click',fn_generarPlantilla_cargue);
     $('#subirEmpresa').on('click',fn_subeEmpresa);
     $('#subirArchivo').on('click',fn_subeArchivo);
@@ -134,6 +138,48 @@ function iniciar_scripts(){
 //            $('#'+div).html(r);
 //        });
         var url = "descargarRutascomponentes.php";
+        window.location.href = url; 
+	   //$(location).attr('href',url);        
+    }
+	function fn_generardescargarEquipos(){
+        //$.post(file,{ 'process':'generarPlantilla', 'd':'1', },function(r){
+//            $('#'+div).html(r);
+//        });
+		var searchField = document.querySelector('.dataTables_filter input[type="search"]');
+		var searchValue = searchField.value;
+		
+        var url = "descargarEquipos.php?search="+searchValue;
+        window.location.href = url; 
+	   //$(location).attr('href',url);        
+    }
+	
+	function fn_generardescargarMecanismos(){
+        //$.post(file,{ 'process':'generarPlantilla', 'd':'1', },function(r){
+//            $('#'+div).html(r);
+//        });
+		var searchField = document.querySelector('.dataTables_filter input[type="search"]');
+		var searchValue = searchField.value;
+        var url = "descargarMecanismos.php?search="+searchValue;
+        window.location.href = url; 
+	   //$(location).attr('href',url);        
+    }
+	function fn_generardescargarComponentes(){
+        //$.post(file,{ 'process':'generarPlantilla', 'd':'1', },function(r){
+//            $('#'+div).html(r);
+//        });
+		var searchField = document.querySelector('.dataTables_filter input[type="search"]');
+		var searchValue = searchField.value;
+        var url = "descargarComponentes.php?search="+searchValue;
+        window.location.href = url; 
+	   //$(location).attr('href',url);        
+    }
+	function fn_generardescargarSecciones(){
+        //$.post(file,{ 'process':'generarPlantilla', 'd':'1', },function(r){
+//            $('#'+div).html(r);
+//        });
+		var searchField = document.querySelector('.dataTables_filter input[type="search"]');
+		var searchValue = searchField.value;
+        var url = "descargarSecciones.php?search="+searchValue;
         window.location.href = url; 
 	   //$(location).attr('href',url);        
     }

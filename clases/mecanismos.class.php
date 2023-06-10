@@ -115,8 +115,11 @@ class mecanismos extends crearHtml{
                                         '.$this->crearSelect('qr','qr',$_qr,false,false,false,'class="form-control"').'
                                         
                                     </div>
+									
                                     <button type="button" id="guardarMecMet" class="btn btn-primary">Guardar Mecanismo e Ingresar Programaci&oacute;n</button>
                                     <!-- <button type="button" id="guardarCurso" class="btn btn-primary">Guardar Mecanismo</button> --> 
+									<button type="button" id="descargarEdicionmecanismos"  class="btn" >Descargar EdisionMasiva</button>   
+									<a href="cargarArchivo_Edicionmecanismos.php"><button type="button" class="btn">Cargar EdicionMasiva</button>   </a>
                                     <div class="panel" id="Resultado" style="display:none">RESULTADO</div>
                                 </form>
                             </div>

@@ -81,11 +81,17 @@ class equipos extends crearHtml{
                                         <label for="id_cursos">Codigo carta:</label>
                                         '.$this->create_input('text','codigo_carta','codigo_carta','Codigo Carta ',false,'form-control').'
                                         
-                                    </div>'; 
+                                    </div>
+									
+									
+									'; 
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="guardarCurso" class="btn btn-primary">Guardar Equipos</button>';
                                     }
-                                    $html.='<div class="panel" id="Resultado" style="display:none">RESULTADO</div>
+                                    $html.='
+									<button type="button" id="descargarEdicionmasiva"  class="btn" >Descargar EdicionMasiva</button>   
+									<a href="cargarArchivo_Edicionequipos.php"><button type="button" class="btn">Cargar EdicionMasiva</button>   </a>
+									<div class="panel" id="Resultado" style="display:none">RESULTADO</div>
                                 </form>
                             </div>
                         </div>

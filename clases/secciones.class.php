@@ -83,7 +83,10 @@ class secciones extends crearHtml{
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="guardarCurso" class="btn btn-primary">Guardar Secci&oacute;n</button>';
                                     }
-                                    $html.='<div id="Resultado" style="display:none">RESULTADO</div>
+                                    $html.='
+									<button type="button" id="descargarEdicionsecciones"  class="btn" >Descargar EdicionMasiva</button>   
+									<a href="cargarArchivo_Edicionsecciones.php"><button type="button" class="btn">Cargar EdicionMasiva</button>   </a>
+									<div id="Resultado" style="display:none">RESULTADO</div>
                                 </form>
                             </div>
                         </div>
@@ -208,7 +211,7 @@ class secciones extends crearHtml{
 
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
-        $sql = 'SELECT
+        $sql = 'SELECT '.$this->PrimaryKey.',
             	p.descripcion AS planta,
                 t.descripcion AS Nombre_Seccion
                 ,'.$editar.','.$eliminar.' 
@@ -229,7 +232,7 @@ class secciones extends crearHtml{
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
                             <div class="table-responsive">';
             $tablaHtml  .='';
-    		$tablaHtml .= $this->print_table($_array_formu, 4, true, 'table table-striped table-bordered',"id='tablaDatos'");
+    		$tablaHtml .= $this->print_table($_array_formu, 5, true, 'table table-striped table-bordered',"id='tablaDatos'");
     		$tablaHtml .=' </div>
            </div>
                         </div>

@@ -106,11 +106,15 @@ class Index extends crearHtml{
                                         <label for="id_cursos">Temperatura Maxima:</label>
                                         '.$this->create_input('text','tempmaxima','tempmaxima','Temperatura Maxima ',false,'form-control required').'
                                         
-                                    </div>'; 
+                                    </div>
+									'; 
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="guardarCurso" class="btn btn-primary">Guardar Componente</button>';
                                     }
-                                    $html.='<div id="Resultado" style="display:none">RESULTADO</div>
+                                    $html.='
+									<button type="button" id="descargarEdicioncomponentes"  class="btn" >Descargar EdicionMasiva</button>   
+									<a href="cargarArchivo_Edicioncomponentes.php"><button type="button" class="btn">Cargar EdicionMasiva</button>   </a>
+									<div id="Resultado" style="display:none">RESULTADO</div>
                                 </form>
                             </div>
                         </div>
