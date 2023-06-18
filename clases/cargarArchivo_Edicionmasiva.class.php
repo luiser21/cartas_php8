@@ -117,6 +117,7 @@ class cargarArchivo extends crearHtml{
             $nombres_campos = fgetcsv($fichero, 0, ";", "\"", "\"");
             $num_campos = count($nombres_campos);            
             try{
+				//imprimir($nombres_campos);exit;
             while (($datos = fgetcsv($fichero, 1000, ";")) !== FALSE) {
                     $numero = count($datos);                   
                    
@@ -132,6 +133,14 @@ class cargarArchivo extends crearHtml{
                     $this->validarData($datos[22],'numero',$c,'PUNTOS');
                     $this->validarData($datos[23],'numero',$c,'MINUTOS_EJECUCION');
                     $this->validarData($datos[24],'numero',$c,'CANTIDAD');
+					
+					$this->validarData($datos[18],'numero',$c,'NUEVO_METODO');
+					$this->validarData($datos[20],'numero',$c,'NUEVA_TAREA');
+					$this->validarData($datos[23],'numero',$c,'NUEVA_FRECUENCIA');
+					$this->validarData($datos[25],'numero',$c,'NUEVA_APLICACION');
+					$this->validarData($datos[37],'numero',$c,'NUEVO_CODIGO_PROCEDIMIENTO');
+					$this->validarData($datos[33],'numero',$c,'NUEVO_CODIGO_TAREA_ALTORIESGO');
+					
                     
                     $arrData[$c]['CODIGO']= trim($datos[0]);
                     $arrData[$c]['E_CONSEC_EQUIPO']= trim($datos[5]);
@@ -141,13 +150,27 @@ class cargarArchivo extends crearHtml{
                     $arrData[$c]['C_TEMP_MAXIMA']=trim($datos[11]); 
                     $arrData[$c]['M_CODIGO_EMPRESA']=trim($datos[14]); 
                     $arrData[$c]['M_CONSEC_MECANISMO']=trim($datos[15]); 
-                    $arrData[$c]['M_TEMP_OPERACION']=trim($datos[16]); 
-                    $arrData[$c]['PUNTOS']=trim($datos[22]); 
-                    $arrData[$c]['MINUTOS_EJECUCION']=trim($datos[23]); 
-                    $arrData[$c]['CANTIDAD']=trim($datos[24]); 
-					$arrData[$c]['ULTIMA_PROG']=trim($datos[26]);
-                    $arrData[$c]['PROXIMA_PROG']=trim($datos[27]); 
+                    $arrData[$c]['M_TEMP_OPERACION']=trim($datos[16]); 					
+                    $arrData[$c]['PUNTOS']=trim($datos[26]); 
+                    $arrData[$c]['MINUTOS_EJECUCION']=trim($datos[27]); 
+                    $arrData[$c]['CANTIDAD']=trim($datos[28]); 
+					$arrData[$c]['ULTIMA_PROG']=trim($datos[30]);
+                    $arrData[$c]['PROXIMA_PROG']=trim($datos[31]); 
+				    $arrData[$c]['UNIDAD']=trim($datos[29]); 
+					$arrData[$c]['NUEVO_METODO']=trim($datos[18]);
+					$arrData[$c]['NUEVA_TAREA']=trim($datos[20]);
+					$arrData[$c]['NUEVA_FRECUENCIA']=trim($datos[23]);	
+					$arrData[$c]['NUEVA_APLICACION']=trim($datos[25]);					
+					$arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']=trim($datos[33]); 
+					$arrData[$c]['EJECUTAR_EN_PARADA']=trim($datos[35]); 
+					$arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']=trim($datos[37]); 
                     
+					
+                    $sql="SELECT id_unidades FROM unidad MM
+                            where abreviatura='".$arrData[$c]['UNIDAD']."'";
+                    $datos_unidades = $this->Consulta($sql,1);
+                    
+					
                     $sql="SELECT MM.id_mecanismos,ME.id_componente,CO.id_equipos  FROM mec_met MM
                             INNER JOIN mecanismos ME ON ME.id_mecanismos=MM.id_mecanismos
                             INNER JOIN componentes CO ON CO.id_componentes=ME.id_componente
@@ -155,30 +178,64 @@ class cargarArchivo extends crearHtml{
                     $datos = $this->Consulta($sql,1);
                     
                     $sql="UPDATE mecanismos SET codigoempresa='".$arrData[$c]['M_CODIGO_EMPRESA']."',
-                          consecutivo='". $arrData[$c]['M_CONSEC_MECANISMO']."',
+                          consecutivo='".$arrData[$c]['M_CONSEC_MECANISMO']."',
                           tempoperacion='".$arrData[$c]['M_TEMP_OPERACION']."'
                           where id_mecanismos=".$datos[0]['id_mecanismos'];
                     $this->QuerySql($sql);
                     
                     $sql="UPDATE componentes SET codigo_empresa='".$arrData[$c]['C_CODIGO_EMPRESA']."',
-                          consecutivo='". $arrData[$c]['C_CONSEC_COMPONENTE']."',
+                          consecutivo='".$arrData[$c]['C_CONSEC_COMPONENTE']."',
                           tempmaxima='".$arrData[$c]['C_TEMP_MAXIMA']."'
                           where id_componentes=".$datos[0]['id_componente'];
                     $this->QuerySql($sql);
                     
                     $sql="UPDATE equipos SET codigo_empresa='".$arrData[$c]['E_CODIGO_EMPRESA']."',
-                          consecutivo='". $arrData[$c]['E_CONSEC_EQUIPO']."'
+                          consecutivo='".$arrData[$c]['E_CONSEC_EQUIPO']."'
                           where id_equipos=".$datos[0]['id_equipos'];
                     $this->QuerySql($sql);
                     
                     $sql="UPDATE mec_met SET puntos='".$arrData[$c]['PUNTOS']."',
-                          minutos_ejecucion='". $arrData[$c]['MINUTOS_EJECUCION']."',
-                          cantidad='". $arrData[$c]['CANTIDAD']."'
-						  ,ultima_fecha_ejec='". $arrData[$c]['ULTIMA_PROG']."'
-                          ,proxima_fecha_ejec='". $arrData[$c]['PROXIMA_PROG']."'
+                          minutos_ejecucion='".$arrData[$c]['MINUTOS_EJECUCION']."',
+                          cantidad='".$arrData[$c]['CANTIDAD']."'
+						  ,ultima_fecha_ejec='".$arrData[$c]['ULTIMA_PROG']."'
+                          ,proxima_fecha_ejec='".$arrData[$c]['PROXIMA_PROG']."'
+						  ,ejecutar_en_parada='".$arrData[$c]['EJECUTAR_EN_PARADA']."'
+						  ,id_unidad_cant='".$datos_unidades[0]['id_unidades']."'
                           where id_mec_met=".$arrData[$c]['CODIGO'];;
                     $this->QuerySql($sql);
                     
+					if(!empty($arrData[$c]['NUEVO_METODO']) && $arrData[$c]['NUEVO_METODO']!='0'){
+						 $sql="UPDATE mec_met SET id_metodos='".$arrData[$c]['NUEVO_METODO']."',                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];;
+						$this->QuerySql($sql);
+					}
+					if(!empty($arrData[$c]['NUEVA_TAREA']) && $arrData[$c]['NUEVA_TAREA']!='0'){
+						 $sql="UPDATE mec_met SET id_tareas='".$arrData[$c]['NUEVA_TAREA']."',                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];;
+						$this->QuerySql($sql);
+					}
+					if(!empty($arrData[$c]['NUEVA_FRECUENCIA']) && $arrData[$c]['NUEVA_FRECUENCIA']!='0'){
+						 $sql="UPDATE mec_met SET id_frecuencias='".$arrData[$c]['NUEVA_FRECUENCIA']."',                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];;
+						$this->QuerySql($sql);
+					}					
+					if(!empty($arrData[$c]['NUEVA_APLICACION']) && $arrData[$c]['NUEVA_APLICACION']!='0'){
+						 $sql="UPDATE mec_met SET id_aplicacion='".$arrData[$c]['NUEVA_APLICACION']."',                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];;
+						$this->QuerySql($sql);
+					}
+					if(!empty($arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']) && $arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']!='0'){
+						 $sql="UPDATE mec_met SET id_tareas_alto_riesgo='".$arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']."',                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];;
+						$this->QuerySql($sql);
+					}
+					if(!empty($arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']) && $arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']!='0'){
+						 $sql="UPDATE mec_met SET id_procedimiento='".$arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']."',                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];;
+						$this->QuerySql($sql);
+					}
+					
+					
                     
                     $c++;
                    

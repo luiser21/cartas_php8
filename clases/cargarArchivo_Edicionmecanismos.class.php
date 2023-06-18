@@ -159,7 +159,7 @@ class cargarArchivo extends crearHtml{
 					$arrData[$c]['ID_RUTAS']=trim($datos[16]); 
 					$arrData[$c]['ID_MECANISMO']=trim($datos[17]); 
 					$arrData[$c]['MECANISMO']=trim($datos[18]); 
-					$arrData[$c]['M_QR']=trim($datos[19]); 
+					$arrData[$c]['M_QR']=trim($datos[19]);   --->> quitar QR en archivo y aca
 					$arrData[$c]['M_ID_COMPONENTE']=trim($datos[20]); 
 					$arrData[$c]['M_CONSEC_MECANISMO']=trim($datos[21]); 
 					$arrData[$c]['MOVER_COMPONENTE']=trim($datos[22]); 

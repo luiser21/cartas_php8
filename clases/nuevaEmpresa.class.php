@@ -445,11 +445,12 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".parametros (
   empresa varchar(255) DEFAULT NULL,
   ruta varchar(255) NOT NULL,
   lubrimaq tinyint(4) DEFAULT '0',
+  rutas_dependencia tinyint(4) DEFAULT '0',
   activo tinyint(4) DEFAULT '0',
   PRIMARY KEY (id_parametro)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
-INSERT INTO cartas_".$this->_datos['descripcion'].".parametros VALUES ('1', '".strtoupper($this->_datos['descripcion'])."', 'cartas_".$this->_datos['descripcion']."', '0', '1');
+INSERT INTO cartas_".$this->_datos['descripcion'].".parametros VALUES ('1', '".strtoupper($this->_datos['descripcion'])."', 'cartas_".$this->_datos['descripcion']."', '0', '0','1');
 
 CREATE TABLE cartas_".$this->_datos['descripcion'].".plantas (
   id_planta int(11) NOT NULL AUTO_INCREMENT,

@@ -155,7 +155,7 @@ class cargarArchivo extends crearHtml{
 					if($arrData[$c]['MOVER_SECCION']<>0 && !empty($arrData[$c]['MOVER_SECCION']) && is_numeric($arrData[$c]['MOVER_SECCION'])){
 						
 						$sql="SELECT count(1) as EXISTE_SECCION FROM secciones                                     
-                            where id_secciones=".$arrData[$c]['MOVER_EQUIPOS'];
+                            where id_secciones=".$arrData[$c]['MOVER_SECCION'];
 						$datos = $this->Consulta($sql,1);
 						
 						if($datos[0]['EXISTE_SECCION']>=1){

@@ -27,7 +27,10 @@ class parametros extends crearHtml{
     */
    function Contenido(){
 
-
+     $ejecutatenparada=array( 0=> array( "codigo"=> "1",
+											"descripcion"=>"SI" ),
+							1=> array( "codigo"=> "0",
+											"descripcion"=>"NO" ));
 
         
         return '<section class="main-content-wrapper">
@@ -70,6 +73,11 @@ class parametros extends crearHtml{
                                         <label for="id_cursos">Direccionamiento:</label>
                                         '. $this->create_input('text','ruta','ruta','Direccionamiento',false,'form-control required').'
                                         
+                                    </div>
+									<div class="form-group">
+                                        <label for="id_cursos">Rutas con Dependencia:</label>
+                                        '.$this->crearSelect('rutas_dependencia','rutas_dependencia',$ejecutatenparada,false,'NO','NO','class="form-control noSellado"').'
+                                       
                                     </div>
                                                             
                                     
@@ -143,7 +151,7 @@ class parametros extends crearHtml{
 
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
-        $sql = 'SELECT L.empresa,L.ruta,'.$editar.','.$eliminar.' FROM '.$this->Table.' L ';
+        $sql = 'SELECT L.empresa,L.ruta,L.rutas_dependencia,'.$editar.','.$eliminar.' FROM '.$this->Table.' L ';
         
         $datos = $this->Consulta($sql,1); 
         if(count($datos)){
