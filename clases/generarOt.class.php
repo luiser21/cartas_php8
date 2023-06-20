@@ -30,6 +30,10 @@ class generarOt extends crearHtml{
     
      $sql = 'SELECT id_planta codigo, descripcion from plantas WHERE activo = 1';
      $arrPlantas = $this->Consulta($sql);    
+	 
+	 $sql = 'SELECT id_rutas codigo, descripcion from rutas WHERE activo = 1';
+     $arrRutas = $this->Consulta($sql);    
+	 
         return '<section class="main-content-wrapper">
             <div class="pageheader">
                 <h1>'.$this->_titulo.'</h1>
@@ -55,21 +59,50 @@ class generarOt extends crearHtml{
                             <div class="panel-body">
                                 <form id="formCrear" role="form">
                                     
+									 <div class="form-group">
+                                        <label for="fecha_fin">Rutas:</label>
+                                        '.$this->crearSelect('id_rutas','id_rutas',$arrRutas,false,false,false,'class="form-control"').'
+                                        
+                                    </div>
                                     <div class="form-group">
                                         <label for="nombre">Plantas:</label>
                                         '.
                                         
-                                        $this->crearSelect('id_planta','id_planta',$arrPlantas,false,false,false,'class="form-control"').
+                                        $this->crearSelect('id_planta','id_planta',$arrPlantas,false,false,false,'class="form-control required" onchange="traerCombo(this.value,\'combo_id_secciones\',\'comboSeccion\')"').
                                         $this->create_input('hidden',$this->PrimaryKey,$this->PrimaryKey,false,'0').
                                         $this->create_input('hidden','id_usuario','id_usuario',false,$_SESSION['id_usuario']).
                                         '
                                         
                                     </div>
+                                                                          
+                                    <div class="form-group">
+                                        <label for="id_cursos">Seccion:</label>
+                                        <span id="combo_id_secciones"> -- </span>
+                                        
+                                    </div>
                                     
+                                     <div class="form-group">
+                                        <label for="id_cursos">Equipo:</label>
+                                        <span id="combo_id_equipo"> -- </span>
+                                        
+                                    </div>
                                     <div class="form-group">
                                         <label for="fecha_fin">Tipo Frecuencia:</label>
                                         '.$this->crearSelect('id_unidad','id_unidad',$arrUnidad,false,false,false,'class="form-control required"').'
-                                        
+                                     
+									</div>
+									<div class="form-group">
+										'.$this->create_input('checkbox','fechaven','fechaven',true,'1',true,'','checked="checked"').'									
+                                        <label for="nombre">Fecha de Vencimiento</label>
+                                    </div>	
+									
+									<div class="form-group">
+										'.$this->create_input('checkbox','id_tareas_alto_riesgo','id_tareas_alto_riesgo',false,'1').'
+                                        <label for="nombre">Tarea Alto Riesgo</label>
+                                    </div>	
+									<div class="form-group">
+										'.$this->create_input('checkbox','ejecutar_en_parada','ejecutar_en_parada',false,'1').'
+                                        <label for="nombre">Ejecutar en Parada</label>
                                     </div>
                                     
                                     <div class="form-group">
@@ -113,19 +146,49 @@ class generarOt extends crearHtml{
      *  Realiza busqueda de mecanimos que se van a  agendar para una o varias plantas
      * @return none
      */  
-  function buscarMecanismos(){
-            $arrMecanismos = $this->traerMecMetAgendar();
-            $cantidad = count($arrMecanismos);
-            
-            echo '<div class="alert alert-info alert-dismissable">
-                    Se encontrar&oacute;n <strong>'.$cantidad .'</strong> trabajos para agendar
-                  </div>';
-                  if($cantidad > 0){
-                      echo '<button type="button" class="btn btn-success" onclick="fn_crearOt();"><i class="fa fa-check"></i> Crear Ot</button>
-                      <div id="divCrearOt"> </div>
-                      ';
-                  }
-  }
+	function buscarMecanismos(){
+				$arrMecanismos = $this->traerMecMetAgendar();
+				$cantidad = count($arrMecanismos);
+				
+				echo '<div class="alert alert-info alert-dismissable">
+						Se encontrar&oacute;n <strong>'.$cantidad .'</strong> trabajos para agendar
+					  </div>';
+					  if($cantidad > 0){
+						  echo '<button type="button" class="btn btn-success" onclick="fn_crearOt();"><i class="fa fa-check"></i> Crear Ot</button>
+						  <div id="divCrearOt"> </div>
+						  ';
+					  }
+	}
+    function comboSeccion(){
+		$sql='';
+		if(!empty($this->_datos)){
+			$sql = 'SELECT 0 as codigo, "TODOS" AS descripcion from DUAL
+							UNION 
+					SELECT `id_secciones` codigo, descripcion FROM `secciones` WHERE `id_planta` = '.$this->_datos.' and activo = 1';
+		}
+        $arr = $this->Consulta($sql);
+        echo $this->crearSelect('id_secciones','id_secciones',$arr,false,false,false,'class="form-control required" onchange="traerCombo_seccion(this.value,\'combo_id_equipo\',\'comboEquipos\')"');
+    }
+    function comboEquipos(){
+		
+	
+		$partes = explode("-", $this->_datos);
+		$sql='';
+		if (strpos($this->_datos, '-') == false) {
+			$sql = 'SELECT 0 as codigo, "TODOS" AS descripcion from DUAL
+							UNION 
+					SELECT `id_equipos` codigo, descripcion FROM `equipos` WHERE `id_secciones` = '.$this->_datos.' and activo = 1';
+		}elseif(strpos($this->_datos, '-') !== false){
+			if(isset($partes[0]) && isset($partes[1])){
+				$sql = 'SELECT e.id_equipos codigo, e.descripcion FROM equipos e
+						INNER JOIN componentes c ON c.id_equipos=e.id_equipos
+						INNER JOIN rutas_componentes r ON r.id_componentes=c.id_componentes
+						WHERE e.id_secciones = '.$partes[0].' and e.activo = 1 and r.id_rutas='.$partes[1];
+			}			
+		}
+        $arr = $this->Consulta($sql);
+        echo $this->crearSelect('id_equipos','id_equipos',$arr,false,false,false,'class="form-control required"');
+    }
     /**
      * generarOt::crearOt()
      * @author Javier Ardila
@@ -250,8 +313,15 @@ VALUES
   
   public function traerMecMetAgendar(){
     $whereHoras ='';
-  if($this->_datos['id_unidad'] == "Horas"){
-        $whereHoras = " AND  mec.horas_acum_prox_prog > eq.horas_acum";    
+	//imprimir($this->_datos);
+	if($this->_datos['id_unidad'] == "Horas" && $this->_datos['fechaven']=='1'){
+        $whereHoras = " AND  mec.horas_acum_prox_prog > eq.horas_acum ";    
+    }
+	if($this->_datos['ejecutar_en_parada'] == "1"){
+        $whereEjecutar = " AND  mec.ejecutar_en_parada='SI' ";    
+    }
+	if($this->_datos['id_tareas_alto_riesgo'] == "1"){
+        $whereTareaalto = " AND  mec.id_tareas_alto_riesgo is not null ";    
     }
     $sql = "SELECT
             		meca.`id_mecanismos`,
@@ -279,7 +349,8 @@ VALUES
             INNER JOIN aplicaciones_lub apl ON apl.id_aplicacion = mec.id_aplicacion
             AND pl.id_planta = '".$this->_datos['id_planta']."' 
 	    WHERE meca.id_mecanismos not in (select d.id_mecanismos from ot_detalle d inner join ot o on (d.id_ot=o.id_ot) where o.estado=0)
-        ".$whereHoras;
+        ".$whereHoras." ".$whereEjecutar." ".$whereTareaalto;
+		
             return  $this->Consulta($sql);
   }
   

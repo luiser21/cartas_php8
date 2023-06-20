@@ -105,7 +105,21 @@ function iniciar_scripts(){
             $('#'+div).html(r);
         });
     } 
-    
+     function traerCombo_seccion(valor,div,process){
+		var ruta = $('#id_rutas').val();
+		
+		// Validar si el valor está vacío
+		if (ruta === '') {
+		    $.post(file,{ 'process':process, 'd':valor,},function(r){
+            $('#'+div).html(r);
+			});
+		}else{
+			$.post(file,{ 'process':process, 'd':valor+'-'+ruta,},function(r){
+            $('#'+div).html(r);
+			});
+		}
+      
+    } 
     function traerempresas(valor,div,process){
         $.post('login.php',{ 'process':process, 'd':valor, },function(r){
             $('#'+div).html(r);
