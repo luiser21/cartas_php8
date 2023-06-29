@@ -18,7 +18,6 @@ class Index extends crearHtml{
     public $PrimaryKey = 'id_rc';
      
     
-    
    /**
     * Index::Contenido()
     * Crea primer formulario de interfaz visual para el usuario.
@@ -27,11 +26,12 @@ class Index extends crearHtml{
     */
    function Contenido(){
     
-    $sql = 'SELECT id_componentes codigo, descripcion from componentes WHERE activo = 1';
-    $arrComponentes= $this->Consulta($sql);
-	
+  
 	$sql = 'SELECT id_rutas codigo, descripcion from rutas WHERE activo = 1';
     $arrRutas= $this->Consulta($sql);
+	
+	 $sql = 'SELECT id_planta codigo, descripcion from plantas WHERE activo = 1';
+     $arrPlantas = $this->Consulta($sql);    
     
         $html= '<section class="main-content-wrapper">
             <div class="pageheader">
@@ -64,11 +64,29 @@ class Index extends crearHtml{
                                         '
                                         
                                     </div>
+									
+									 <div class="form-group">
+                                        <label for="id_cursos">Planta:</label>
+                                        '.$this->crearSelect('id_planta','id_planta',$arrPlantas,false,false,false,'class="form-control" onchange="traerCombo(this.value,\'combo_id_secciones\',\'comboSeccion\')"').'
+                                        
+                                        
+                                    </div>
                                     
                                     <div class="form-group">
+                                        <label for="id_cursos">Seccion:</label>
+                                        <span id="combo_id_secciones"> -- </span>
+                                         
+                                    </div>                                    
+                                    
+                                    
+                                    <div class="form-group">
+                                        <label for="id_cursos">Equipos:</label>
+                                        <span id="combo_id_equipos"> -- </span>
+                                    </div>
+                                    
+                                   <div class="form-group">
                                         <label for="id_cursos">Componente:</label>
-                                        '.$this->crearSelect('id_componentes','id_componentes',$arrComponentes,false,'0','Ninguno','class="form-control noSellado" ').'
-                                        
+                                        <span id="combo_id_componentes"> -- </span>
                                         
                                     </div>
 									
@@ -99,6 +117,23 @@ class Index extends crearHtml{
     }
     
     
+    function comboSeccion(){
+        $sql = 'SELECT `id_secciones` codigo, descripcion FROM `secciones` WHERE `id_planta` = '.$this->_datos.' and activo = 1';
+        $arr = $this->Consulta($sql);
+        echo $this->crearSelect('id_secciones','id_secciones',$arr,false,false,false,'class="form-control" onchange="traerCombo(this.value,\'combo_id_equipos\',\'comboEquipo\')"');
+    }
+    
+    function comboEquipo(){
+        $sql = 'SELECT `id_equipos` codigo, descripcion FROM `equipos` WHERE `id_secciones` = '.$this->_datos.' and activo = 1';
+        $arr = $this->Consulta($sql);
+        echo $this->crearSelect('id_equipos','id_equipos',$arr,false,false,false,'class="form-control"  onchange="traerCombo(this.value,\'combo_id_componentes\',\'comboComponente\')"');
+    }        
+    
+    function comboComponente(){
+        $sql = 'SELECT `id_componentes` codigo, descripcion FROM `componentes` WHERE `id_equipos` = '.$this->_datos.' and activo = 1';
+        $arr = $this->Consulta($sql);
+        echo $this->crearSelect('id_componentes','id_componentes',$arr,false,false,false,'class="form-control"');
+    }    
     
     function guardarDatos(){
         $this->runActualizar();        
@@ -108,6 +143,7 @@ class Index extends crearHtml{
         $this->runActualizar();
     }
     
+	
     /**
      * Index::runEliminar()
      * Realiza eliminar de las tablas componentes=> mecanismos => mec_met
@@ -169,12 +205,18 @@ class Index extends crearHtml{
 		RC.id_rc,
 		S.descripcion ruta,
 		S.codigo_ruta,
-		E.descripcion componente
+		P.descripcion planta,
+		SS.descripcion secciones,
+		E.descripcion Equipo,
+		C.descripcion componente
 		,'.$editar.','.$eliminar.' 
 		FROM
 		  rutas_componentes RC
-		INNER JOIN componentes E ON E.id_componentes = RC.id_componentes
+		INNER JOIN componentes C ON C.id_componentes = RC.id_componentes
 		INNER JOIN rutas S ON S.id_rutas = RC.id_rutas
+		INNER JOIN equipos E ON E.id_equipos = C.id_equipos AND E.activo = 1 
+		INNER JOIN secciones SS ON SS.id_secciones = E.id_secciones AND SS.activo = 1 
+		INNER JOIN plantas P ON P.id_planta = SS.id_planta and P.activo = 1   	
 		WHERE RC.activo = 1';
         
         $datos = $this->Consulta($sql,1); 
@@ -189,7 +231,7 @@ class Index extends crearHtml{
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
                             <div class="table-responsive">';
             $tablaHtml  .='';
-    		$tablaHtml .= $this->print_table($_array_formu, 6, true, 'table table-striped table-bordered',"id='tablaDatos'");
+    		$tablaHtml .= $this->print_table($_array_formu, 9, true, 'table table-striped table-bordered',"id='tablaDatos'");
     		$tablaHtml .=' </div>
            </div>
                         </div>

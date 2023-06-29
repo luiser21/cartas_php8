@@ -15,15 +15,21 @@ class descarcarMecMet extends crearHtml{
         
 
         $sql = "SELECT
-  RC.id_rc,
+	RC.id_rc,
 	S.descripcion ruta,
 	S.codigo_ruta,
-	E.descripcion componente,
-  RC.fecha_registro as fecha_registro
-FROM
+	P.descripcion planta,
+		SS.descripcion secciones,
+		E.descripcion Equipo,
+		C.descripcion componente,
+	  RC.fecha_registro as fecha_registro
+	FROM
 		  rutas_componentes RC
-		INNER JOIN componentes E ON E.id_componentes = RC.id_componentes
-		INNER JOIN rutas S ON S.id_rutas = RC.id_rutas
+		INNER JOIN componentes C ON C.id_componentes = RC.id_componentes
+		INNER JOIN rutas S ON S.id_rutas = RC.id_rutas		
+		INNER JOIN equipos E ON E.id_equipos = C.id_equipos AND E.activo = 1 
+		INNER JOIN secciones SS ON SS.id_secciones = E.id_secciones AND SS.activo = 1 
+		INNER JOIN plantas P ON P.id_planta = SS.id_planta and P.activo = 1   			
 		WHERE RC.activo = 1
 ";
 

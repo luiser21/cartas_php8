@@ -315,13 +315,28 @@ VALUES
     $whereHoras ='';
 	//imprimir($this->_datos);
 	if($this->_datos['id_unidad'] == "Horas" && $this->_datos['fechaven']=='1'){
-        $whereHoras = " AND  mec.horas_acum_prox_prog > eq.horas_acum ";    
+        $whereHoras = " AND  mec.horas_acum_prox_prog > eq.horas_acum ";  
+    }
+	if($this->_datos['id_unidad'] == "Dias" && $this->_datos['fechaven']=='1' && !empty($this->_datos['fecha_fin'])){
+        $whereHoras = " AND mec.proxima_fecha_ejec <= '".$this->_datos['fecha_fin']."' ";    
     }
 	if($this->_datos['ejecutar_en_parada'] == "1"){
         $whereEjecutar = " AND  mec.ejecutar_en_parada='SI' ";    
     }
 	if($this->_datos['id_tareas_alto_riesgo'] == "1"){
         $whereTareaalto = " AND  mec.id_tareas_alto_riesgo is not null ";    
+    }
+	if(isset($this->_datos['id_rutas']) && !empty($this->_datos['id_rutas'])){
+        $whereRuta = " AND  r.id_rutas='".$this->_datos['id_rutas']."'   ";    
+    }
+	if(isset($this->_datos['id_planta']) && !empty($this->_datos['id_planta'])){
+        $wherePlanta = " AND  pl.id_planta='".$this->_datos['id_planta']."'   ";    
+    }
+	if(isset($this->_datos['id_secciones']) && !empty($this->_datos['id_secciones'])){
+        $whereSeccion = " AND   sec.id_secciones='".$this->_datos['id_secciones']."' ";    
+    }
+	if(isset($this->_datos['id_equipos']) &&  !empty($this->_datos['id_equipos'])){
+        $whereEquipo = " AND  eq.id_equipos='".$this->_datos['id_equipos']."'  ";    
     }
     $sql = "SELECT
             		meca.`id_mecanismos`,
@@ -335,9 +350,9 @@ VALUES
                 	'codunidad_cant' codunidad_cant
             FROM
             	mec_met mec
-            INNER JOIN mecanismos meca ON mec.id_mecanismos = meca.id_mecanismos
-            AND mec.proxima_fecha_ejec <= '".$this->_datos['fecha_fin']."'
+            INNER JOIN mecanismos meca ON mec.id_mecanismos = meca.id_mecanismos            
             INNER JOIN componentes com ON meca.id_componente = com.id_componentes
+			LEFT JOIN rutas_componentes r ON r.id_componentes=com.id_componentes	
             INNER JOIN equipos eq ON com.id_equipos = eq.id_equipos
             INNER JOIN secciones sec ON eq.id_secciones = sec.id_secciones
             INNER JOIN plantas pl ON sec.id_planta = pl.id_planta
@@ -347,10 +362,11 @@ VALUES
             INNER JOIN unidades uni ON uni.id_unidades = mec.id_unidad_cant
             INNER JOIN frecuencias fre ON fre.id_frecuencias = mec.id_frecuencias
             INNER JOIN aplicaciones_lub apl ON apl.id_aplicacion = mec.id_aplicacion
-            AND pl.id_planta = '".$this->_datos['id_planta']."' 
+           
 	    WHERE meca.id_mecanismos not in (select d.id_mecanismos from ot_detalle d inner join ot o on (d.id_ot=o.id_ot) where o.estado=0)
-        ".$whereHoras." ".$whereEjecutar." ".$whereTareaalto;
-		
+		 AND pl.id_planta = '".$this->_datos['id_planta']."' 
+        ".$whereHoras." ".$whereEjecutar." ".$whereTareaalto." ".$whereSeccion." ".$whereEquipo." ".$whereRuta;
+		//echo $sql;
             return  $this->Consulta($sql);
   }
   
