@@ -181,6 +181,7 @@ class aplicaciones extends crearHtml{
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
         $sql = 'SELECT
+		t.id_aplicacion,
   t.aplicacion Aplicacion,
   c.descripcion Color
   ,'.$editar.','.$eliminar.'

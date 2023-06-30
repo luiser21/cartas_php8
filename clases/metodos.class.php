@@ -176,7 +176,7 @@ OE;
                 IF(`descripcion`!='Sellado',CONCAT(  '<div class="icon-ban" style="cursor:pointer" title="Eliminar" ONCLICK=javascript:fn_eliminar(',  $this->PrimaryKey ,  ',\'{$this->_file}\'); />' ),'N/A') Eliminar
 OE;
 
-        $sql = "SELECT `descripcion`, `tipo`, IF(`mostrarencarta`=1,'SI','NO') CARTA , $editar,$eliminar FROM `metodos` WHERE activo = 1";
+        $sql = "SELECT id_metodos,`descripcion`, `tipo`, IF(`mostrarencarta`=1,'SI','NO') CARTA , $editar,$eliminar FROM `metodos` WHERE activo = 1";
         
         $datos = $this->Consulta($sql,1); 
         if(count($datos)){
@@ -190,7 +190,7 @@ OE;
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
                             <div class="table-responsive">';
             $tablaHtml  .='';
-    		$tablaHtml .= $this->print_table($_array_formu, 5, true, 'table table-striped table-bordered',"id='tablaDatos'");
+    		$tablaHtml .= $this->print_table($_array_formu, 6, true, 'table table-striped table-bordered',"id='tablaDatos'");
     		$tablaHtml .=' </div>
            </div>
                         </div>

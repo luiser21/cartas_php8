@@ -366,7 +366,7 @@ VALUES
 	    WHERE meca.id_mecanismos not in (select d.id_mecanismos from ot_detalle d inner join ot o on (d.id_ot=o.id_ot) where o.estado=0)
 		 AND pl.id_planta = '".$this->_datos['id_planta']."' 
         ".$whereHoras." ".$whereEjecutar." ".$whereTareaalto." ".$whereSeccion." ".$whereEquipo." ".$whereRuta;
-		//echo $sql;
+		echo $sql;
             return  $this->Consulta($sql);
   }
   

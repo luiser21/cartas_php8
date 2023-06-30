@@ -113,7 +113,7 @@ class Procedimientos extends crearHtml{
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
 		$archivo = $this->Imagenes($this->PrimaryKey,14);
-        $sql = 'SELECT t.descripcion, codigo_procedimiento,'.$archivo.','.$editar.','.$eliminar.' FROM '.$this->Table.' t
+        $sql = 'SELECT t.id_procedimiento,t.descripcion, codigo_procedimiento,'.$archivo.','.$editar.','.$eliminar.' FROM '.$this->Table.' t
           WHERE t.activo = 1';
         
         $datos = $this->Consulta($sql,1); 

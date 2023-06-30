@@ -68,7 +68,11 @@ class cargarArchivo extends crearHtml{
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="subirArchivo" class="btn btn-primary">Actualizar Datos</button>';
                                     }
-                                    $html.='<div id="Resultado" style="display:none">RESULTADO</div>
+                                    $html.=' <div id="content" class="" style="text-align: center;margin-bottom: 25px;">
+											   <div class="" role="alert">
+											   </div>
+											</div>
+											<div id="Resultado" style="display:none">RESULTADO</div>
                                 </form>
                             </div>
                         </div>
@@ -120,11 +124,11 @@ class cargarArchivo extends crearHtml{
 			//	imprimir($nombres_campos);exit;
             while (($datos = fgetcsv($fichero, 1000, ";")) !== FALSE) {
                     $numero = count($datos);                   
-                  // imprimir($datos); exit;
+                 
                     $this->validarData($datos[0],'numero',$c,'CODIGO');
                     $this->validarData($datos[5],'numero',$c,'E_CONSEC_EQUIPO');
                     $this->validarData($datos[6],'numero',$c,'E_CODIGO_EMPRESA');
-                    $this->validarData($datos[9],'numero',$c,'C_CONSEC_COMPONENTE');
+                    $this->validarData($datos[9],'numero',$c,'C_CONSEC_COMPONENTE');	
                     $this->validarData($datos[10],'numero',$c,'C_CODIGO_EMPRESA');
                     $this->validarData($datos[11],'numero',$c,'C_TEMP_MAXIMA');
                     $this->validarData($datos[14],'numero',$c,'M_CODIGO_EMPRESA');
@@ -166,7 +170,7 @@ class cargarArchivo extends crearHtml{
 					$arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']=trim($datos[37]); 
                     
 					
-                    $sql="SELECT id_unidades FROM unidades MM
+                    $sql="SELECT id_unidades FROM unidades 
                             where abreviatura='".$arrData[$c]['UNIDAD']."'";
                     $datos_unidades = $this->Consulta($sql,1);
                     
@@ -204,42 +208,60 @@ class cargarArchivo extends crearHtml{
                           where id_mec_met=".$arrData[$c]['CODIGO'];;
                     $this->QuerySql($sql);
                     
-					if(!empty($arrData[$c]['NUEVO_METODO']) && $arrData[$c]['NUEVO_METODO']!='0'){
+					//imprimir($arrData);
+					
+					
+					if(!empty($arrData[$c]['NUEVO_METODO']) && $arrData[$c]['NUEVO_METODO']!='0' && is_numeric($arrData[$c]['NUEVO_METODO'])){
 						
-						 $sql="SELECT id_metodos FROM metodos MM
+						
+						/* $sql="SELECT id_metodos FROM metodos 
                             where descripcion='".$arrData[$c]['NUEVO_METODO']."'";
 						 $datos_metodos = $this->Consulta($sql,1);
+						 */
+						 $sql="UPDATE mec_met SET id_metodos=".$arrData[$c]['NUEVO_METODO']."                       
+                          where id_mec_met=".$arrData[$c]['CODIGO'];
+						$this->QuerySql($sql);
+					}
+					if(!empty($arrData[$c]['NUEVA_TAREA']) && $arrData[$c]['NUEVA_TAREA']!='0' && is_numeric($arrData[$c]['NUEVA_TAREA'])){
+						
+						 /*$sql="SELECT id_tareas FROM tareas 
+                            where descripcion='".$arrData[$c]['NUEVA_TAREA']."'";
+						 $datos_tareas = $this->Consulta($sql,1);
+						 */
+						 $sql="UPDATE mec_met SET id_tareas=".$arrData[$c]['NUEVA_TAREA']."                        
+                          where id_mec_met=".$arrData[$c]['CODIGO'];
+						$this->QuerySql($sql);
+					}
+					if(!empty($arrData[$c]['NUEVA_FRECUENCIA']) && $arrData[$c]['NUEVA_FRECUENCIA']!='0' && is_numeric($arrData[$c]['NUEVA_FRECUENCIA'])){
 						 
-						 $sql="UPDATE mec_met SET id_metodos='".$datos_metodos[0]['id_metodos']."'                         
-                          where id_mec_met=".$arrData[$c]['CODIGO'];;
-						$this->QuerySql($sql);
-					}
-					if(!empty($arrData[$c]['NUEVA_TAREA']) && $arrData[$c]['NUEVA_TAREA']!='0'){
-						 $sql="UPDATE mec_met SET id_tareas='".$arrData[$c]['NUEVA_TAREA']."'                         
-                          where id_mec_met=".$arrData[$c]['CODIGO'];;
-						$this->QuerySql($sql);
-					}
-					if(!empty($arrData[$c]['NUEVA_FRECUENCIA']) && $arrData[$c]['NUEVA_FRECUENCIA']!='0'){
-						 $sql="UPDATE mec_met SET id_frecuencias='".$arrData[$c]['NUEVA_FRECUENCIA']."'                         
-                          where id_mec_met=".$arrData[$c]['CODIGO'];;
+						/* $sql="SELECT id_frecuencias FROM frecuencias 
+                            where descripcion='".$arrData[$c]['NUEVA_FRECUENCIA']."'";
+						 $datos_frecuencua = $this->Consulta($sql,1);
+						 */
+						 $sql="UPDATE mec_met SET id_frecuencias=".$arrData[$c]['NUEVA_FRECUENCIA']."                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];
 						$this->QuerySql($sql);
 					}					
-					if(!empty($arrData[$c]['NUEVA_APLICACION']) && $arrData[$c]['NUEVA_APLICACION']!='0'){
-						 $sql="UPDATE mec_met SET id_aplicacion='".$arrData[$c]['NUEVA_APLICACION']."'                         
+					if(!empty($arrData[$c]['NUEVA_APLICACION']) && $arrData[$c]['NUEVA_APLICACION']!='0' && is_numeric($arrData[$c]['NUEVA_APLICACION'])){
+						
+						
+						 $sql="UPDATE mec_met SET id_aplicacion=".$arrData[$c]['NUEVA_APLICACION']."                         
+                          where id_mec_met=".$arrData[$c]['CODIGO'];
+						$this->QuerySql($sql);
+					}
+					if(!empty($arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']) && $arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']!='0' && is_numeric($arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO'])){
+						
+						
+						 $sql="UPDATE mec_met SET id_tareas_alto_riesgo=".$arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']."                         
                           where id_mec_met=".$arrData[$c]['CODIGO'];;
 						$this->QuerySql($sql);
 					}
-					if(!empty($arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']) && $arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']!='0'){
-						 $sql="UPDATE mec_met SET id_tareas_alto_riesgo='".$arrData[$c]['NUEVO_CODIGO_TAREA_ALTORIESGO']."'                         
+					if(!empty($arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']) && $arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']!='0' && is_numeric($arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO'])){
+						
+						 $sql="UPDATE mec_met SET id_procedimiento=".$arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']."                   
                           where id_mec_met=".$arrData[$c]['CODIGO'];;
 						$this->QuerySql($sql);
 					}
-					if(!empty($arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']) && $arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']!='0'){
-						 $sql="UPDATE mec_met SET id_procedimiento='".$arrData[$c]['NUEVO_CODIGO_PROCEDIMIENTO']."'                    
-                          where id_mec_met=".$arrData[$c]['CODIGO'];;
-						$this->QuerySql($sql);
-					}
-					
 					
                     
                     $c++;
@@ -255,7 +277,7 @@ class cargarArchivo extends crearHtml{
             $_respuesta = array('Codigo' => 0, "Mensaje" => 'Se han editado '.$c.' registros. ');
             echo json_encode( $_respuesta );
         }catch(Exception $e){
-            echo $e->getMessage();
+            echo json_encode($e->getMessage());
         }
 
         fclose($fichero);
@@ -278,6 +300,13 @@ class cargarArchivo extends crearHtml{
             case 'numero':
                 if( empty($data) && $data<>'0' ){
                     $_respuesta = array('Codigo' => 0, "Mensaje" => "No puede estar vacio el campo '".$campo."'. Fila ".($c+2).'. <br> No se actualizo ningun registro');
+                    echo json_encode( $_respuesta ) ;
+                    exit;
+                }    
+            break;
+			case 'isnumero':
+                if(is_numeric($data)){
+                    $_respuesta = array('Codigo' => 0, "Mensaje" => "No es un valor numerico el '".$campo."'. Fila ".($c+2).'. <br> No se actualizo ningun registro');
                     echo json_encode( $_respuesta ) ;
                     exit;
                 }    

@@ -111,7 +111,8 @@ class Index extends crearHtml{
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
         $sql = 'SELECT
-                  t.descripcion Frecuencia,
+                  t.id_frecuencias,
+				  t.descripcion Frecuencia,
                   u.descripcion unidad,
                   t.abreviatura,
                   t.dias_horas

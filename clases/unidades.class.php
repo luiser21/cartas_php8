@@ -118,7 +118,7 @@ OE;
 OE;
         
                         
-        $sql = 'SELECT `descripcion`, `abreviatura`,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
+        $sql = 'SELECT id_unidades,`descripcion`, `abreviatura`,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
           WHERE t.activo = 1';
         
         $datos = $this->Consulta($sql,1); 

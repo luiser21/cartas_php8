@@ -468,11 +468,14 @@ function fn_cargaEnlace(){
 }
 
     function fn_subeArchivo(){
+		$('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando, por favor espere...</div></div>');
+
         var datos = $('#formCrear').serializeArray();
         var formData = new FormData( document.getElementById( "formCrear" ) );
-                formData.append( "process", "registrarArchivos" );
-                formData.append( "d", '1' );
-                
+		formData.append( "process", "registrarArchivos" );
+		formData.append( "d", '1' );
+                 //Añadimos la imagen de carga en el contenedor        
+        
                 $.ajax({
                     url: file,
                     type: "post",
@@ -485,6 +488,7 @@ function fn_cargaEnlace(){
                     .done(function(r){
                     //$("#Resultado").fadeIn(3000).html(res);
                     $("#Resultado").fadeIn(3000).html(r.Mensaje);
+					$('#content').fadeIn('fast').html('');
                     if(r.Codigo == 99){
                         jQuery("#Resultado").addClass('alert alert-danger alert-dismissable');
                         return false;

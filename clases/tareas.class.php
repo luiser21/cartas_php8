@@ -101,7 +101,7 @@ class tareas extends crearHtml{
 
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
-        $sql = 'SELECT t.`descripcion`,t.`fecha_registro`,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
+        $sql = 'SELECT t.id_tareas,t.`descripcion`,t.`fecha_registro`,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
           WHERE t.activo = 1';
         
         $datos = $this->Consulta($sql,1); 
