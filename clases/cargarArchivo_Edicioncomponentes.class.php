@@ -120,11 +120,12 @@ class cargarArchivo extends crearHtml{
             $nombres_campos = fgetcsv($fichero, 0, ";", "\"", "\"");
 			//imprimir($nombres_campos);
 			//exit;
-            $num_campos = count($nombres_campos);            
+            $num_campos = count($nombres_campos);       
+		
             try{
             while (($datos = fgetcsv($fichero, 1000, ";")) !== FALSE) {
                     $numero = count($datos);                   
-                   
+                 //  imprimir($datos);
                     $this->validarData($datos[0],'numero',$c,'ID_PLANTA');
 					  $this->validarData($datos[3],'numero',$c,'ID_SECCIONES');
 					    $this->validarData($datos[6],'numero',$c,'ID_EQUIPO');
@@ -153,13 +154,12 @@ class cargarArchivo extends crearHtml{
 					$arrData[$c]['C_CONSEC_COMPONENTE']=trim($datos[13]); 
 					$arrData[$c]['C_TEMP_MAXIMA']=trim($datos[14]); 
 					$arrData[$c]['COM_FABRICANTE']=trim($datos[15]); 
-					$arrData[$c]['ID_RUTAS']=trim($datos[16]); 
-					$arrData[$c]['MOVER_EQUIPOS']=trim($datos[17]); 
+					$arrData[$c]['MOVER_EQUIPOS']=trim($datos[16]); 
                     
 					$sql="UPDATE componentes SET descripcion='".$arrData[$c]['COMPONENTE']."',
                           consecutivo='". $arrData[$c]['C_CONSEC_COMPONENTE']."',
                           tempmaxima='".$arrData[$c]['C_TEMP_MAXIMA']."'
-                          where id_componentes=".$arrData[$c]['id_componente'];
+                          where id_componentes='".$arrData[$c]['ID_COMPONENTE']."'";
                     $this->QuerySql($sql);
 					
                    
@@ -169,10 +169,10 @@ class cargarArchivo extends crearHtml{
 						$sql="SELECT count(1) as EXISTE_EQUIPO FROM equipos                                     
                             where id_equipos=".$arrData[$c]['MOVER_EQUIPOS'];
 						$datos = $this->Consulta($sql,1);
-						
+					
 						if($datos[0]['EXISTE_EQUIPO']>=1){
 							$sql="UPDATE componentes SET id_equipos=".$arrData[$c]['MOVER_EQUIPOS']."
-							  where id_componentes=".$arrData[$c]['id_componente'];
+							  where id_componentes=".$arrData[$c]['ID_COMPONENTE'];
 							$this->QuerySql($sql);
 						}
 					}

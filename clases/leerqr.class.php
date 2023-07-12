@@ -82,7 +82,8 @@ class Leerqr extends crearHtml{
     }
     
     function tablaDatos(){
-
+	
+		//imprimir($_GET);
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
         $sql = 'SELECT t.`descripcion`, `codigo_empresa`, `consecutivo`,ubicacion,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
@@ -143,10 +144,17 @@ class Leerqr extends crearHtml{
             <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjquery.js"></script>
             <script type="text/javascript" src="../webcodecamjs-master/js/mainjquery.js"></script>
         -->
-        <script type="text/javascript" src="../webcodecamjs-master/js/qrcodelib.js"></script>
-        <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjs.js"></script>
+        <script type="text/javascript" src="../webcodecamjs-master/js/qrcodelib.js"></script>';
+       
+		if(isset($_GET['ot_detalle']) && $_GET['ot_detalle']==1){
+			 $tablaHtml.= ' <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjs_ot_detalle.js"></script>
+							<script type="text/javascript" src="../webcodecamjs-master/js/main.js"></script>
+                   ';
+		}else{		 
+            $tablaHtml.= ' <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjs.js"></script>
         <script type="text/javascript" src="../webcodecamjs-master/js/main.js"></script>
                    ';
+		}
            // $tablaHtml  .='';
     	//	$tablaHtml .= $this->print_table($_array_formu, 6, true, 'table table-striped table-bordered',"id='tablaDatos'");
     		$tablaHtml .=' 

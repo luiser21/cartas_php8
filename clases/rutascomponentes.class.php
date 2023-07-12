@@ -101,7 +101,10 @@ class Index extends crearHtml{
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="guardarCurso" class="btn btn-primary">Guardar Asociacion</button>';
                                     }
-                                    $html.='<div id="Resultado" style="display:none">RESULTADO</div>
+									
+                                    $html.='
+									<a href="cargarArchivo_Edicionrutacomponente.php"><button type="button" class="btn">Cargar EdicionMasiva</button>   </a>
+									<div id="Resultado" style="display:none">RESULTADO</div>
                                 </form>
                             </div>
                         </div>
@@ -118,20 +121,32 @@ class Index extends crearHtml{
     
     
     function comboSeccion(){
-        $sql = 'SELECT `id_secciones` codigo, descripcion FROM `secciones` WHERE `id_planta` = '.$this->_datos.' and activo = 1';
-        $arr = $this->Consulta($sql);
-        echo $this->crearSelect('id_secciones','id_secciones',$arr,false,false,false,'class="form-control" onchange="traerCombo(this.value,\'combo_id_equipos\',\'comboEquipo\')"');
+		$arr=array();
+		$sql='';
+		if(!empty($this->_datos) && isset($this->_datos)){
+			$sql = 'SELECT `id_secciones` codigo, descripcion FROM `secciones` WHERE `id_planta` = '.$this->_datos.' and activo = 1';
+			$arr = $this->Consulta($sql);
+		}
+		echo $this->crearSelect('id_secciones','id_secciones',$arr,false,false,false,'class="form-control" onchange="traerCombo(this.value,\'combo_id_equipos\',\'comboEquipo\')"');
     }
     
     function comboEquipo(){
-        $sql = 'SELECT `id_equipos` codigo, descripcion FROM `equipos` WHERE `id_secciones` = '.$this->_datos.' and activo = 1';
-        $arr = $this->Consulta($sql);
+		$arr=array();
+		$sql='';
+		if(!empty($this->_datos) && isset($this->_datos)){		
+			$sql = 'SELECT `id_equipos` codigo, descripcion FROM `equipos` WHERE `id_secciones` = '.$this->_datos.' and activo = 1';
+			$arr = $this->Consulta($sql);
+		}
         echo $this->crearSelect('id_equipos','id_equipos',$arr,false,false,false,'class="form-control"  onchange="traerCombo(this.value,\'combo_id_componentes\',\'comboComponente\')"');
     }        
     
     function comboComponente(){
-        $sql = 'SELECT `id_componentes` codigo, descripcion FROM `componentes` WHERE `id_equipos` = '.$this->_datos.' and activo = 1';
-        $arr = $this->Consulta($sql);
+		$arr=array();
+		$sql='';
+		if(!empty($this->_datos) && isset($this->_datos)){		
+			$sql = 'SELECT `id_componentes` codigo, descripcion FROM `componentes` WHERE `id_equipos` = '.$this->_datos.' and activo = 1';
+			$arr = $this->Consulta($sql);
+		}
         echo $this->crearSelect('id_componentes','id_componentes',$arr,false,false,false,'class="form-control"');
     }    
     

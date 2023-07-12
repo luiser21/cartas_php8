@@ -34,6 +34,7 @@ function iniciar_scripts(){
     $('#buscarMecanismo').on('click',fn_buscarMecanismo);
     $('#crearOt').on('click',fn_crearOt);
     $('#verDetalleOt').on('click',fn_verDetalleOt);  
+	$('#verDetalleOtQR').on('click',fn_verDetalleOtQR);  
     $('#descargarDetalleOt').on('click',fn_descargarDetalleOt);
     $('#limpiarMecanismo').on('click',fn_limpiarMecanismo);
     //$( "#formuCompra" ).submit();
@@ -229,6 +230,13 @@ function iniciar_scripts(){
             $('.'+id).prop('disabled', false);
         }else{
             $('.'+id).prop('disabled', true);
+        }
+    }
+	function habilitarCampo_noejecutado(id){
+        if($('.'+id).prop('hidden')){
+            $('.'+id).prop('hidden', false);
+        }else{
+            $('.'+id).prop('hidden', true);
         }
     }
    /*
@@ -843,6 +851,9 @@ function fn_verDetalleOt(){
         
         
     });
+}
+function fn_verDetalleOtQR(){
+    location.href = 'leerqr.php?ot_detalle=1';
 }
 
 function irProgramacion(idProgramacion){

@@ -13,29 +13,42 @@ class descarcarMecMet extends crearHtml{
     
   public function traerMecMet(){
         
+		$sql = "SELECT id_rutas, descripcion as RUTA from rutas";
+		$rutas=$this->Consulta($sql);
+		$sql_rutas="";
+		$sql_left="";
+		foreach($rutas as $value){
+			$sql_rutas.=",MAX(CASE WHEN r.descripcion = '".$value['RUTA']."' THEN '  X   ' ELSE '' END) AS '".strtoupper($value['RUTA'])."'";
+		}
 
         $sql = "SELECT
-	RC.id_rc,
-	S.descripcion ruta,
-	S.codigo_ruta,
-	P.descripcion planta,
-		SS.descripcion secciones,
-		E.descripcion Equipo,
-		C.descripcion componente,
-	  RC.fecha_registro as fecha_registro
-	FROM
-		  rutas_componentes RC
-		INNER JOIN componentes C ON C.id_componentes = RC.id_componentes
-		INNER JOIN rutas S ON S.id_rutas = RC.id_rutas		
-		INNER JOIN equipos E ON E.id_equipos = C.id_equipos AND E.activo = 1 
-		INNER JOIN secciones SS ON SS.id_secciones = E.id_secciones AND SS.activo = 1 
-		INNER JOIN plantas P ON P.id_planta = SS.id_planta and P.activo = 1   			
-		WHERE RC.activo = 1
+  pl.descripcion planta,
+  sec.descripcion seccion,
+  eq.descripcion equipo,
+  com.id_componentes id_componente,
+  com.descripcion componente
+$sql_rutas
+FROM
+  equipos eq
+INNER JOIN
+  componentes com ON eq.id_equipos = com.id_equipos
+INNER JOIN
+  secciones sec ON eq.id_secciones = sec.id_secciones
+INNER JOIN
+  plantas pl ON sec.id_planta = pl.id_planta
+LEFT JOIN rutas_componentes ut ON ut.id_componentes = com.id_componentes
+  LEFT JOIN rutas r ON ut.id_rutas = r.id_rutas
 ";
 
+if(!empty($buscar)){
+	 $sql.=" WHERE upper(com.descripcion ) LIKE '%".$buscar."%'";
+}
+$sql.=" GROUP BY
+  com.descripcion ";
 return $this->Consulta($sql);
 
     }
+    
     
     public function verDetalleOt(){
         

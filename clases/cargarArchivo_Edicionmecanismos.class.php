@@ -124,7 +124,7 @@ class cargarArchivo extends crearHtml{
             try{
             while (($datos = fgetcsv($fichero, 1000, ";")) !== FALSE) {
                     $numero = count($datos);                   
-                   
+                   imprimir($datos);
                     $this->validarData($datos[0],'numero',$c,'ID_PLANTA');
 					  $this->validarData($datos[3],'numero',$c,'ID_SECCIONES');
 					    $this->validarData($datos[6],'numero',$c,'ID_EQUIPO');
@@ -137,7 +137,7 @@ class cargarArchivo extends crearHtml{
                    // $this->validarData($datos[16],'numero',$c,'ID_RUTAS');
 					 $this->validarData($datos[17],'numero',$c,'ID_MECANISMO');
 					 $this->validarData($datos[20],'numero',$c,'M_ID_COMPONENTE');
-					 $this->validarData($datos[22],'numero',$c,'M_CONSEC_MECANISMO');
+					 $this->validarData($datos[21],'numero',$c,'M_CONSEC_MECANISMO');
 					 
                     $arrData[$c]['ID_PLANTA']= trim($datos[0]);
                     $arrData[$c]['PLANTA']= trim($datos[1]);
@@ -159,13 +159,13 @@ class cargarArchivo extends crearHtml{
 					$arrData[$c]['ID_RUTAS']=trim($datos[16]); 
 					$arrData[$c]['ID_MECANISMO']=trim($datos[17]); 
 					$arrData[$c]['MECANISMO']=trim($datos[18]); 
-					$arrData[$c]['M_QR']=trim($datos[19]);   --->> quitar QR en archivo y aca
+					$arrData[$c]['M_QR']=trim($datos[19]);  
 					$arrData[$c]['M_ID_COMPONENTE']=trim($datos[20]); 
 					$arrData[$c]['M_CONSEC_MECANISMO']=trim($datos[21]); 
 					$arrData[$c]['MOVER_COMPONENTE']=trim($datos[22]); 
                     
 					 $sql="UPDATE mecanismos SET descripcion='".$arrData[$c]['MECANISMO']."',
-                          consecutivo='". $arrData[$c]['M_CONSEC_MECANISMO']."',
+                          consecutivo='". $arrData[$c]['M_CONSEC_MECANISMO']."'
                           where id_mecanismos=".$arrData[$c]['ID_MECANISMO'];
                     $this->QuerySql($sql);
                    

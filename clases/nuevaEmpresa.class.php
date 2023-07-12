@@ -428,6 +428,7 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".ot_detalle (
   observaciones_ejec varchar(255) DEFAULT NULL,
   minutos_ejec_prog int(11) NOT NULL,
   minutos_ejec_real int(11) NOT NULL,
+  editado int(10) DEFAULT '0',
   PRIMARY KEY (id_detalle),
   KEY ot (id_ot),
   KEY mecanismo (id_mecanismos),

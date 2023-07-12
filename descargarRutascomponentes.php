@@ -27,6 +27,7 @@ echo print_table_plain2($_array_formu,4);
 
 
 function print_table_plain2($array){
+	
     $_return = '';
     if( is_array($array) ){
         $_fila = 0;

@@ -32,7 +32,6 @@ eq.id_fabricante,
   com.consecutivo c_consec_componente,
  com.tempmaxima c_temp_maxima, 
 com.id_fabricante com_fabricante,
-rc.id_rutas,
 '' as mover_equipos
 FROM
   equipos eq

@@ -511,6 +511,7 @@ class Index extends crearHtml{
     function login(){ 
         session_start();
         $dominio = $this->getEmpresaUrl();
+		
         $_SESSION["bdatos"] = 'cartas_'.$dominio;
         if($dominio == 'admin'){
             if($_POST['email']=='adminLubricador' && $_POST['password'] == '123456'){
