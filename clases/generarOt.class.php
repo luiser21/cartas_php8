@@ -97,6 +97,11 @@ class generarOt extends crearHtml{
                                      
 									</div>
 									<div class="form-group">
+                                        <label for="fecha_fin">Ejecutar en Parada:</label>
+                                        '.$this->crearSelect('ejecutar_en_parada','ejecutar_en_parada',$ejecutatenparada,false,false,false,'class="form-control"').'
+                                     
+									</div>
+									<div class="form-group">
 										'.$this->create_input('checkbox','fechaven','fechaven',true,'1',true,'','checked="checked"').'									
                                         <label for="nombre">Fecha de Vencimiento</label>
                                     </div>	
@@ -105,13 +110,6 @@ class generarOt extends crearHtml{
 										'.$this->create_input('checkbox','id_tareas_alto_riesgo','id_tareas_alto_riesgo',false,'1').'
                                         <label for="nombre">Tarea Alto Riesgo</label>
                                     </div>	
-									<div class="form-group">
-                                        <label for="ejecutar_en_parada">Ejecutar en Parada:</label>
-                                        <div class="col-sm-10">
-                                            '.$this->crearSelect('ejecutar_en_parada','ejecutar_en_parada',$ejecutatenparada,false,'','','class="form-control noSellado"').'
-                                        </div>
-                                    </div>   
-                                    <br/>
                                     <div class="form-group">
                                         <label for="fecha_ini">Fecha Inicio:</label>
                                         <div class="calendar-block"></div>

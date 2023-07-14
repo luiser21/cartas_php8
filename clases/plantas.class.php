@@ -129,7 +129,7 @@ class Plantas extends crearHtml{
 
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
-        $sql = 'SELECT t.`descripcion`, `codigo_empresa`, `consecutivo`,ubicacion,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
+        $sql = 'SELECT t.id_planta,t.`descripcion`, `codigo_empresa`, `consecutivo`,ubicacion,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
           WHERE t.activo = 1';
         
         $datos = $this->Consulta($sql,1); 
@@ -144,7 +144,7 @@ class Plantas extends crearHtml{
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
                             <div class="table-responsive">';
             $tablaHtml  .='';
-    		$tablaHtml .= $this->print_table($_array_formu, 6, true, 'table table-striped table-bordered',"id='tablaDatos'");
+    		$tablaHtml .= $this->print_table($_array_formu, 7, true, 'table table-striped table-bordered',"id='tablaDatos'");
     		$tablaHtml .=' </div>
            </div>
                         </div>
