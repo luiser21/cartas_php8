@@ -120,6 +120,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																			<th>En Parada</th>
 																			<th>Alto Riesgo</th>
 																			<th>Procedimiento</th>
+																			<th>Gestion</th>
 																			<th>Cant Real</th>
 																			<th>Min Real</th>
 																			<th>Fecha Real</th>
@@ -148,6 +149,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																			<td align="center">'.utf8_encode($Detalle['ejecutar_en_parada']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['tareaaltoriesgo']).'</td>
 																			<td align="center"><a href='.utf8_encode($Detalle['archivo']).' download>'.utf8_encode($Detalle['procedimiento']).'</a></td>
+																			<td align="center">'.utf8_encode($Detalle['editado']).'</td>	
 																		   <td align="center">'.$this->create_input('text','cantidad_real','cantidad_real',false,$Detalle['cantidad_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
 																			<td align="center">'.$this->create_input('text','minutos_real','minutos_real',false,$Detalle['minutos_ejec_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
 																		   <td align="center">'.$this->create_input('date','fecha_'.$Detalle['id_detalle'],'fecha_'.$Detalle['id_detalle'],"YYYY/MM/DD",$Detalle['fecha_real'],$i,false,'maxlength="10" size="10" disabled="1"').'</td> 
@@ -254,7 +256,10 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
     otd.minutos_ejec_real,
     otd.observaciones_ejec,
     otd.ejecutado,
-	otd.editado
+	CASE otd.editado
+      WHEN 1 THEN 'DIGITADO'
+      WHEN 0 THEN 'PENDIENTE'
+   END AS editado
 FROM
  ot_detalle otd 
 INNER JOIN mec_met mec on mec.id_mecanismos = otd.id_mecanismos and mec.id_metodos = otd.id_metodos and mec.id_tareas = otd.id_tareas 
@@ -313,6 +318,7 @@ return $this->Consulta($sql);
                                             <th>En Parada</th>
 											<th>Alto Riesgo</th>
 											<th>Procedimiento</th>
+											<th>Gestion</th>
                                             <th>Cant Real</th>
                                             <th>Min Real</th>
                                             <th>Fecha Real</th>
@@ -342,7 +348,8 @@ return $this->Consulta($sql);
                                             <td align="center">'.utf8_encode($Detalle['ejecutar_en_parada']).'</td>
 											<td align="center">'.utf8_encode($Detalle['tareaaltoriesgo']).'</td>
 											<td align="center"><a href='.utf8_encode($Detalle['archivo']).' download>'.utf8_encode($Detalle['procedimiento']).'</a></td>
-                                           <td align="center">'.$this->create_input('text','cantidad_real','cantidad_real',false,$Detalle['cantidad_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
+											<td align="center">'.utf8_encode($Detalle['editado']).'</td>	
+											<td align="center">'.$this->create_input('text','cantidad_real','cantidad_real',false,$Detalle['cantidad_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
                                             <td align="center">'.$this->create_input('text','minutos_real','minutos_real',false,$Detalle['minutos_ejec_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
                                            <td align="center">'.$this->create_input('date','fecha_'.$Detalle['id_detalle'],'fecha_'.$Detalle['id_detalle'],"YYYY/MM/DD",$Detalle['fecha_real'],$i,false,'maxlength="10" size="10" disabled="1"').'</td> 
                                             <td align="center">'.$this->create_input('textarea','observaciones_r','observaciones_r',false,$Detalle['observaciones_ejec'],$i,false,' disabled="1"').'</td>';
