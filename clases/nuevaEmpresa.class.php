@@ -639,6 +639,18 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".usuarios_parametros (
   duenocliente int(11) DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
+CREATE TABLE cartas_".$this->_datos['descripcion'].".upload_file (
+  id_upload_file int(11) NOT NULL AUTO_INCREMENT,
+  FILE varchar(250) DEFAULT NULL,
+  TRANSFERIR int(11) DEFAULT '0',
+  INVALIDAR int(11) DEFAULT NULL,
+  DATOSVALIDOOS int(11) DEFAULT '0',
+  DATOSINVALIDOS int(11) DEFAULT '0',
+  ESTADO varchar(250) DEFAULT 'A' COMMENT 'A',
+  CREADO timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_upload_file)
+) ENGINE=InnoDB AUTO_INCREMENT=152 DEFAULT CHARSET=utf8;
+
 ";
 	$fp = fopen('cartas_inicio.sql', 'w');
 	fwrite($fp, $sqlCrear);
