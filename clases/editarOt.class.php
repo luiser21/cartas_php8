@@ -273,8 +273,8 @@ INNER JOIN metodos me ON mec.id_metodos = me.id_metodos
 INNER JOIN tareas tar ON tar.id_tareas = mec.id_tareas
 INNER JOIN lubricantes lub ON lub.id_lubricantes = otd.id_lubricante
 INNER JOIN frecuencias fre ON otd.id_frecuencias = fre.id_frecuencias
-INNER JOIN tareas_alto_riesgo tarr ON tarr.id_tareas_alto_riesgo=mec.id_tareas_alto_riesgo
-INNER JOIN procedimientos pro ON pro.id_procedimiento=mec.id_procedimiento ";
+LEFT JOIN tareas_alto_riesgo tarr ON tarr.id_tareas_alto_riesgo=mec.id_tareas_alto_riesgo
+LEFT JOIN procedimientos pro ON pro.id_procedimiento=mec.id_procedimiento ";
 if($mecanismo==0){
 	$sql.= " where otd.id_ot = '".$this->_datos['id_ot']."'  ";
 }elseif($mecanismo!=0 && $this->_datos['id_ot']==0){

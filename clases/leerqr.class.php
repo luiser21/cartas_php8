@@ -101,8 +101,15 @@ class Leerqr extends crearHtml{
             <div class="panel panel-info">
                 <div class="panel-heading">
                     <div class="navbar-form navbar-right">
+					
+					 <a href="../qrcode-reader-master/examples/index.php?ot_detalle='.$_GET['ot_detalle'].'">
+								<img src="../Imagenes/iphone.png" alt="Leer CodeQR con Iphone" style="width: 40px; height: 40px;">
+						    </a>
+							
                         <select class="form-control" id="camera-select"></select>
                         <div class="form-group">
+						<button title="Decode Image" class="btn btn-default btn-sm" id="decode-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-upload"></span></button>
+                           
                             <button title="Decode Image" class="btn btn-default btn-sm" id="decode-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-upload"></span></button>
                             <button title="Image shoot" class="btn btn-info btn-sm disabled" id="grab-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-picture"></span></button>
                             <button title="Play" class="btn btn-success btn-sm" id="play" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-play"></span></button>
