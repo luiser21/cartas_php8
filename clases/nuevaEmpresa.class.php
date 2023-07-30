@@ -549,13 +549,13 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".rutas (
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=latin1;
 
 CREATE TABLE cartas_".$this->_datos['descripcion'].".rutas_componentes (
-  id_rutas_componenetes int(11) NOT NULL AUTO_INCREMENT,
+  id_rc int(11) NOT NULL AUTO_INCREMENT,
   id_rutas int(11) NOT NULL,
   id_componentes int(11) NOT NULL,
   activo tinyint(1) NOT NULL DEFAULT '1',
   fecha_registro timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_usuario int(11) NOT NULL,
-  PRIMARY KEY (id_rutas_componenetes)
+  PRIMARY KEY (id_rc)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE cartas_".$this->_datos['descripcion'].".procedimientos (

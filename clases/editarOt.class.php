@@ -1,4 +1,3 @@
-
 <?php
 /**
  * mecanismos
@@ -238,7 +237,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
     ##eq.codigo_empresa eq_codigo_empresa,
     com.descripcion componente,
 	meca.descripcion mecanismo,
-    ##meca.codigoempresa as mc_codigoempresa,
+    meca.codigoempresa as mc_codigoempresa,
     me.descripcion metodo,
     fre.descripcion frecuencia,
 	otd.puntos,
@@ -275,7 +274,7 @@ INNER JOIN lubricantes lub ON lub.id_lubricantes = otd.id_lubricante
 INNER JOIN frecuencias fre ON otd.id_frecuencias = fre.id_frecuencias
 LEFT JOIN tareas_alto_riesgo tarr ON tarr.id_tareas_alto_riesgo=mec.id_tareas_alto_riesgo
 LEFT JOIN procedimientos pro ON pro.id_procedimiento=mec.id_procedimiento ";
-if($mecanismo==0){
+if($mecanismo==0 || $this->_datos['id_ot']!=0){
 	$sql.= " where otd.id_ot = '".$this->_datos['id_ot']."'  ";
 }elseif($mecanismo!=0 && $this->_datos['id_ot']==0){
     $sql.= " where meca.id_mecanismos = '".$mecanismo."'  ";
