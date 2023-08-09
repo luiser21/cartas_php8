@@ -212,7 +212,7 @@ foreach ($arrEquipos as $value) {
                             <td style="font-size: 10px;  width:60%;" align="center"><?php echo $value2['TIPO'] ?></td>
                             <td style="font-size: 10px;" align="center" ><?php echo $value2['CATEGORIA'] ?></td>
                             <td style="font-size: 10px;" align="center" ><?php echo $value2['CLASIFICACION'] ?></td>
-                            <td style="font-size: 9px; width:75%; text-align: center" ><span align="center" ><?php
+                            <td style="font-size: 9px; width:85%; text-align: center" ><span align="center" ><?php
 								echo $value2['NOM_LUBRICANTE']; /*
 								$httpHost = explode('.',$_SERVER['HTTP_HOST']);
 								if($httpHost[0]=='smurfit'){
@@ -222,7 +222,7 @@ foreach ($arrEquipos as $value) {
 									echo $value2['NOM_LUBRICANTE'];
 								}*/
 							?></span></td>
-                            <td style="font-size: 10px; width:60%;" align="center" ><?php echo $value2['MARCA'] ?></td>
+                            <td style="font-size: 10px; width:70%;" align="center" ><?php echo $value2['MARCA'] ?></td>
                             <td style="font-size: 10px; width:20%;" align="center" ><a href="http://<?php echo $_SERVER['HTTP_HOST'].'/'.$value2['archivo'] ?>"><?php echo $value2['codigo_procedimiento'] ?></a></td>
                             <td style="font-size: 10px;  width:5%;" align="center" ><?php echo $value2['ejecutar_en_parada'] ?></td>
                             <td style="font-size: 8px; width:60%;" align="center" ><?php echo $value2['TAREAALTORIESGO'] ?></td>
