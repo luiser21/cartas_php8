@@ -159,11 +159,17 @@ foreach ($arrEquipos as $value) {
         }if ($componente2 != $componente) {
            $y++;
            $k=1;
-           if($j<=7){
+           if($j<=6){
             ?>
                     <tr  >
                         <td height="6" colspan="6"><span class="Estilo44">COMPONENTE <?php echo ' ' . ($y <= 7) ? '0' . $y : $y;
-            echo ': ' . $value2['COMPONENTE']; ?></span></td>
+            // Texto largo que deseas dividir en líneas
+		$textoLargo = $value2['COMPONENTE'];
+		// Define la longitud máxima de línea (el número de caracteres antes de realizar el salto de línea)
+		$longitudMaximaLinea = 45;
+		// Aplica la función wordwrap para dividir el texto en líneas
+		$textoDividido = wordwrap($textoLargo, $longitudMaximaLinea, "\n");
+		  echo ': ' . nl2br($textoDividido);  ?></span></td>
                         <td colspan="7"><span class="Estilo44">CODIGO:</span></td>
                         <td colspan="5"><span class="Estilo44">FABRICANTE:</span></td>
                     </tr>
@@ -194,7 +200,7 @@ foreach ($arrEquipos as $value) {
                             <td width="10" colspan="1">R&oacute;tulo</td>
                         </tr>  
                         
-            <?php } if($j<=7){
+            <?php } if($j<=6){
                 ?>
                         <tr>
                             <td style="font-size: 10px;" align="center" ><?php echo ($k <= 7) ? '0' . $k : $k ?></td>
@@ -247,7 +253,7 @@ foreach ($arrEquipos as $value) {
            $componente2 = $value2['id_componentes'];
        
       
-           if($j==7 or $contador==$mecanismos){
+           if($j==6 or $contador==$mecanismos){
                  $j=0;
                  $validar=true;
            ?>
