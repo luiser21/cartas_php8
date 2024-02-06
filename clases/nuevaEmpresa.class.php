@@ -247,6 +247,8 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".equipos_imagen (
   file varchar(100) NOT NULL COMMENT 'ruta archivo',
   id_equipos int(11) NOT NULL,
   orden smallint(4) NOT NULL DEFAULT '0',
+  width  int(100) NOT NULL DEFAULT '700',
+  height int(100) NOT NULL DEFAULT '500',
   PRIMARY KEY (id_equipo_imagen),
   KEY equipo (id_equipos)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

@@ -28,8 +28,12 @@ class verOt extends crearHtml{
    function Contenido(){
     
      $sql = "SELECT id_ot as codigo, observacion_inicial descripcion ,
-CONCAT(`descripcion`,' OT # ',`id_ot` ,' - ', `fecha_inicial`,' / ', `fecha_final`, ' - ', `observacion_inicial`) as descripcion
-FROM ot inner join plantas on (ot.id_planta=plantas.id_planta) ORDER BY  id_ot DESC";
+CASE WHEN ot.id_planta<>0 THEN
+CONCAT(`descripcion`,' OT # ',`id_ot` ,' - ', `fecha_inicial`,' / ', `fecha_final`, ' - ', `observacion_inicial`) 
+ELSE
+CONCAT('OT # ',`id_ot` ,' - ', `fecha_inicial`,' / ', `fecha_final`, ' - ', `observacion_inicial`) 
+END AS descripcion
+FROM ot left join plantas on (ot.id_planta=plantas.id_planta) ORDER BY  id_ot DESC";
      $arrOts = $this->Consulta($sql);
      
 

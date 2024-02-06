@@ -267,7 +267,11 @@ class cargarArchivo extends crearHtml{
 				 //echo ''.PHP_EOL;
 				//echo ''.PHP_EOL;
 				   if(count($mecanismos)==0){
-					  
+						if($value['QR']=='NO' || $value['QR']=='N' || $value['QR']=='si' || $value['QR']=='s' || $value['QR']=='0' || $value['QR']==0){
+							$value['QR']=0;
+						}elseif($value['QR']=='NO' || $value['QR']=='N' || $value['QR']=='si' || $value['QR']=='s' || $value['QR']=='0' || $value['QR']==0){
+							$value['QR']=1;
+						}
 					   	$Query="INSERT INTO mecanismos (id_componente,descripcion,consecutivo,activo,qr) VALUES
 						 (".$id_componentes.",'".utf8_encode($value['MECANISMO'])."','".$value['CONSEC_MECA']."',1,".$value['QR'].")";
 						$this->QuerySql( $Query );

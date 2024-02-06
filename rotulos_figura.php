@@ -1,6 +1,8 @@
 <?php 
+
 session_start();
 include('clases/sql.php');
+
 include('clases/crearHtml.class.php');
 
 if(isset($_POST["id_frecuencias"]) && isset($_POST["id_aplicacion"]) && isset($_POST["id_lubricantes"])){
