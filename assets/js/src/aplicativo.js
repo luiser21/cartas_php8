@@ -1046,9 +1046,106 @@ function fn_generar(id,f,formulario){
 	var subdominio=hotname.toUpperCase();
 	if(seccion!='' && equipo!=''){
 		 //Añadimos la imagen de carga en el contenedor
+<<<<<<< HEAD
+        fetch('https://'+hotname+'.ingenierosdelubricacion.co/'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf',{ method: 'HEAD' })
+		  .then(response => {
+			if (!response.ok) {
+				alert('La carta pdf no existe se debe generar ');
+				$('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando nueva carta, por favor espere... <span id="seconds">0</span> segundos</div></div>');
+				var ajaxRequest; // Variable para almacenar la petición
+				ajaxRequest=$.ajax({
+					type: "GET",
+					url: "../../../pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo,
+					//processData: true,
+					success: function(data) {
+						//Cargamos finalmente el contenido deseado
+					  // window.open("pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo,'Download');
+						$('#content').fadeIn('fast').html('<a  target="_blank" href="../../../'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf">DESCARGAR CARTA AQUI</a><div class="alert alert-primary" role="alert"><br/><span id="seconds"></span> </div></div>');
+						clearInterval(interval); // Detener el intervalo
+					},
+					// timeout: 900000 
+				});
+				 
+				  var seconds = 0;
+				  var interval = setInterval(function() {
+					seconds++;
+					 // Calculamos minutos y segundos
+					var minutes = Math.floor(seconds / 60);
+					var remainingSeconds = seconds % 60;
+
+					// Formateamos el tiempo para mostrarlo
+					var formattedTime = minutes + ":" + (remainingSeconds < 10 ? "0" : "") + remainingSeconds;
+
+					$('#seconds').text(formattedTime);
+					// Si han pasado 10 minutos (600 segundos)
+					  if (seconds === 600) {
+						clearInterval(interval); // Detener el intervalo
+
+						// Mostrar mensaje al usuario
+						alert('Por favor, valide en 15 minutos si ya se generó la carta en el servidor.');
+						if (ajaxRequest) {
+							ajaxRequest.abort();
+							console.log("Petición AJAX abortada");
+						}
+						 $('#content').fadeIn('fast').html('VALIDAR EN 15 MINUTOS SI EL ARCHIVO SE GENERO');
+					  }
+					
+				  }, 1000); // Update every second
+				
+			}else{
+$('#content').html('<a  target="_blank" href="../../../'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf">DESCARGAR CARTA PREVIAMENTE GENERADA</a><p><br><br><div class="loading"><div class="fa fa-file-pdf-o"  style="cursor:pointer" onclick="fn_generar_nuevamente('+id+');">VOLVER A GENERAR EL PDF</div></div>');
+			} 
+		  })
+		  .catch(error => {
+			console.error('Error al realizar la solicitud:', error);
+		  });
+		 
+		
+
+		//window.open("pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo, '_blank');
+	}else{		
+		alert("Porfavor Seleccione la Seccion y el Equipo");
+	} 
+}
+
+
+function fn_generar_nuevamente(id){	
+	let date = new Date()
+	let day = `${(date.getDate())}`.padStart(2,'0');
+	let month = `${(date.getMonth()+1)}`.padStart(2,'0');
+	let year = date.getFullYear();
+
+	var fecha=`${year}${month}${day}`;
+	var seccion =document.getElementById("id_secciones"+id).value;	
+	var equipo =document.getElementById("id_equipos"+id).value;	  
+	var pathname = window.location.host;
+	const myArray = pathname.split(".");
+	var hotname = myArray[0];
+	var subdominio=hotname.toUpperCase();
+	if(seccion!='' && equipo!=''){
+		
+		 //Añadimos la imagen de carga en el contenedor
+         fetch('https://'+hotname+'.ingenierosdelubricacion.co/'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf',{ method: 'HEAD' })
+		  .then(response => {
+			if (!response.ok) {
+				alert('La carta pdf no existe se debe generar ');
+				$('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando nueva carta, por favor espere... <span id="seconds">0</span> segundos</div></div>');
+			}else{
+				$('#content').html('<a  target="_blank" href="../../../'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf">DESCARGAR CARTA PREVIAMENTE GENERADA</a><div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando nueva carta, por favor espere... <span id="seconds">0</span> minutos</div></div>');
+			} 
+		  })
+		  .catch(error => {
+			console.error('Error al realizar la solicitud:', error);
+		  });
+		 
+		 var ajaxRequest; // Variable para almacenar la petición
+
+		ajaxRequest=$.ajax({
+=======
         $('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando, por favor espere...</div></div>');
 
         $.ajax({
+>>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
             type: "GET",
             url: "../../../pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo,
 			//processData: true,

@@ -104,16 +104,17 @@ for($i=0;$i<count($arr);$i++){
              <?php } ?>   
 			 
              var data = canvas<?php echo $i?>.toDataURL('image/png');
-             var xhr = new XMLHttpRequest(); 
-             xhr.onreadystatechange = function() {
-               // request complete  
-               if (xhr.readyState == 4) { 
-                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-               }   
-             }   
-             xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-             xhr.setRequestHeader('Content-Type', 'application/upload'); 
-             xhr.send(data); 
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
+            var xhr = new XMLHttpRequest(); 
+            xhr.onreadystatechange = function() { 
+              // request complete  
+              if (xhr.readyState == 4) { 
+               // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
+              }   
+            }   
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
     	
         <?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
@@ -180,16 +181,17 @@ for($i=0;$i<count($arr);$i++){
              <?php } ?>   
 			 
 			 var data = canvas<?php echo $i?>.toDataURL('image/png');
-			 var xhr = new XMLHttpRequest(); 
-			 xhr.onreadystatechange = function() {
-			   // request complete  
-			   if (xhr.readyState == 4) { 
-				// window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-			   }   
-			 }   
-			 xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-			 xhr.setRequestHeader('Content-Type', 'application/upload'); 
-			 xhr.send(data); 
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
+            var xhr = new XMLHttpRequest(); 
+            xhr.onreadystatechange = function() { 
+              // request complete  
+              if (xhr.readyState == 4) { 
+               // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
+              }   
+            }   
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
@@ -255,17 +257,18 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.textAlign='start'; 
              <?php } ?>   
 			 
-			 var data = canvas<?php echo $i?>.toDataURL('image/png');
-			 var xhr = new XMLHttpRequest(); 
-			 xhr.onreadystatechange = function() {
-			   // request complete  
-			   if (xhr.readyState == 4) { 
-				// window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-			   }   
-			 }   
-			 xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-			 xhr.setRequestHeader('Content-Type', 'application/upload'); 
-			 xhr.send(data); 
+			  var data = canvas<?php echo $i?>.toDataURL('image/png');
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
+            var xhr = new XMLHttpRequest(); 
+            xhr.onreadystatechange = function() { 
+              // request complete  
+              if (xhr.readyState == 4) { 
+               // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
+              }   
+            }   
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
@@ -334,17 +337,18 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.textAlign='start'; 
              <?php } ?>   
 			 
-			 var data = canvas<?php echo $i?>.toDataURL('image/png');
-			 var xhr = new XMLHttpRequest(); 
-			 xhr.onreadystatechange = function() {
-			   // request complete  
-			   if (xhr.readyState == 4) { 
-				// window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-			   }   
-			 }   
-			 xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-			 xhr.setRequestHeader('Content-Type', 'application/upload'); 
-			 xhr.send(data); 
+			  var data = canvas<?php echo $i?>.toDataURL('image/png');
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
+            var xhr = new XMLHttpRequest(); 
+            xhr.onreadystatechange = function() { 
+              // request complete  
+              if (xhr.readyState == 4) { 
+               // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
+              }   
+            }   
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
@@ -409,17 +413,18 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.textAlign='start'; 
              <?php } ?>   
 			 
-			 var data = canvas<?php echo $i?>.toDataURL('image/png');
-			 var xhr = new XMLHttpRequest(); 
-			 xhr.onreadystatechange = function() {
-			   // request complete  
-			   if (xhr.readyState == 4) { 
-				// window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-			   }   
-			 }   
-			 xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-			 xhr.setRequestHeader('Content-Type', 'application/upload'); 
-			 xhr.send(data); 
+			  var data = canvas<?php echo $i?>.toDataURL('image/png');
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
+            var xhr = new XMLHttpRequest(); 
+            xhr.onreadystatechange = function() { 
+              // request complete  
+              if (xhr.readyState == 4) { 
+               // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
+              }   
+            }   
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
@@ -498,16 +503,17 @@ for($i=0;$i<count($arr);$i++){
              <?php } ?>   
 			 
              var data = canvas<?php echo $i?>.toDataURL('image/png');
-             var xhr = new XMLHttpRequest(); 
-             xhr.onreadystatechange = function() {
-               // request complete  
-               if (xhr.readyState == 4) { 
-                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-               }   
-             }   
-             xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-             xhr.setRequestHeader('Content-Type', 'application/upload'); 
-             xhr.send(data); 
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
+            var xhr = new XMLHttpRequest(); 
+            xhr.onreadystatechange = function() { 
+              // request complete  
+              if (xhr.readyState == 4) { 
+               // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
+              }   
+            }   
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
         <?php
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
 			if (file_exists($rotulo)) {
@@ -554,17 +560,18 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.textAlign='start'; 
              <?php } ?>   
 			 
-            var data = canvas<?php echo $i?>.toDataURL('image/png');
+             var data = canvas<?php echo $i?>.toDataURL('image/png');
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
             var xhr = new XMLHttpRequest(); 
-            xhr.onreadystatechange = function() {
+            xhr.onreadystatechange = function() { 
               // request complete  
               if (xhr.readyState == 4) { 
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
         <?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
 			if (file_exists($rotulo)) {
@@ -630,17 +637,18 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.textAlign='start'; 
              <?php } ?>   
 			 
-            var data = canvas<?php echo $i?>.toDataURL('image/png');
+             var data = canvas<?php echo $i?>.toDataURL('image/png');
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
             var xhr = new XMLHttpRequest(); 
-            xhr.onreadystatechange = function() {
+            xhr.onreadystatechange = function() { 
               // request complete  
               if (xhr.readyState == 4) { 
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
         <?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
 			if (file_exists($rotulo)) {
@@ -711,16 +719,17 @@ for($i=0;$i<count($arr);$i++){
              <?php } ?>   
 			 
              var data = canvas<?php echo $i?>.toDataURL('image/png');
-             var xhr = new XMLHttpRequest(); 
-             xhr.onreadystatechange = function() {
-               // request complete  
-               if (xhr.readyState == 4) { 
-                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-               }   
-             }   
-             xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-             xhr.setRequestHeader('Content-Type', 'application/upload'); 
-             xhr.send(data); 
+			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
+            var xhr = new XMLHttpRequest(); 
+            xhr.onreadystatechange = function() { 
+              // request complete  
+              if (xhr.readyState == 4) { 
+               // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
+              }   
+            }   
+            xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+            xhr.send(params);  
                  	
         <?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];

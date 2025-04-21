@@ -1,3 +1,39 @@
+<<<<<<< HEAD
+<?php
+
+session_start();
+include('clases/sql.php');
+include('clases/crearHtml.class.php');
+$dbgestion = new crearHtml();
+  
+$directorio_empresa = $dbgestion->sacar_empresa();
+  // read input stream
+	//$rawData = file_get_contents('php://input');
+	$imageData = $_POST['imageData'];
+	
+	// filtering and decoding code adapted from
+  // http://stackoverflow.com/questions/11843115/uploading-canvas-context-as-image-using-ajax-and-php?lq=1
+	// Filter out the headers (data:,) part.
+
+	// Remove the headers (data:,) part.
+	$filteredData = substr($imageData, strpos($imageData, ",") + 1);
+
+	// Need to decode before saving since the data we received is already base64 encoded
+	$decodedData=base64_decode($filteredData);
+
+	// store in server
+	$fic_name = $_GET['archivo'];
+	$fp = fopen($directorio_empresa.'/imagenes/rotulos/'.$fic_name, 'wb');
+	$ok = fwrite( $fp, $decodedData);
+	fclose( $fp );
+	if($ok)
+		echo $fic_name;
+	else
+		echo "ERROR";
+
+ 
+ ?>
+=======
 <?php
 session_start();
 include('clases/sql.php');
@@ -25,3 +61,4 @@ $directorio_empresa = $dbgestion->sacar_empresa();
 	else
 		echo "ERROR";
 ?>
+>>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
