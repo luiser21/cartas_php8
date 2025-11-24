@@ -13,6 +13,7 @@ class equipos extends crearHtml{
     $sql = 'SELECT id_planta codigo, descripcion from plantas WHERE activo = 1';
     $arrPlantas = $this->Consulta($sql);
     
+    
         
         $html= '<section class="main-content-wrapper">
             <div class="pageheader">
@@ -85,6 +86,18 @@ class equipos extends crearHtml{
 									
 									
 									'; 
+                                    // agregar opciones QR
+                                    $_qr = array();
+                                    array_push($_qr, array( 'codigo' => '1', 'descripcion' => 'APLICA QR') );
+                                    array_push($_qr, array( 'codigo' => '0', 'descripcion' => 'NO APLICA QR') );
+
+                                    // ...existing code...
+                                    $html .= '
+                                        <div class="form-group">
+                                            <label for="id_cursos">QR:</label>
+                                            '.$this->crearSelect('qr','qr',$_qr,false,false,false,'class="form-control"').'
+                                        </div>
+                                    ';
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="guardarCurso" class="btn btn-primary">Guardar Equipos</button>';
                                     }
@@ -184,7 +197,8 @@ OE;
                     <div class="col-md-12">
                         <div class="panel panel-default">
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
-                            <div class="table-responsive">';
+                            <div class="table-responsive">
+                            <div class="fa fa-file-pdf-o" style="cursor:pointer" title="Generar QR" ONCLICK=javascript:fn_generar_qr(\'equipos\');>Generar Codigos QR</div><br/><br/>';
             $tablaHtml  .='';
             
     		$tablaHtml .= $this->print_table($_array_formu, 7, true, 'table table-striped table-bordered',"id='tablaDatos'");
@@ -197,7 +211,7 @@ OE;
         }else{
             $tablaHtml = '<div class="col-md-8">
                             <div class="alert alert-info alert-dismissable">
-                                <button class="close" aria-hidden="true" data-dismiss="alert" type="button">×</button>
+                                <button class="close" aria-hidden="true" data-dismiss="alert" type="button">ï¿½</button>
                                 <strong>Atenci&oacute;n</strong>
                                 No se encontraron registros.
                             </div>

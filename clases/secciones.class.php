@@ -80,6 +80,17 @@ class secciones extends crearHtml{
                                         '.$this->create_input('text','consecutivo','consecutivo','escriba consecutivo',false,'form-control').'
                                         
                                     </div>'; 
+                                    // agregar opciones QR (copiado de mecanismos.class.php)
+                                    $_qr = array();
+                                    array_push($_qr, array( 'codigo' => '1', 'descripcion' => 'APLICA QR') );
+                                    array_push($_qr, array( 'codigo' => '0', 'descripcion' => 'NO APLICA QR') );
+
+                                    $html .= '
+                                        <div class="form-group">
+                                            <label for="id_cursos">QR:</label>
+                                            '.$this->crearSelect('qr','qr',$_qr,false,false,false,'class="form-control"').'
+                                        </div>
+                                    ';
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="guardarCurso" class="btn btn-primary">Guardar Secci&oacute;n</button>';
                                     }
@@ -230,7 +241,8 @@ class secciones extends crearHtml{
                     <div class="col-md-12">
                         <div class="panel panel-default">
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
-                            <div class="table-responsive">';
+                            <div class="table-responsive">
+                            <div class="fa fa-file-pdf-o" style="cursor:pointer" title="Generar QR" ONCLICK=javascript:fn_generar_qr(\'secciones\');>Generar Codigos QR</div><br/><br/>';
             $tablaHtml  .='';
     		$tablaHtml .= $this->print_table($_array_formu, 5, true, 'table table-striped table-bordered',"id='tablaDatos'");
     		$tablaHtml .=' </div>

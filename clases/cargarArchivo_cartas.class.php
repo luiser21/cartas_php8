@@ -161,6 +161,27 @@ class cargarArchivo extends crearHtml{
 					$arrData[$d]['APLICACION']=trim($datos[18]);
                     $arrData[$d]['FRECUENCIA']=trim($datos[19]); 					
 					$arrData[$d]['CANTIDAD_LUB']=trim($datos[20]); 
+
+     		        $rawCant = trim($datos[20]);
+                    $rawCant = str_replace(' ', '', $rawCant); // quitar espacios
+                    if ($rawCant !== '') {
+                        // si contiene ambos '.' y ',' asumimos '.' = miles y ',' = decimal
+                        if (strpos($rawCant, ',') !== false && strpos($rawCant, '.') !== false) {
+                            $rawCant = str_replace('.', '', $rawCant); // quitar miles
+                            $rawCant = str_replace(',', '.', $rawCant); // decimal a punto
+                        } else {
+                            // si solo contiene coma, convertir a punto
+                            $rawCant = str_replace(',', '.', $rawCant);
+                        }
+                        // dejar solo dígitos, punto y signo negativo
+                        $rawCant = preg_replace('/[^0-9\.\-]/', '', $rawCant);
+                        if ($rawCant === '' || !is_numeric($rawCant)) $rawCant = '0';
+                    } else {
+                        $rawCant = '0';
+                    }
+
+                    $arrData[$d]['CANTIDAD_LUB'] = $rawCant;
+
 					$arrData[$d]['UNIDAD']=trim($datos[21]);
                     $arrData[$d]['MINUTOS_EJECUCION']=trim($datos[22]); 
 					$arrData[$d]['QR']=(!empty($datos[23]))? trim($datos[23]):0; 
@@ -350,6 +371,7 @@ class cargarArchivo extends crearHtml{
 								AND puntos=".$value['PUNTOS']." 
 								AND cantidad='".$value['CANTIDAD_LUB']."'";
 						$mec_met = $this->Consulta($sql,1);
+				
 					//echo ''.PHP_EOL;
 					//echo ''.PHP_EOL;				
 					   if(count($mec_met)==0){
@@ -376,8 +398,9 @@ class cargarArchivo extends crearHtml{
 								".$id_lubricacion.", 
 								".$value['MINUTOS_EJECUCION'].", 
 								".$value['PUNTOS'].", 
-								'".$value['CANTIDAD_LUB']."', 
+								".$value['CANTIDAD_LUB'].", 
 								2)";
+								//exit;
 							$datos = $this->Consulta($sql,1);
 					   }
 				   }

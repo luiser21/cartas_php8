@@ -47,7 +47,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
                 <div class="breadcrumb-wrapper hidden-xs">
                     <span class="label">Estas Aqu&iacute;:</span>
                     <ol class="breadcrumb">
-                        <li class="active">Seleccione la programaci�n que desea ver </li>
+                        <li class="active">Seleccione la programaci�n que desea ver </li>
                     </ol>
                 </div>
             </div> !-->
@@ -77,14 +77,27 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
                                     
                                     <button type="button" id="verDetalleOt" class="btn btn-primary">Ver detalle programaci&oacute;n</button>
                                     <button type="button" id="descargarDetalleOt" class="btn btn-primary">Descargar detalle programaci&oacute;n</button>
-									 <button type="button" id="verDetalleOtQR" class="btn btn-primary">Ver detalle programaci&oacute;n QR</button>  ';
+									<button type="button" id="verDetalleOtQR" class="btn btn-primary">Ver detalle programaci&oacute;n QR</button>
+                                     
+                                    <div class="form-group" style="display:inline-block; margin-left:10px;">
+                                        <label class="radio-inline" style="margin-right:8px;">
+                                            <input type="radio" name="filtro_ot" value="todo" checked> Todo
+                                        </label>
+                                        <label class="radio-inline">
+                                            <input type="radio" name="filtro_ot" value="pendiente"> Pendiente
+                                        </label>
+                                    </div>
+                                     
+                                     ';
                                     									
 									//$_GET['mecanismo']=7184;
 									if (isset($_GET['mecanismo']) && !empty($_GET['mecanismo'])) {
 										$idMecanismo = $_GET['mecanismo'];
-										 $this->_datos['id_ot']=0;
-										 $arrDetalleOts = $this->traerDetalleOt($idMecanismo);   
-										// Hacer algo con el valor del idmecanismo, como ejecutar una funci�n
+										$id_ot = $_GET['id_ot'];
+                                        $filtro = $_GET['filtro_ot'];
+
+										 $arrDetalleOts = $this->traerDetalleOt($idMecanismo,$filtro,$id_ot);   
+										// Hacer algo con el valor del idmecanismo, como ejecutar una funci�n
 										$html.=' <div class="panel" id="Resultado" style="display:block"> 
 											<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 											<script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
@@ -108,6 +121,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																			<th>Planta</th>
 																			<th>Secci&oacute;n</th>
 																			<th>Equipo</th>
+																			<th>Cod Equipo</th>
 																			<th>Componente</th>
 																			<th>Mecanismo</th>																		   
 																			<th>Metodo</th>
@@ -115,7 +129,9 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																			<th>Tarea</th>
 																			<th>Ptos</th>
 																			<th>Lubricante</th>
+																			<th>Cant</th>
 																			<th>Und</th>
+																			<th>Minutos</th>
 																			<th>En Parada</th>
 																			<th>Alto Riesgo</th>
 																			<th>Procedimiento</th>
@@ -137,6 +153,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																			<td align="center">'.utf8_encode($Detalle['planta']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['seccion']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['equipo']).'</td>
+																			<td align="center">'.utf8_encode($Detalle['eq_codigo_empresa']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['componente']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['mecanismo']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['metodo']).'</td>
@@ -144,7 +161,9 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																			<td align="center">'.utf8_encode($Detalle['tareas']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['puntos']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['lubricante']).'</td>
+																			<td align="center">'.utf8_encode($Detalle['cantidad']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['unidad']).'</td>
+																			<td align="center">'.utf8_encode($Detalle['cantidad']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['ejecutar_en_parada']).'</td>
 																			<td align="center">'.utf8_encode($Detalle['tareaaltoriesgo']).'</td>
 																			<td align="center"><a href='.utf8_encode($Detalle['archivo']).' download>'.utf8_encode($Detalle['procedimiento']).'</a></td>
@@ -165,7 +184,13 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																			}elseif($_SESSION['rutas_dependencia']==0){
 																				$html .=  '<td align="center"><input type="checkbox" name="chk" value="" onclick="habilitarCampo('.$i.')" > </td>';
 																			}
-																			$html .=  '<td align="center"><input type="checkbox" name="ejec" value="'.$Detalle['id_detalle'].'" onclick="habilitarCampo_noejecutado('.$i.')" >
+																			$checkedEjec = ($Detalle['ejecutado'] == 2) ? 'checked' : '';
+																			$html .=  '<td align="center"><input type="checkbox" name="ejec" value="'.$Detalle['id_detalle'].'" onclick="habilitarCampo_noejecutado('.$i.')" '.$checkedEjec.' >';
+																			// Si ejecutado=2, agregar hidden para rastrear que estaba marcado
+																			if($Detalle['ejecutado'] == 2) {
+																				$html .= '<input type="hidden" name="ejec_previo[]" value="'.$Detalle['id_detalle'].'">';
+																			}
+																			$html .= '
 																																'.$this->create_input('hidden','id_detalle','id_detalle',false,$Detalle['id_detalle'],$i,false,' disabled="1"').'
 																								'.$this->create_input('hidden','id_mec_met','id_mec_met',false,$Detalle['id_mec_met'],$i,false,'').'
 																			</td>
@@ -220,21 +245,21 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
         return $html;             
         
     }
-    
-    public function traerDetalleOt($mecanismo=0){
-		
-        $this->_datos['id_ot'] = ( isset($_REQUEST['id_ot']) ) ? $_REQUEST['id_ot'] : $this->_datos['id_ot'] ;
-		
-		
-		
-        $sql = "SELECT 
+
+    public function traerDetalleOt($mecanismo=0,$filtro='todo',$id_ot=0){
+       
+        if (!is_array($this->_datos)) $this->_datos = array();
+        $this->_datos['id_ot'] = $id_ot; 
+
+      
+      $sql = "SELECT 
     otd.id_ot,
     otd.id_detalle,
     mec.id_mec_met,
     pl.descripcion planta,
     sec.descripcion seccion,
 	eq.descripcion equipo,
-    ##eq.codigo_empresa eq_codigo_empresa,
+    eq.codigo_empresa eq_codigo_empresa,
     com.descripcion componente,
 	meca.descripcion mecanismo,
     meca.codigoempresa as mc_codigoempresa,
@@ -244,6 +269,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 	me.descripcion metodo,
 	tar.descripcion tareas,
 	lub.descripcion lubricante,
+	otd.cantidad,
 	pro.descripcion procedimiento,
 	pro.archivo,
     uni.abreviatura unidad,
@@ -255,8 +281,9 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
     otd.minutos_ejec_real,
     otd.observaciones_ejec,
     otd.ejecutado,
-	CASE otd.editado
-      WHEN 1 THEN 'DIGITADO'
+	CASE otd.ejecutado
+      WHEN 1 THEN 'EJECUTADO'
+      WHEN 2 THEN 'NO EJECUTADO'
       WHEN 0 THEN 'PENDIENTE'
    END AS editado
 FROM
@@ -273,12 +300,62 @@ INNER JOIN tareas tar ON tar.id_tareas = mec.id_tareas
 INNER JOIN lubricantes lub ON lub.id_lubricantes = otd.id_lubricante
 INNER JOIN frecuencias fre ON otd.id_frecuencias = fre.id_frecuencias
 LEFT JOIN tareas_alto_riesgo tarr ON tarr.id_tareas_alto_riesgo=mec.id_tareas_alto_riesgo
-LEFT JOIN procedimientos pro ON pro.id_procedimiento=mec.id_procedimiento ";
-if($mecanismo==0 || $this->_datos['id_ot']!=0){
-	$sql.= " where otd.id_ot = '".$this->_datos['id_ot']."'  ";
-}elseif($mecanismo!=0 && $this->_datos['id_ot']==0){
-    $sql.= " where meca.id_mecanismos = '".$mecanismo."'  ";
-}
+LEFT JOIN procedimientos pro ON pro.id_procedimiento=mec.id_procedimiento
+WHERE 1=1 ";
+
+ // Normalizar y detectar prefijo (M/S/E/C-) en $mecanismo
+        $prefix = '';
+        $idVal = 0;
+        if (is_string($mecanismo) && preg_match('/^([MSECmsec])[-_]?(\d+)$/', trim($mecanismo), $m)) {
+            $prefix = strtoupper($m[1]);
+            $idVal = intval($m[2]);
+        } else {
+            // si viene numérico o string numérico
+            $idVal = intval($mecanismo);
+        }
+
+        // Construir condiciones según prefijo / id
+        $conds = array();
+
+        // si viene id_ot (prioritario) o no
+        if($idVal == 0){
+            // no id de mecanismo prefijado; usar id_ot si existe
+            if($this->_datos['id_ot'] > 0){
+                $conds[] = "otd.id_ot = '".intval($this->_datos['id_ot'])."'";
+            }
+        } else {
+            // si hay prefijo, filtrar por la tabla correspondiente
+            switch($prefix){
+                case 'S': // secciones
+                    $conds[] = "sec.id_secciones = '".intval($idVal)."'";
+                    break;
+                case 'E': // equipos
+                    $conds[] = "eq.id_equipos = '".intval($idVal)."'";
+                    break;
+                case 'C': // componentes
+                    $conds[] = "com.id_componentes = '".intval($idVal)."'";
+                    break;
+                case 'M':
+                default:
+                    // si no hay prefijo o M, usar mecanismo id
+                    $conds[] = "meca.id_mecanismos = '".intval($idVal)."'";
+                    break;
+            }
+        }
+
+        // si no vino id ni mecanismo, y existe id_ot, añadirlo
+        if($this->_datos['id_ot'] > 0){
+            $conds[] = "otd.id_ot = '".intval($this->_datos['id_ot'])."'";
+        }
+
+        // aplicar filtro radio: 'pendiente' => editado = 0
+        if(strtolower($filtro) === 'pendiente'){
+            $conds[] = "otd.ejecutado in (0,2)"; // pendiente o no ejecutado
+        }
+
+        if(count($conds)){
+            $sql .= " AND " . implode(" AND ", $conds);
+        }
 
 $sql.= " ORDER BY pl.consecutivo, sec.consecutivo, eq.consecutivo, com.consecutivo, meca.consecutivo, me.id_metodos ASC
 ";
@@ -288,8 +365,19 @@ return $this->Consulta($sql);
     }
     
     public function verDetalleOt(){
+      
         
-        $arrDetalleOts = $this->traerDetalleOt();       
+        if (isset($_REQUEST['d']) && is_array($_REQUEST['d'])) {
+            foreach ($_REQUEST['d'] as $item) {
+                if (isset($item['name']) && $item['name'] === 'filtro_ot') {
+                    $filtro = $item['value'];
+                    break;
+                }
+            }
+        }
+        $id_ot = $_REQUEST['id_ot'];
+
+        $arrDetalleOts = $this->traerDetalleOt(0,$filtro,$id_ot);       
 //imprimir($arrDetalleOts);
         $html = '<section id="main-content" class="animated fadeInUp">
                 <div class="row">
@@ -364,7 +452,13 @@ return $this->Consulta($sql);
 											}elseif($_SESSION['rutas_dependencia']==0){
 												$html .=  '<td align="center"><input type="checkbox" name="chk" value="" onclick="habilitarCampo('.$i.')" > </td>';
 											}
-											$html .=  '<td align="center"><input type="checkbox" name="ejec" value="'.$Detalle['id_detalle'].'" onclick="habilitarCampo_noejecutado('.$i.')" >
+											$checkedEjec = ($Detalle['ejecutado'] == 2) ? 'checked' : '';
+											$html .=  '<td align="center"><input type="checkbox" name="ejec" value="'.$Detalle['id_detalle'].'" onclick="habilitarCampo_noejecutado('.$i.')" '.$checkedEjec.' >';
+											// Si ejecutado=2, agregar hidden para rastrear que estaba marcado
+											if($Detalle['ejecutado'] == 2) {
+												$html .= '<input type="hidden" name="ejec_previo[]" value="'.$Detalle['id_detalle'].'">';
+											}
+											$html .= '
                                                                 '.$this->create_input('hidden','id_detalle','id_detalle',false,$Detalle['id_detalle'],$i,false,' disabled="1"').'
                                                                 '.$this->create_input('hidden','id_mec_met','id_mec_met',false,$Detalle['id_mec_met'],$i,false,'').'
                                             </td>
@@ -494,25 +588,41 @@ $html .='                           </tbody>
 			
 			 if( is_array( $ejecutado ) ){
                 $i = 0;
-                foreach( $ejecutado as $v ){					
-				
-						$sql = "UPDATE `ot_detalle` SET `cantidad_real`='0', `minutos_ejec_real`='0', `fecha_real`='',`ejecutado`=0,`observaciones_ejec`= ''
+                foreach( $ejecutado as $v ){
+
+						$sql = "UPDATE `ot_detalle` SET `cantidad_real`='0', `minutos_ejec_real`='0', `fecha_real`='',`ejecutado`=2,`observaciones_ejec`=''
 								WHERE id_detalle =  '".$v."'
 								";
 						$this->QuerySql($sql);
 						$_respuesta = array('Codigo' => 99, "Mensaje" => 'Se han modificado con exito los registros');
 						$i++;
-				
-                    
-                }     
-            }else{
-                $sql = "UPDATE `ot_detalle` SET `cantidad_real`='',`minutos_ejec_real`='',`fecha_real`='',`ejecutado`=0,`observaciones_ejec`= ''
+
+
+                }
+            }else if( isset($this->_datos['ejec']) && !empty($this->_datos['ejec']) ){
+                $sql = "UPDATE `ot_detalle` SET `cantidad_real`='0',`minutos_ejec_real`='0',`fecha_real`='',`ejecutado`=2,`observaciones_ejec`=''
                         WHERE id_detalle =  '".$this->_datos['ejec']."'";
                 $this->QuerySql($sql);
                 $_respuesta = array('Codigo' => 99, "Mensaje" => 'El registro se modifico con exito');
             }
-			
-			
+
+			// Procesar los checkboxes desmarcados (estaban en ejecutado=2 pero ahora no)
+			$id_ot = isset($this->_datos['idot']) ? $this->_datos['idot'] : '';
+			if(!empty($id_ot)) {
+				$ejec_actual = is_array($ejecutado) ? $ejecutado : (isset($this->_datos['ejec']) && !empty($this->_datos['ejec']) ? array($this->_datos['ejec']) : array());
+
+				// Actualizar a ejecutado=0 los que tienen ejecutado=2 pero no están marcados
+				if(!empty($ejec_actual)) {
+					$ids_marcados = implode(',', $ejec_actual);
+					$sql = "UPDATE `ot_detalle` SET `ejecutado`=0 WHERE id_ot = '".$id_ot."' AND ejecutado = 2 AND id_detalle NOT IN (".$ids_marcados.")";
+				} else {
+					// Si no hay ninguno marcado, actualizar todos los que tienen ejecutado=2
+					$sql = "UPDATE `ot_detalle` SET `ejecutado`=0 WHERE id_ot = '".$id_ot."' AND ejecutado = 2";
+				}
+				$this->QuerySql($sql);
+				$_respuesta = array('Codigo' => 99, "Mensaje" => 'Se han modificado con exito los registros');
+			}
+
         //}
         print_r(json_encode($_respuesta));
     }

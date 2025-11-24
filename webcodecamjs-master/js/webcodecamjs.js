@@ -243,20 +243,48 @@ var WebCodeCamJS = function(element) {
             }
         };
         qrcode.callback = function(a) {
-			alert('Redireccionando Mostrar Informacion del Mecanismo: '+a);
-			// similar behavior as clicking on a link
-			window.location.href = "mecanismo_qr.php?mecanismo="+a;
+            // Normalizar a string
+            var codeStr = String(a || '').trim();
+
+            // Determinar destino según prefijo opcional (M/E/S/C). Si no hay prefijo -> mecanismo
+            var targetUrl = 'mecanismo_qr.php?mecanismo=' + encodeURIComponent(codeStr);
+
+            var m = codeStr.match(/^([MESCmesc])[-_]?(.+)$/);
+            if (m && m[1]) {
+                var prefix = m[1].toUpperCase();
+                var idPart = (m[2] && m[2].length) ? m[2] : codeStr.substring(1);
+                switch (prefix) {
+                    case 'S':
+                        targetUrl = 'secciones_qr.php?seccion=' + encodeURIComponent(idPart);
+                        break;
+                    case 'E':
+                        targetUrl = 'equipos_qr.php?equipo=' + encodeURIComponent(idPart);
+                        break;
+                    case 'C':
+                        targetUrl = 'componentes_qr.php?componente=' + encodeURIComponent(idPart);
+                        break;
+                    case 'M':
+                    default:
+                        targetUrl = 'mecanismo_qr.php?mecanismo=' + encodeURIComponent(idPart);
+                        break;
+                }
+            }
+
+            // redireccionar
+            window.location.href = targetUrl;
+
+            // El resto del manejador original queda (si se llega a ejecutar antes de la redirección)
             if (localImage || (!delayBool && !video.paused)) {
                 sucessLocalDecode = true;
                 delayBool = true;
                 delay();
                 setTimeout(function() {
-                    if (options.codeRepetition || lastCode != a) {
+                    if (options.codeRepetition || lastCode != codeStr) {
                         beep();
-                        lastCode = a;
+                        lastCode = codeStr;
                         options.resultFunction({
                             format: 'QR Code',
-                            code: a,
+                            code: codeStr,
                             imgData: lastImageSrc
                         });
                     }

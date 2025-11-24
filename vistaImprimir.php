@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <style type="text/css">   
     <!--
     .Estilo44 {font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px; }
@@ -14,7 +17,7 @@
 <?php
 include('clases/sql.php');
 include('clases/crearHtml.class.php');
-session_start();
+
 $dbgestion = new crearHtml(); 
 $arrEmpresas = $dbgestion->generar_informe_empresa();
 $logo1=$arrEmpresas[0]['LOGO'];
@@ -23,9 +26,7 @@ $arrEquipos = $dbgestion->generarreporte($_GET["plantas"], $_GET["seccion"],$_GE
 //var_dump(count($arrEquipos));exit;
 $l = 0;
 date_default_timezone_set('America/Bogota');
-ini_set('memory_limit', '1.99G');
-set_time_limit(-1); 
-ini_set('max_execution_time', 0);
+
 //var_dump(count($arrEquipos));
 $division=count($arrEquipos)/40;
 //echo '<br/>';

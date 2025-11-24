@@ -1,6 +1,5 @@
-<?php 
+﻿<?php 
 session_start();
-
 include('clases/sql.php');
 include('clases/crearHtml.class.php');
 
@@ -22,7 +21,7 @@ if(!empty($arr)){
 <?php
 
 $directorio_empresa = $dbgestion->sacar_empresa();
-
+//$directorio_empresa='SMURFIT';
 for($i=0;$i<count($arr);$i++){
     
     $texto=explode(' ', $arr[$i]['Texto_Fig_Interna']);
@@ -118,10 +117,10 @@ for($i=0;$i<count($arr);$i++){
     	
         <?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 				$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
             break;
 		  
 		case 'Rectangulo': ?>
@@ -195,10 +194,10 @@ for($i=0;$i<count($arr);$i++){
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 				$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
 			break;
 		case 'Cruz': ?>
 			 //MENSUAL FIGURA CUADRADA CON CIRCULO  -> 27
@@ -272,10 +271,10 @@ for($i=0;$i<count($arr);$i++){
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 				$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
 			break;
 		case 'Estrella': ?>
 			 //MENSUAL FIGURA CUADRADA CON CIRCULO  -> estrella 26
@@ -289,7 +288,7 @@ for($i=0;$i<count($arr);$i++){
 			// Radio de la circunferencia de circunscribe a la estrella:
 			var radio=50;                     
 			 var PP = 25/radio; //Proporcion 
-			//Traslaci�n: se toma como referencia el centro
+			//Traslación: se toma como referencia el centro
 			//y la coordenda del primer vertice (100/p).		 
 			var dif = (centroX-(100/PP));		 
 			// Dibujo de la estrella... al ojo.
@@ -352,10 +351,10 @@ for($i=0;$i<count($arr);$i++){
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 				$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
 			break;
         case 'Cuadrado': ?>
              //MENSUAL FIGURA CUADRADA CON CIRCULO  -> PM 220
@@ -428,10 +427,10 @@ for($i=0;$i<count($arr);$i++){
 		
 			<?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 				$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
 			break;
         case 'Pentagono'; ?> 
        		 //BIMESTRAL FIGURA PENTAGONO 	CON CIRCULO		-> MEDIUM empezar hacer
@@ -516,10 +515,10 @@ for($i=0;$i<count($arr);$i++){
             xhr.send(params);  
         <?php
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 				$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
             break;
         case 'Hexagono': ?>
             //SEMESTRAL FIGURA HEXAGONO CON CIRCULO  -> 25
@@ -574,10 +573,10 @@ for($i=0;$i<count($arr);$i++){
             xhr.send(params);  
         <?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 				$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
             break;
         case 'Circulo':?>
             //PREDICTIVA FIGURA CIRCULO CON CIRCULO  -> LIGHT
@@ -651,10 +650,10 @@ for($i=0;$i<count($arr);$i++){
             xhr.send(params);  
         <?php 
 			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 					$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}
+			//}
             break;
         case 'Triangulo': ?>
              //TRIMESTRAL FIGURA TRIANGULO CON CIRCULO  -> 846
@@ -732,11 +731,11 @@ for($i=0;$i<count($arr);$i++){
             xhr.send(params);  
                  	
         <?php 
-			$rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
-			if (file_exists($rotulo)) {
+			 $rotulo=$directorio_empresa.'/imagenes/rotulos/'.$arr[$i]['Archivo'];
+			//if (file_exists($rotulo)) {
 				$insertar = $dbgestion->insertar_rotulo_figuras_nuevas($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
 					$arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
-			}	
+			//}	
 			break;
 			
         }  

@@ -244,8 +244,17 @@ var WebCodeCamJS = function(element) {
         };
         qrcode.callback = function(a) {
 			alert('Redireccionando Mostrar Informacion de la Programacion: '+a);
+
+            // toma los parámetros actuales de la URL (por ejemplo: ot_detalle=1&filtro_ot=todo&id_ot=40)
+            var currentQuery = window.location.search ? window.location.search.substring(1) : '';
+            // construye la URL destino: editarOt.php?{params_actuales}&mecanismo={valor_QR}
+            var target = 'editarOt.php?' + (currentQuery ? currentQuery + '&' : '') + 'mecanismo=' + encodeURIComponent(a);
+            // redirige (envía ot_detalle, filtro_ot, id_ot tal como vienen en la URL original, más mecanismo)
+         
+            window.location.href = target;
+
 			// similar behavior as clicking on a link
-			window.location.href = "editarOt.php?mecanismo="+a;
+			//window.location.href = "editarOt.php?mecanismo="+a;
             if (localImage || (!delayBool && !video.paused)) {
                 sucessLocalDecode = true;
                 delayBool = true;

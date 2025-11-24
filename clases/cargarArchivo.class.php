@@ -124,34 +124,63 @@ class cargarArchivo extends crearHtml{
             // Lee los nombres de los campos
             $nombres_campos = fgetcsv($fichero, 0, ";", "\"", "\"");
             $num_campos = count($nombres_campos);
-            
-                   
+
+            // Crear un mapa de nombre de columna a índice (case-insensitive)
+            $mapa_columnas = array();
+            foreach($nombres_campos as $indice => $nombre) {
+                // Convertir a minúsculas y quitar BOM y espacios
+                $nombreLimpio = strtolower(trim($nombre));
+                // Quitar BOM UTF-8 si existe
+                $nombreLimpio = str_replace("\xEF\xBB\xBF", '', $nombreLimpio);
+                $mapa_columnas[$nombreLimpio] = $indice;
+            }
+
+            // Función helper para obtener valor por nombre de columna
+            $obtenerValor = function($datos, $nombreColumna) use ($mapa_columnas) {
+                $nombreBuscado = strtolower(trim($nombreColumna));
+                if(!isset($mapa_columnas[$nombreBuscado])) {
+                    throw new Exception("No se encontró la columna '".$nombreColumna."' en el archivo CSV. Columnas disponibles: ".implode(', ', array_keys($mapa_columnas)), 99);
+                }
+                return $datos[$mapa_columnas[$nombreBuscado]];
+            };
+
             while (($datos = fgetcsv($fichero, 0, ";", "\"", "\"")) !== FALSE) {
-                if($datos[0] != $_POST['id_ot']){
+                $id_ot_csv = $obtenerValor($datos, 'id_ot');
+                if($id_ot_csv != $_POST['id_ot']){
                     throw new Exception("El 'id_ot' no es el mismo elegido, por favor verifique el archivo <br> Linea ".($c+2).'.', 99);
                 }
-                if($datos[24] == '2'){
+
+                $ejecutado = $obtenerValor($datos, 'ejecutado');
+                $id_detalle = $obtenerValor($datos, 'id_detalle');
+
+                if($ejecutado == '2'){
                     $arrData[$c]['minutos_ejec_real']= '0';
                     $arrData[$c]['cantidad_real']= '0';
                     $arrData[$c]['fecha_real']= '';
-                    $arrData[$c]['ejecutado']= $datos[24];
+                    $arrData[$c]['ejecutado']= $ejecutado;
                     $arrData[$c]['observaciones_ejec']='';
-                    $arrData[$c]['id_detalle']=$datos[1];                    
+                    $arrData[$c]['id_detalle']= $id_detalle;
                 }else{
-                    $this->validarData($datos[22],'numero',$c,'minutos_ejec_real');
-                    $this->validarData($datos[21],'numero',$c,'cantidad_real');
-                    $this->validarData($datos[20],'fecha',$c,'fecha_real');
-                    $this->validarData($datos[24],'numero',$c,'ejecutado');
-                    $this->validarData($datos[1],'numero',$c,'id_detalle');
-                    $arrData[$c]['minutos_ejec_real']= $datos[22];
-                    $arrData[$c]['cantidad_real']= $datos[21];
-                    $fecha = explode('/',$datos[20]);
+                    $minutos_ejec_real = $obtenerValor($datos, 'minutos_ejec_real');
+                    $cantidad_real = $obtenerValor($datos, 'cantidad_real');
+                    $fecha_real = $obtenerValor($datos, 'fecha_real');
+                    $observaciones_ejec = $obtenerValor($datos, 'observaciones_ejec');
+
+                    $this->validarData($minutos_ejec_real,'numero',$c,'minutos_ejec_real');
+                    $this->validarData($cantidad_real,'numero',$c,'cantidad_real');
+                    $this->validarData($fecha_real,'fecha',$c,'fecha_real');
+                    $this->validarData($ejecutado,'numero',$c,'ejecutado');
+                    $this->validarData($id_detalle,'numero',$c,'id_detalle');
+
+                    $arrData[$c]['minutos_ejec_real']= $minutos_ejec_real;
+                    $arrData[$c]['cantidad_real']= $cantidad_real;
+                    $fecha = explode('/',$fecha_real);
                     $arrData[$c]['fecha_real']= $fecha[2].'-'.$fecha[1].'-'.$fecha[0];
-                    $arrData[$c]['ejecutado']= $datos[24];
-                    $arrData[$c]['observaciones_ejec']=$datos[23];
-                    $arrData[$c]['id_detalle']=$datos[1];
+                    $arrData[$c]['ejecutado']= $ejecutado;
+                    $arrData[$c]['observaciones_ejec']= $observaciones_ejec;
+                    $arrData[$c]['id_detalle']= $id_detalle;
                 }
-                
+
 
                 $c++;
         }
@@ -188,6 +217,7 @@ class cargarArchivo extends crearHtml{
         switch($tipo){
             case 'numero':
                 if( empty($data) || !is_numeric($data) ){
+                    
                 	if($data!=0){
                     	throw new Exception("No puede estar vacio y/o debe ser numero el campo '".$campo."' y debe ser númerico. <br> Fila ".($c+2).'. <br> No se actualizo ningun registro', 99);
                  	}

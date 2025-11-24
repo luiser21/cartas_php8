@@ -15,7 +15,7 @@ class Leerqr extends crearHtml{
                 <h1>'.$this->_titulo.'</h1>
                 <p class="description">'.$this->_subTitulo.'</p>
                 <div class="breadcrumb-wrapper hidden-xs">
-                    <span class="label">Estas Aqu�:</span>
+                    <span class="label">Estas Aqu�:</span>
                     <ol class="breadcrumb">
                         <li class="active">Administrar QR</li>
                     </ol>
@@ -82,96 +82,126 @@ class Leerqr extends crearHtml{
     }
     
     function tablaDatos(){
-	
-		//imprimir($_GET);
         $editar = $this->Imagenes($this->PrimaryKey,0);
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
-        $sql = 'SELECT t.`descripcion`, `codigo_empresa`, `consecutivo`,ubicacion,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
+        $sql = 'SELECT t.`descripcion`, `codigo_empresa`, `consecutivo`, ubicacion, '.$editar.','.$eliminar.' FROM '.$this->Table.' t
           WHERE t.activo = 1';
         
         $datos = $this->Consulta($sql,1); 
         if(count($datos)){
-            $_array_formu = array();
             $_array_formu = $this->generateHead($datos);
             $this->CamposHead = ( isset($_array_formu[0]) && is_array($_array_formu[0]) )? $_array_formu[0]: array();
             
-            $tablaHtml  = '<div class="row">
-			
-			<div class="container" id="QR-Code">
-            <div class="panel panel-info">
-                <div class="panel-heading">
+            // Usamos output buffering para evitar errores por comillas en JS/HTML
+            ob_start();
+            ?>
+            <div class="row">
+              <div class="container" id="QR-Code">
+                <div class="panel panel-info">
+                  <div class="panel-heading">
                     <div class="navbar-form navbar-right">
-					
-					 <a href="../qrcode-reader-master/examples/index.php?ot_detalle='.$_GET['ot_detalle'].'">
-								<img src="../Imagenes/iphone.png" alt="Leer CodeQR con Iphone" style="width: 40px; height: 40px;">
-						    </a>
-							
-                        <select class="form-control" id="camera-select"></select>
-                        <div class="form-group">
-						<button title="Decode Image" class="btn btn-default btn-sm" id="decode-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-upload"></span></button>
-                           
-                            <button title="Decode Image" class="btn btn-default btn-sm" id="decode-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-upload"></span></button>
-                            <button title="Image shoot" class="btn btn-info btn-sm disabled" id="grab-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-picture"></span></button>
-                            <button title="Play" class="btn btn-success btn-sm" id="play" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-play"></span></button>
-                            <button title="Pause" class="btn btn-warning btn-sm" id="pause" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-pause"></span></button>
-                            <button title="Stop streams" class="btn btn-danger btn-sm" id="stop" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-stop"></span></button>
-                         </div>
+                      <a href="../qrcode-reader-master/examples/index.php?ot_detalle=<?php echo isset($_GET['ot_detalle'])?htmlspecialchars($_GET['ot_detalle']):''; ?>">
+                        <img src="../Imagenes/iphone.png" alt="Leer CodeQR con Iphone" style="width: 40px; height: 40px;">
+                      </a>
+
+                      <select class="form-control" id="camera-select"></select>
+                      <div class="form-group">
+                        <button title="Decode Image" class="btn btn-default btn-sm" id="decode-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-upload"></span></button>
+                        <button title="Image shoot" class="btn btn-info btn-sm disabled" id="grab-img" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-picture"></span></button>
+                        <button title="Play" class="btn btn-success btn-sm" id="play" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-play"></span></button>
+                        <button title="Pause" class="btn btn-warning btn-sm" id="pause" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-pause"></span></button>
+                        <button title="Stop streams" class="btn btn-danger btn-sm" id="stop" type="button" data-toggle="tooltip"><span class="glyphicon glyphicon-stop"></span></button>
+                      </div>
                     </div>
-                </div>
-                 <div class="panel-body text-center">
+                  </div>
+
+                  <div class="panel-body text-center">
                     <div class="col-md-6">
-                        <div class="well" style="position: relative;display: inline-block;">
-                            <canvas width="320" height="240" id="webcodecam-canvas"></canvas>
-                            <div class="scanner-laser laser-rightBottom" style="opacity: 0.5;"></div>
-                            <div class="scanner-laser laser-rightTop" style="opacity: 0.5;"></div>
-                            <div class="scanner-laser laser-leftBottom" style="opacity: 0.5;"></div>
-                            <div class="scanner-laser laser-leftTop" style="opacity: 0.5;"></div>
-                        </div>
-                       
+                      <div class="well" style="position: relative;display: inline-block;">
+                        <canvas width="320" height="240" id="webcodecam-canvas"></canvas>
+                        <div class="scanner-laser laser-rightBottom" style="opacity: 0.5;"></div>
+                        <div class="scanner-laser laser-rightTop" style="opacity: 0.5;"></div>
+                        <div class="scanner-laser laser-leftBottom" style="opacity: 0.5;"></div>
+                        <div class="scanner-laser laser-leftTop" style="opacity: 0.5;"></div>
+                      </div>
                     </div>
+
                     <div class="col-md-6">
-                        <div class="thumbnail" id="result">
-                            <div class="well" style="overflow: hidden;">
-                                <img width="320" height="240" id="scanned-img" src="">
-                            </div>
-                            <div class="caption">
-                                <h3>Scanned result</h3>
-                                <p id="scanned-QR"></p>
-                            </div>
+                      <div class="thumbnail" id="result">
+                        <div class="well" style="overflow: hidden;">
+                          <img width="320" height="240" id="scanned-img" src="">
                         </div>
+                        <div class="caption">
+                          <h3>Scanned result</h3>
+                          <p id="scanned-QR"></p>
+                        </div>
+                      </div>
                     </div>
+                  </div>
                 </div>
-              
-        </div>
-		<script type="text/javascript" src="../webcodecamjs-master/js/filereader.js"></script>
-        <!-- Using jquery version: -->
-        <!--
-            <script type="text/javascript" src="../webcodecamjs-master/js/jquery.js"></script>
-            <script type="text/javascript" src="../webcodecamjs-master/js/qrcodelib.js"></script>
-            <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjquery.js"></script>
-            <script type="text/javascript" src="../webcodecamjs-master/js/mainjquery.js"></script>
-        -->
-        <script type="text/javascript" src="../webcodecamjs-master/js/qrcodelib.js"></script>';
-       
-		if(isset($_GET['ot_detalle']) && $_GET['ot_detalle']==1){
-			 $tablaHtml.= ' <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjs_ot_detalle.js"></script>
-							<script type="text/javascript" src="../webcodecamjs-master/js/main.js"></script>
-                   ';
-		}else{		 
-            $tablaHtml.= ' <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjs.js"></script>
-        <script type="text/javascript" src="../webcodecamjs-master/js/main.js"></script>
-                   ';
-		}
-           // $tablaHtml  .='';
-    	//	$tablaHtml .= $this->print_table($_array_formu, 6, true, 'table table-striped table-bordered',"id='tablaDatos'");
-    		$tablaHtml .=' 
-                </div>
-            ';
+              </div>
+
+              <!-- scripts -->
+              <script type="text/javascript" src="../webcodecamjs-master/js/filereader.js"></script>
+              <script type="text/javascript" src="../webcodecamjs-master/js/qrcodelib.js"></script>
+            <?php
+            // carga específica según ot_detalle
+            if(isset($_GET['ot_detalle']) && $_GET['ot_detalle']==1){
+                ?>
+                <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjs_ot_detalle.js?v=<?php echo time(); ?>"></script>
+                <script type="text/javascript" src="../webcodecamjs-master/js/main.js"></script>
+                <?php
+            } else {
+                ?>
+                <script type="text/javascript" src="../webcodecamjs-master/js/webcodecamjs.js?v=<?php echo time(); ?>"></script>
+                <script type="text/javascript" src="../webcodecamjs-master/js/main.js"></script>
+                <script type="text/javascript">
+                (function(){
+                    try{
+                        var decoder = new WebCodeCamJS("#webcodecam-canvas");
+                        decoder.buildSelectMenu("#camera-select", "environment|back|front").init({
+                            resultFunction: function(result) {
+                                console.log("QR leido:", result.format, result.code);
+                                document.getElementById("scanned-QR").innerText = result.code;
+                                document.getElementById("scanned-img").src = "";
+                            }
+                        });
+
+                        document.getElementById("play").addEventListener("click", function(){ decoder.play(); }, false);
+                        document.getElementById("pause").addEventListener("click", function(){ decoder.pause(); }, false);
+                        document.getElementById("stop").addEventListener("click", function(){ decoder.stop(); }, false);
+
+                        var sel = document.getElementById("camera-select");
+                        sel.addEventListener("change", function(){
+                            decoder.stop();
+                            decoder.buildSelectMenu("#camera-select").init();
+                            decoder.play();
+                        }, false);
+
+                        setTimeout(function(){
+                            try{ decoder.play(); }catch(e){ console.warn("No se pudo iniciar auto-play de cámara:", e); }
+                        }, 500);
+
+                    }catch(e){
+                        console.error("Error iniciando WebCodeCamJS:", e);
+                        alert("Error inicializando la cámara. Revisa la consola para más detalles.");
+                    }
+                })();
+                </script>
+                <?php
+            }
+
+            echo '</div>'; // cierra row/container
+            $tablaHtml = ob_get_clean();
+
+            if($this->_datos=='r')  echo $tablaHtml;
+            else    return $tablaHtml;
+
+        }else{
+            $tablaHtml = '<div class="col-md-8">No hay datos</div>';
+            if($this->_datos=='r')  echo $tablaHtml;
+            else    return $tablaHtml;
         }
- 
-        if($this->_datos=='r')  echo $tablaHtml;
-        else    return $tablaHtml;
-        
     }   
 }
 ?>

@@ -40,6 +40,22 @@
     $.qrCodeReader.jsQRpath = "../dist/js/jsQR/jsQR.min.js";
     $.qrCodeReader.beepPath = "../dist/audio/beep.mp3";
 
+    // helper: detectar prefijo y construir destino
+    function detectTarget(code){
+      var c = String(code || '').trim();
+      var m = c.match(/^([MESCmesc])[-_]?(.+)$/);
+      var prefix = m ? m[1].toUpperCase() : '';
+      var idPart = m ? (m[2] || '') : c;
+      if(!idPart) idPart = c;
+      switch(prefix){
+        case 'S': return "../../secciones_qr.php?seccion=" + encodeURIComponent(idPart);
+        case 'E': return "../../equipos_qr.php?equipo=" + encodeURIComponent(idPart);
+        case 'C': return "../../componentes_qr.php?componente=" + encodeURIComponent(idPart);
+        case 'M': 
+        default:  return "../../mecanismo_qr.php?mecanismo=" + encodeURIComponent(idPart);
+      }
+    }
+
     // bind all elements of a given class
     $(".qrcode-reader").qrCodeReader();
 
@@ -48,14 +64,19 @@
     $("#openreader-multi3").qrCodeReader({multiple: true, target: "#multiple3"});
 
     // read or follow qrcode depending on the content of the target input
-    $("#openreader-single2").qrCodeReader({callback: function(code) {
-      if (code) {
-          window.location.href = "../../mecanismo_qr.php?mecanismo="+code;
-      }  
-    }}).off("click.qrCodeReader").on("click", function(){
+    $("#openreader-single2").qrCodeReader({
+      callback: function(code) {
+        if (code) {
+          var target = detectTarget(code);
+          // permitir que el lector finalice (beep / UI) antes de redirigir — mejora compatibilidad iPhone
+          setTimeout(function(){ window.location.href = target; }, 150);
+        }
+      }
+    }).off("click.qrCodeReader").on("click", function(){
       var qrcode = $("#single2").val().trim();
       if (qrcode) {
-		window.location.href = "../../mecanismo_qr.php?mecanismo="+code;
+        var target = detectTarget(qrcode);
+        window.location.href = target;
       } else {
         $.qrCodeReader.instance.open.call(this);
       }
@@ -64,6 +85,69 @@
 
   });
 
+  // abrir cámara automáticamente si existe el parámetro ot_detalle en la URL
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    if (!params.has('ot_detalle')) return;
+
+    // intenta abrir el lector de varias formas
+    function tryOpenReader(){
+      var btn = document.getElementById('openreader-single2');
+
+      // 1) si el plugin expuso instancia globalmente (usa en tu proyecto)
+      try {
+        if (window.$ && $.qrCodeReader && $.qrCodeReader.instance && typeof $.qrCodeReader.instance.open === 'function') {
+          $.qrCodeReader.instance.open();
+          return Promise.resolve();
+        }
+      } catch(e){}
+
+      // 2) simula click en el botón (funciona si el handler no requiere gesto real)
+      try {
+        if (btn) {
+          btn.click();
+          return Promise.resolve();
+        }
+      } catch(e){}
+
+      // 3) pedir permiso con getUserMedia para "desbloquear" la cámara en navegadores que lo permitan
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        return navigator.mediaDevices.getUserMedia({ video: true })
+          .then(function(stream){
+            // detener inmediatamente para no dejar cámara ocupada
+            stream.getTracks().forEach(function(t){ t.stop(); });
+            // luego intentar abrir el plugin de nuevo (si existe)
+            try {
+              if (window.$ && $.qrCodeReader && $.qrCodeReader.instance && typeof $.qrCodeReader.instance.open === 'function') {
+                $.qrCodeReader.instance.open();
+              } else if (btn) {
+                btn.click();
+              }
+            } catch(e){}
+          });
+      }
+
+      return Promise.reject(new Error('No se pudo abrir automáticamente'));
+    }
+
+    // Ejecutar intento con pequeño retraso para asegurar inicialización
+    setTimeout(function(){
+      tryOpenReader().catch(function(){
+        // Mostrar mensaje informando que es necesario permitir acceso o pulsar el botón
+        if (!document.getElementById('autoOpenNotice')) {
+          var div = document.createElement('div');
+          div.id = 'autoOpenNotice';
+          div.style = 'position:fixed;left:0;right:0;bottom:12px;margin:auto;max-width:520px;padding:12px;background:#fff8c4;border:1px solid #e0b400;border-radius:4px;z-index:9999;text-align:center;font-size:14px;';
+          div.innerHTML = '<strong>Para escanear:</strong> Permita acceso a la cámara o pulse "Leer QRCode". <button id="openReaderManual" style="margin-left:10px;padding:6px 10px;">Abrir cámara</button>';
+          document.body.appendChild(div);
+          document.getElementById('openReaderManual').addEventListener('click', function(){
+            // reintentar al clicar el botón del aviso
+            tryOpenReader();
+          });
+        }
+      });
+    }, 350);
+  })();
 </script>
 
 

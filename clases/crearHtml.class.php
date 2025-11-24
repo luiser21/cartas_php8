@@ -181,7 +181,7 @@ class crearHtml extends sql{
         $open = ( strpos($_SERVER['SCRIPT_NAME'],'generarOt.php') )? 'open' : ''; 
          
 		$html ='';
-        if($_SESSION["bdatos"]<>'cartas_inicio'){
+        if($_SESSION["bdatos"]<>'ingenigs_cartas_inicio'){
         $html = '<li class="nav-dropdown">
                             <a href="#" title="CONFIGURAR CARTAS">
                                 <i class="fa  fa-fw fa-cogs"></i>CONFIGURAR CARTAS
@@ -846,18 +846,41 @@ where e.activo=1 AND SE.activo=1 ';
         
         return $tipo;
     }
-	function generarreporte_qr($mecanismo){
+	function generarreporte_qr($mecanismo,$seccion,$equipo,$componente){
         
+        // cast a enteros para evitar inyecciones simples
+        $mecanismo  = intval($mecanismo);
+        $seccion    = intval($seccion);
+        $equipo     = intval($equipo);
+        $componente = intval($componente);
+
         $sql = 'select e.descripcion as MAQUINA, e.CODIGO_CARTA, SE.descripcion AS SECCION
-,e.id_fabricante, e.id_equipos, pl.descripcion as PLANTA,pl.ubicacion as UBICACION,e.CODIGO_EMPRESA from equipos e
+,e.id_fabricante, e.id_equipos, pl.descripcion as PLANTA,pl.ubicacion as UBICACION,e.CODIGO_EMPRESA, SE.id_secciones, CO.id_componentes,ME.id_mecanismos
+ from equipos e
 INNER JOIN secciones SE ON SE.id_secciones=e.id_secciones
 INNER JOIN plantas pl on pl.id_planta=SE.id_planta
-INNER JOIN componentes CO ON CO.id_equipos=e.id_equipos
-INNER JOIN mecanismos ME ON ME.id_componente = CO.id_componentes
-where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
+LEFT JOIN componentes CO ON CO.id_equipos=e.id_equipos
+LEFT JOIN mecanismos ME ON ME.id_componente = CO.id_componentes
+where e.activo=1 AND SE.activo=1  ';
+
+         // Agregar filtros según parámetros recibidos (solo uno o varios pueden venir)
+        if($mecanismo > 0){
+            $sql .= " AND ME.id_mecanismos = {$mecanismo} ";
+        }
+        if($seccion > 0){
+            $sql .= " AND SE.id_secciones = {$seccion} ";
+        }
+        if($equipo > 0){
+            $sql .= " AND e.id_equipos = {$equipo} ";
+        }
+        if($componente > 0){
+            $sql .= " AND CO.id_componentes = {$componente} ";
+        }
 
     
-    $sql.=" ORDER BY pl.consecutivo, SE.consecutivo,e.consecutivo  ";
+    $sql.=" GROUP BY   e.descripcion, e.CODIGO_CARTA, SE.descripcion
+,e.id_fabricante, e.id_equipos, pl.descripcion,pl.ubicacion,e.CODIGO_EMPRESA
+            ORDER BY pl.consecutivo, SE.consecutivo,e.consecutivo  ";
    
        
         $tipo = $this->Consulta($sql);
@@ -927,8 +950,14 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
         return $tipo;
     }
     
-	function generarreporte2_qr($mecanismo){
-        
+	function generarreporte2_qr($mecanismo,$seccion,$equipo,$componente){
+
+        // cast a enteros para evitar inyecciones simples
+        $mecanismo  = intval($mecanismo);
+        $seccion    = intval($seccion);
+        $equipo     = intval($equipo);
+        $componente = intval($componente);
+
         $sql = 'SELECT
             	CO.id_componentes,
             	CO.descripcion AS COMPONENTE,
@@ -951,36 +980,169 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
                 UNIF.abreviatura as abreviaturaf,
                 SIM.ruta AS RUTA,
                 SIM.descripcion AS ROTULO,
-				max(OT.fecha_real) AS ultejec
+				TAR.descripcion as TAREAALTORIESGO,
+				MEC.ejecutar_en_parada,
+				PR.codigo_procedimiento,
+				PR.archivo
             FROM
             	componentes CO
+            LEFT JOIN equipos e ON e.id_equipos=CO.id_equipos
+            LEFT JOIN secciones SE ON SE.id_secciones=e.id_secciones
             INNER JOIN mecanismos ME ON ME.id_componente = CO.id_componentes
             INNER JOIN mec_met MEC ON MEC.id_mecanismos=ME.id_mecanismos
             LEFT JOIN lubricantes LU ON LU.id_lubricantes=MEC.cod_lubricante
             LEFT JOIN clasificaciones CL ON CL.id_clasificaciones=LU.cod_clasificacion
             LEFT JOIN metodos MET ON MET.id_metodos=MEC.id_metodos
             LEFT JOIN tareas TA ON TA.id_tareas=MEC.id_tareas
-			LEFT JOIN ot_detalle OT ON OT.id_mecanismos=MEC.id_mecanismos AND OT.id_tareas=TA.id_tareas AND OT.ejecutado=1
             LEFT JOIN frecuencias FRE ON FRE.id_frecuencias=MEC.id_frecuencias
             LEFT JOIN unidades UNI ON UNI.id_unidades=MEC.id_unidad_cant
             LEFT JOIN unidades UNIF ON UNIF.id_unidades=FRE.id_unidad
             LEFT JOIN simbologia SIM ON SIM.id_simbologia=MEC.id_simbologia
-            WHERE
-            	ME.id_mecanismos = '.$mecanismo.'
-            ORDER BY
-            	CO.consecutivo,ME.consecutivo ';
-        //  echo  $sql;exit();
+			LEFT JOIN tareas_alto_riesgo TAR ON TAR.id_tareas_alto_riesgo=MEC.id_tareas_alto_riesgo
+			LEFT JOIN procedimientos PR ON PR.id_procedimiento=MEC.id_procedimiento
+            WHERE 1=1';
+        
+        if($mecanismo > 0){
+            $sql .= " AND ME.id_mecanismos = {$mecanismo} ";
+        }
+        if($seccion > 0){
+            $sql .= " AND SE.id_secciones = {$seccion} ";
+        }
+        if($equipo > 0){
+            $sql .= " AND e.id_equipos = {$equipo} ";
+        }
+        if($componente > 0){
+            $sql .= " AND CO.id_componentes = {$componente} ";
+        }
+             $sql.=" ORDER BY CO.consecutivo,ME.consecutivo   ";
+          //echo  $sql;exit();
         $tipo = $this->Consulta($sql);
         
         return $tipo;
     }
-	function generarreporte3_qr(){
-        
-        $sql = 'SELECT id_mecanismos ID_MECA, descripcion as MECANISMO,codigoempresa AS CODIGOEMPRESA from mecanismos WHERE activo = 1 and qr=1';
-        //  echo  $sql;exit();
-        $tipo = $this->Consulta($sql);
-        
-        return $tipo;
+	function generarreporte3_qr($tipo = 'mecanismo',$search = ''){
+             $tipo = strtolower(trim($tipo));
+            $search = trim($search);
+            $s = ($search !== '') ? addslashes($search) : '';
+
+            switch($tipo){
+                case 'secciones':
+                    $sql = "SELECT SE.id_secciones AS ID_MECA,
+                                   SE.descripcion AS MECANISMO,
+                                   SE.codigo_empresa AS CODIGOEMPRESA
+                            FROM secciones SE
+                            INNER JOIN plantas P ON P.id_planta = SE.id_planta
+                            WHERE SE.activo = 1 AND SE.qr = 1";
+                    
+                    if($s !== ''){
+                        // partir la búsqueda en palabras y exigir que todas aparezcan (AND)
+                        $words = preg_split('/\s+/', trim($s));
+                        $regs = array();
+                        foreach($words as $w){
+                            $w = trim($w);
+                            if($w === '') continue;
+                            // escapado básico para la cadena dentro de la consulta
+                            $w_sql = addslashes($w);
+                            // buscar palabra completa usando límites de palabra POSIX en MySQL
+                            $regs[] = "CONCAT_WS(' ', P.descripcion, SE.descripcion) REGEXP '{$w_sql}'";
+                        }
+                        if(count($regs)){
+                            $sql .= ' AND (' . implode(' AND ', $regs) . ')';
+                        }
+                    }
+                break;
+
+                case 'equipos':
+                    $sql = "SELECT E.id_equipos AS ID_MECA,
+                                   E.descripcion AS MECANISMO,
+                                   E.CODIGO_EMPRESA AS CODIGOEMPRESA
+                            FROM equipos E
+                            INNER JOIN secciones SE ON SE.id_secciones = E.id_secciones
+                            INNER JOIN plantas P ON P.id_planta = SE.id_planta
+                            WHERE E.activo = 1 AND E.qr = 1";
+                    
+                    if($s !== ''){
+                        // partir la búsqueda en palabras y exigir que todas aparezcan (AND)
+                        $words = preg_split('/\s+/', trim($s));
+                        $regs = array();
+                        foreach($words as $w){
+                            $w = trim($w);
+                            if($w === '') continue;
+                            // escapado básico para la cadena dentro de la consulta
+                            $w_sql = addslashes($w);
+                            // buscar palabra completa usando límites de palabra POSIX en MySQL
+                            $regs[] = "CONCAT_WS(' ', P.descripcion, SE.descripcion, E.descripcion) REGEXP '{$w_sql}'";
+                        }
+                        if(count($regs)){
+                            $sql .= ' AND (' . implode(' AND ', $regs) . ')';
+                        }
+                    }
+                break;
+
+                case 'componentes':
+                    $sql = "SELECT CO.id_componentes AS ID_MECA,
+                                   CO.descripcion AS MECANISMO,
+                                   CO.codigo_empresa AS CODIGOEMPRESA
+                            FROM componentes CO
+                            INNER JOIN equipos E ON E.id_equipos = CO.id_equipos
+                            INNER JOIN secciones SE ON SE.id_secciones = E.id_secciones
+                            INNER JOIN plantas P ON P.id_planta = SE.id_planta
+                            WHERE CO.activo = 1 AND CO.qr = 1";
+                
+                     if($s !== ''){
+                        // partir la búsqueda en palabras y exigir que todas aparezcan (AND)
+                        $words = preg_split('/\s+/', trim($s));
+                        $regs = array();
+                        foreach($words as $w){
+                            $w = trim($w);
+                            if($w === '') continue;
+                            // escapado básico para la cadena dentro de la consulta
+                            $w_sql = addslashes($w);
+                            // buscar palabra completa usando límites de palabra POSIX en MySQL
+                            $regs[] = "CONCAT_WS(' ', P.descripcion, SE.descripcion, E.descripcion, CO.descripcion) REGEXP '{$w_sql}'";
+                        }
+                        if(count($regs)){
+                            $sql .= ' AND (' . implode(' AND ', $regs) . ')';
+                        }
+                    }
+                break;
+
+                case 'mecanismos':
+                default:
+                    $sql = "SELECT ME.id_mecanismos AS ID_MECA,
+                                   ME.descripcion AS MECANISMO,
+                                   ME.codigoempresa AS CODIGOEMPRESA
+                            FROM mecanismos ME
+                            INNER JOIN componentes CO ON CO.id_componentes = ME.id_componente
+                            INNER JOIN equipos E ON E.id_equipos = CO.id_equipos
+                            INNER JOIN secciones SE ON SE.id_secciones = E.id_secciones
+                            INNER JOIN plantas P ON P.id_planta = SE.id_planta
+                            WHERE ME.activo = 1 AND ME.qr = 1";
+                    
+                    if($s !== ''){
+                        // partir la búsqueda en palabras y exigir que todas aparezcan (AND)
+                        $words = preg_split('/\s+/', trim($s));
+                        $regs = array();
+                        foreach($words as $w){
+                            $w = trim($w);
+                            if($w === '') continue;
+                            // escapado básico para la cadena dentro de la consulta
+                            $w_sql = addslashes($w);
+                            // buscar palabra completa usando límites de palabra POSIX en MySQL
+                            $regs[] = "CONCAT_WS(' ', P.descripcion, SE.descripcion, E.descripcion, CO.descripcion, ME.descripcion) REGEXP '{$w_sql}'";
+                        }
+                        if(count($regs)){
+                            $sql .= ' AND (' . implode(' AND ', $regs) . ')';
+                        }
+                    }
+                break;
+            }
+            
+           // $sql .= " GROUP BY ME.id_mecanismos, ME.descripcion, ME.codigoempresa ";
+            $sql .= " ORDER BY 1,2";
+          
+            $tipo = $this->Consulta($sql);
+            return $tipo;
     }
     function updateMasivo($tabla='',$arryaData=array(),$id_detalle=''){
         $contador=0;
@@ -992,6 +1154,7 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
                     ,fecha_real=trim('".$valor['fecha_real']."')
                     ,ejecutado=".$valor['ejecutado']."
                     ,observaciones_ejec='".$valor['observaciones_ejec']."'
+                    ,editado=1
                     WHERE ".$id_detalle."=".$valor['id_detalle'];
             $this->QuerySql( $Query1 ); 
         }
@@ -1033,7 +1196,8 @@ where e.activo=1 AND SE.activo=1 AND ME.id_mecanismos='.$mecanismo.' ';
                     m.id_aplicacion,
                     m.cod_lubricante,
                     c.hexadecimal hexa_color_ext,
-                    c1.hexadecimal hexa_color_int
+                    c1.hexadecimal hexa_color_int,
+                    c.colortexto hexa_color_texto
                     FROM mec_met m
                     inner join lubricantes l on (m.cod_lubricante=l.id_lubricantes)
                     inner join aplicaciones_lub a on (m.id_aplicacion=a.id_aplicacion)
@@ -1481,7 +1645,7 @@ $html.= '</head>';
     var file = \''.$this->_file.'\';
     '.$ckEdit.'
     </script>
-    <script src="assets/js/src/aplicativo.js"></script>
+    <script src="assets/js/src/aplicativo.js?v=<?php echo time(); ?>"></script>
     <script src="assets/js/src/main.js"></script>
     <!--Page Level JS-->
     <script src="assets/plugins/countTo/jquery.countTo.js"></script>

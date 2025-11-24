@@ -109,7 +109,7 @@ function iniciar_scripts(){
      function traerCombo_seccion(valor,div,process){
 		var ruta = $('#id_rutas').val();
 		
-		// Validar si el valor está vacío
+		// Validar si el valor estï¿½ vacï¿½o
 		if (ruta === '') {
 		    $.post(file,{ 'process':process, 'd':valor,},function(r){
             $('#'+div).html(r);
@@ -226,6 +226,10 @@ function iniciar_scripts(){
     * Habilita varios input atravez de su clase.. (editarOt.class.php)
     */
     function habilitarCampo(id){
+        // Si estÃ¡n ocultos, mostrarlos
+        $('.'+id).css('visibility', 'visible');
+
+        // Toggle disabled
         if($('.'+id).prop('disabled')){
             $('.'+id).prop('disabled', false);
         }else{
@@ -233,11 +237,22 @@ function iniciar_scripts(){
         }
     }
 	function habilitarCampo_noejecutado(id){
-        if($('.'+id).prop('hidden')){
-            $('.'+id).prop('hidden', false);
-        }else{
-            $('.'+id).prop('hidden', true);
-        }
+         // elementos objetivo, excluyendo cualquier elemento identificado como observaciones_r
+        var $els = $('.' + id).not('#observaciones_r, .observaciones_r, [name="observaciones_r"]');
+
+        // alternar visibilidad (visibility mantiene el espacio y permite envÃ­o del form)
+        $els.each(function(){
+            var $t = $(this);
+            if($t.css('visibility') === 'hidden'){
+                $t.css('visibility', 'visible');
+            }else{
+                $t.css('visibility', 'hidden');
+            }
+        });
+
+        // asegurarse de que observaciones_r estÃ© siempre visible
+        $('#observaciones_r, .observaciones_r, [name="observaciones_r"]').css('visibility', 'visible');
+
     }
    /*
     * fn_guardaEdicion()
@@ -482,7 +497,7 @@ function fn_cargaEnlace(){
         var formData = new FormData( document.getElementById( "formCrear" ) );
 		formData.append( "process", "registrarArchivos" );
 		formData.append( "d", '1' );
-                 //Añadimos la imagen de carga en el contenedor        
+                 //Aï¿½adimos la imagen de carga en el contenedor        
         
                 $.ajax({
                     url: file,
@@ -514,7 +529,7 @@ function fn_cargaEnlace(){
 		var seccion =document.getElementById("id_secciones"+id).value;	
 		var equipo =document.getElementById("id_equipos"+id).value;	  
 		if(seccion!='' && equipo!=''){
-			 //Añadimos la imagen de carga en el contenedor
+			 //Aï¿½adimos la imagen de carga en el contenedor
 			$('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando, por favor espere...</div></div>');
 
 			$.ajax({
@@ -539,7 +554,7 @@ function fn_cargaEnlace(){
         var formData = new FormData( document.getElementById( "formCrear" ) );
 			formData.append( "process", "registrarArchivos" );
 			formData.append( "d", '1' );
-                 //Añadimos la imagen de carga en el contenedor
+                 //Aï¿½adimos la imagen de carga en el contenedor
 		 	$('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando, por favor espere...</div></div>');
 
                 $.ajax({
@@ -842,19 +857,35 @@ function fn_crearOt(){
 
 function fn_verDetalleOt(){
     $("#Resultado").html("Cargando...");
-    
+    var sel = document.getElementsByName('id_ot')[0] || document.getElementById('id_ot');
     var datos = $('#formCrear').serializeArray();
-    $.post(file,{ 'process':'verDetalleOt', 'd':datos},function(r){
-        $("#Resultado").fadeIn(3000).html(r);
-        $('#tablaDetalle').dataTable();
-        
-        
-        
-    });
+    var idOt = sel ? sel.value : '';
+    if(!idOt){
+        alert('Seleccione una OT.');
+        return;
+    }else{
+        datos.push({ name: 'id_ot', value: idOt });
+        $.post(file,{ 'process':'verDetalleOt', 'd':datos, 'id_ot': idOt},function(r){
+            $("#Resultado").fadeIn(3000).html(r);
+            $('#tablaDetalle').dataTable();
+            
+            
+            
+        });
+    }
 }
-function fn_verDetalleOtQR(){
-    location.href = 'leerqr.php?ot_detalle=1';
+function fn_verDetalleOtQR(){    
+    const filtro = document.querySelector('input[name="filtro_ot"]:checked').value;
+    var sel = document.getElementsByName('id_ot')[0] || document.getElementById('id_ot');
+    var idOt = sel ? sel.value : '';
+    if(!idOt){
+        alert('Seleccione una OT antes de ver el QR.');
+        return;
+    }
+    location.href = 'leerqr.php?ot_detalle=1&filtro_ot=' + encodeURIComponent(filtro)+'&id_ot=' + encodeURIComponent(idOt) ;
 }
+
+
 
 function irProgramacion(idProgramacion){
     location.href = 'mecMet.php?id='+idProgramacion;
@@ -909,7 +940,7 @@ function fn_guardaringreso(){
     $.ajax({
             data:  parametros, //datos que se envian a traves de ajax
             url:   'login.php', //archivo que recibe la peticion
-            type:  'post', //método de envio
+            type:  'post', //mï¿½todo de envio
             beforeSend: function () {
                     $("#resultado").html("Procesando, espere por favor...");
             },
@@ -1006,7 +1037,7 @@ function fn_editar(id,f){
 
 function fn_eliminar(id,f,formulario){
     
-    if( confirm('¿ Realmentte desea eliminar este item? ') ){
+    if( confirm('ï¿½ Realmentte desea eliminar este item? ') ){
         $.post(f, { 'process':'runEliminar', 'd':id},function(r){
             
             $("#Resultado").fadeIn(3000).html(r.Mensaje);
@@ -1036,80 +1067,22 @@ function metodoSellando(valor){
     }
 
 }
+function contadorProcesando(segundos) {
+  let contador = 0;
+  const elementoContador = document.getElementById('contador'); // Asegï¿½rate de tener un elemento con id="contador" en tu HTML
 
-function fn_generar(id,f,formulario){
-	var seccion =document.getElementById("id_secciones"+id).value;	
-	var equipo =document.getElementById("id_equipos"+id).value;	  
-	var pathname = window.location.host;
-	const myArray = pathname.split(".");
-	var hotname = myArray[0];
-	var subdominio=hotname.toUpperCase();
-	if(seccion!='' && equipo!=''){
-		 //Añadimos la imagen de carga en el contenedor
-<<<<<<< HEAD
-        fetch('https://'+hotname+'.ingenierosdelubricacion.co/'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf',{ method: 'HEAD' })
-		  .then(response => {
-			if (!response.ok) {
-				alert('La carta pdf no existe se debe generar ');
-				$('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando nueva carta, por favor espere... <span id="seconds">0</span> segundos</div></div>');
-				var ajaxRequest; // Variable para almacenar la petición
-				ajaxRequest=$.ajax({
-					type: "GET",
-					url: "../../../pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo,
-					//processData: true,
-					success: function(data) {
-						//Cargamos finalmente el contenido deseado
-					  // window.open("pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo,'Download');
-						$('#content').fadeIn('fast').html('<a  target="_blank" href="../../../'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf">DESCARGAR CARTA AQUI</a><div class="alert alert-primary" role="alert"><br/><span id="seconds"></span> </div></div>');
-						clearInterval(interval); // Detener el intervalo
-					},
-					// timeout: 900000 
-				});
-				 
-				  var seconds = 0;
-				  var interval = setInterval(function() {
-					seconds++;
-					 // Calculamos minutos y segundos
-					var minutes = Math.floor(seconds / 60);
-					var remainingSeconds = seconds % 60;
+  const intervalo = setInterval(() => {
+    contador++;
+    elementoContador.textContent = `Procesando... ${contador} segundos`;
 
-					// Formateamos el tiempo para mostrarlo
-					var formattedTime = minutes + ":" + (remainingSeconds < 10 ? "0" : "") + remainingSeconds;
-
-					$('#seconds').text(formattedTime);
-					// Si han pasado 10 minutos (600 segundos)
-					  if (seconds === 600) {
-						clearInterval(interval); // Detener el intervalo
-
-						// Mostrar mensaje al usuario
-						alert('Por favor, valide en 15 minutos si ya se generó la carta en el servidor.');
-						if (ajaxRequest) {
-							ajaxRequest.abort();
-							console.log("Petición AJAX abortada");
-						}
-						 $('#content').fadeIn('fast').html('VALIDAR EN 15 MINUTOS SI EL ARCHIVO SE GENERO');
-					  }
-					
-				  }, 1000); // Update every second
-				
-			}else{
-$('#content').html('<a  target="_blank" href="../../../'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf">DESCARGAR CARTA PREVIAMENTE GENERADA</a><p><br><br><div class="loading"><div class="fa fa-file-pdf-o"  style="cursor:pointer" onclick="fn_generar_nuevamente('+id+');">VOLVER A GENERAR EL PDF</div></div>');
-			} 
-		  })
-		  .catch(error => {
-			console.error('Error al realizar la solicitud:', error);
-		  });
-		 
-		
-
-		//window.open("pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo, '_blank');
-	}else{		
-		alert("Porfavor Seleccione la Seccion y el Equipo");
-	} 
+    if (contador === segundos) {
+      clearInterval(intervalo);
+      elementoContador.textContent = 'ï¿½Proceso finalizado!';
+    }
+  }, 1000); // Cada 1000 milisegundos (1 segundo) se actualiza el contador
 }
 
-
-function fn_generar_nuevamente(id){	
+function fn_generar(id,f,formulario){	
 	let date = new Date()
 	let day = `${(date.getDate())}`.padStart(2,'0');
 	let month = `${(date.getMonth()+1)}`.padStart(2,'0');
@@ -1123,9 +1096,8 @@ function fn_generar_nuevamente(id){
 	var hotname = myArray[0];
 	var subdominio=hotname.toUpperCase();
 	if(seccion!='' && equipo!=''){
-		
-		 //Añadimos la imagen de carga en el contenedor
-         fetch('https://'+hotname+'.ingenierosdelubricacion.co/'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf',{ method: 'HEAD' })
+		 //Aï¿½adimos la imagen de carga en el contenedor
+        fetch('../../../'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf')
 		  .then(response => {
 			if (!response.ok) {
 				alert('La carta pdf no existe se debe generar ');
@@ -1138,34 +1110,58 @@ function fn_generar_nuevamente(id){
 			console.error('Error al realizar la solicitud:', error);
 		  });
 		 
-		 var ajaxRequest; // Variable para almacenar la petición
+		 var ajaxRequest; // Variable para almacenar la peticiï¿½n
 
 		ajaxRequest=$.ajax({
-=======
-        $('#content').html('<div class="loading"><div class="alert alert-primary" role="alert"><img src="ajax/images/loader.gif"/><br/>Procesando, por favor espere...</div></div>');
-
-        $.ajax({
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
             type: "GET",
             url: "../../../pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo,
 			//processData: true,
             success: function(data) {
                 //Cargamos finalmente el contenido deseado
 			  // window.open("pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo,'Download');
-                $('#content').fadeIn('fast').html('<a  target="_blank" href="../../../'+subdominio+'/'+subdominio+'_cartalubricacion.pdf">DESCARGAR CARTA AQUI</a>');
+                $('#content').fadeIn('fast').html('<a  target="_blank" href="../../../'+subdominio+'/'+subdominio+'_'+id+seccion+equipo+'_cartalubricacion.pdf">DESCARGAR CARTA AQUI</a><div class="alert alert-primary" role="alert"><br/><span id="seconds"></span> </div></div>');
+				clearInterval(interval); // Detener el intervalo
             },
 			// timeout: 900000 
         });
+		 
+		 
+		  var seconds = 0;
+		  var interval = setInterval(function() {
+			seconds++;
+			 // Calculamos minutos y segundos
+			var minutes = Math.floor(seconds / 60);
+			var remainingSeconds = seconds % 60;
+
+			// Formateamos el tiempo para mostrarlo
+			var formattedTime = minutes + ":" + (remainingSeconds < 10 ? "0" : "") + remainingSeconds;
+
+			$('#seconds').text(formattedTime);
+			// Si han pasado 10 minutos (600 segundos)
+			  if (seconds === 600) {
+				clearInterval(interval); // Detener el intervalo
+
+				// Mostrar mensaje al usuario
+				alert('Por favor, valide en 15 minutos si ya se generï¿½ la carta en el servidor.');
+				if (ajaxRequest) {
+					ajaxRequest.abort();
+					console.log("Peticiï¿½n AJAX abortada");
+				}
+				 $('#content').fadeIn('fast').html('VALIDAR EN 15 MINUTOS SI EL ARCHIVO SE GENERO');
+			  }
+			
+		  }, 1000); // Update every second
+		
 		//window.open("pdf.php?plantas=" + id+"&seccion="+seccion+"&equipo="+equipo, '_blank');
 	}else{		
 		alert("Porfavor Seleccione la Seccion y el Equipo");
 	} 
 }
-function fn_generar_qr(id,f,formulario){
-	//var seccion =document.getElementById("id_secciones"+id).value;	
-	//var equipo =document.getElementById("id_equipos"+id).value;	  
+function fn_generar_qr(tipo='mecanismos'){    
+	 var input = document.querySelector("#tablaDatos_filter input[type=search]");
+        
 	//if(seccion!='' && equipo!=''){
-		window.open("pdf_qr.php", '_blank');
+		window.open("pdf_qr.php?tipo="+tipo+"&search="+input.value, '_blank');
 	//}else{		
 	//	alert("Porfavor Seleccione la Seccion y el Equipo");
 	//} 
@@ -1191,7 +1187,7 @@ function fn_generar_pdf(id,f,formulario){
 
 function fn_eliminarArchivos(id,f){
   
-    if( confirm('¿ Realmentte desea eliminar este item? ') ){
+    if( confirm('ï¿½ Realmentte desea eliminar este item? ') ){
         $.post(f, { 'process':'runEliminar', 'd':id},function(res){
             
                 alert(res);    

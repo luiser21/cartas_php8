@@ -1,4 +1,4 @@
-﻿<?
+﻿<?php
 class sql{
 
 	var $error = array('Codigo' => 0, "Mensaje" => 'Error en la aplicación');
@@ -27,18 +27,18 @@ class sql{
      * @return
      */
      //function sql($host = 'localhost', $user = 'carlub', $pass = 'sX)Bu(cAwJmQ', $db = 'carlub_usuarios'){
-     function sql($host = 'localhost', $user = 'cartas_db', $pass = 'c0ntr4s3n42018*', $db = 'cartas_pintuco'){
+     function sql($host = 'localhost', $user = 'ingenigs_cartas_db', $pass = 'c0ntr4s3n42018*', $db = 'ingenigs_cartas_pruebas'){
         
          if(isset($_SESSION["bdatos"])){
              if($_SERVER['PHP_SELF']=='/carlub/usuarios.php' ||  $_SERVER['PHP_SELF']=='/carlub/parametros.php'){
-                 $db= 'carlub_usuarios';                 
+                 $db= 'ingenigs_carlub_usuarios';                 
              }else{
                  $db=$_SESSION["bdatos"];
              }
         }
-        $this->mysqli  = new mysqli($host, $user, $pass,$db,0,'/var/run/mysqld/mysqld.sock');
+        $this->mysqli  = new mysqli($host, $user, $pass,$db);
 		//$this->mysqli->set_charset("utf8");
-        //imprimir($this);exit;
+       // imprimir($this);exit;
         if($this->mysqli->errno)
             echo 'Error numero: '. $this->mysqli->errno.' <hr> Verificar:'.$this->mysqli->error.'<hr>';
     }    
@@ -323,14 +323,15 @@ return $last_insert_id = mysql_insert_id();
 	 */
 	public function Consulta($Consulta,$showQuery = false){
 	   //if($showQuery)
-//            imprimir($Consulta);
+            //imprimir($Consulta);
         $result = $this->mysqli->query($Consulta); 
         $counter = 0;
         $r = array();
+
         if($this->mysqli->errno)
             echo 'Error en db numero: '. $this->mysqli->errno.' <hr> Verificar:'.$this->mysqli->error.'<hr> Consulta:'. $Consulta. ' <hr>';
-            
-        while($data = @mysqli_fetch_assoc($result)) {
+      
+        while($data = mysqli_fetch_assoc($result)) {
 				foreach($data as $field=>$value)
  				$r[$counter][$field] = $value;
 				$counter ++;
@@ -390,21 +391,14 @@ return $last_insert_id = mysql_insert_id();
 	        //            imprimir($Consulta);
 	   
 	    $query = '';
-	    $sqlScript = file('cartas_inicio.sql');
-	    foreach ($sqlScript as $line)   {
-	        
-	        $startWith = substr(trim($line), 0 ,2);
-	        $endWith = substr(trim($line), -1 ,1);
-	        
-	        if (empty($line) || $startWith == '--' || $startWith == '/*' || $startWith == '//') {
-	            continue;
-	        }
-	        
-	        $query = $query . $line;
-	        if ($endWith == ';') {
-	            	$this->mysqli->query($query) or die('<div class="error-response sql-import-response">Problema con la ejecucion del SQL <b>' . $query. '</b></div>');
-	            $query= '';
-	        }
+	   // Separar las sentencias SQL individuales
+		$sentencias = explode(';', $Consulta);
+
+		// Iterar sobre cada sentencia y ejecutarla
+		foreach ($sentencias as $sentencia) {
+			
+				$this->mysqli->query($sentencia);
+	           
 	    }	    
 	    return '<div class="success-response sql-import-response">SQL file imported exitosamente..</div>';
 	}

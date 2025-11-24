@@ -46,7 +46,7 @@ class mecanismos extends crearHtml{
                 <h1>'.$this->_titulo.'</h1>
                 <p class="description">'.$this->_subTitulo.'</p>
                 <div class="breadcrumb-wrapper hidden-xs">
-                    <span class="label">Estas Aquí:</span>
+                    <span class="label">Estas Aquï¿½:</span>
                     <ol class="breadcrumb">
                         <li class="active">Administrar Mecanismos</li>
                     </ol>
@@ -478,7 +478,7 @@ WHERE
                         <div class="panel panel-default">
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
                             <div class="table-responsive">
-							<div class="fa fa-file-pdf-o" style="cursor:pointer" title="Generar QR" ONCLICK=javascript:fn_generar_qr();>  Generar Codigos QR</div><br/><br/>';
+							<div class="fa fa-file-pdf-o" style="cursor:pointer" title="Generar QR" ONCLICK=javascript:fn_generar_qr(\'mecanismos\');>  Generar Codigos QR</div><br/><br/>';
  
             $tablaHtml  .='';
             //imprimir($_array_formu);
@@ -493,7 +493,7 @@ WHERE
         }else{
             $tablaHtml = '<div class="col-md-8">
                             <div class="alert alert-info alert-dismissable">
-                                <button class="close" aria-hidden="true" data-dismiss="alert" type="button">×</button>
+                                <button class="close" aria-hidden="true" data-dismiss="alert" type="button">ï¿½</button>
                                 <strong>Atenci&oacute;n</strong>
                                 No se encontraron registros.
                             </div>

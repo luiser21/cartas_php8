@@ -22,7 +22,7 @@ $dbgestion = new crearHtml();
 
 $arr = $dbgestion->rotulo_figuras($_POST["id_frecuencias"],$_POST["id_aplicacion"],$_POST["id_lubricantes"]);
 $directorio_empresa = $dbgestion->sacar_empresa();
-
+//$directorio_empresa='PINTUCO';
 for($i=0;$i<count($arr);$i++){
     
     $texto=explode(' ', $arr[$i]['Texto_Fig_Interna']);
@@ -149,15 +149,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data);  
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
                 	
     <?php      
          $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
@@ -213,7 +207,6 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.fillText("<?php echo $texto[1]?>",110,220);
              contexto<?php echo $i?>.textAlign='start'; 
              <?php } ?>   
-<<<<<<< HEAD
              
 			var data = canvas<?php echo $i?>.toDataURL('image/png');
 			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
@@ -227,20 +220,6 @@ for($i=0;$i<count($arr);$i++){
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-                
-             var data = canvas<?php echo $i?>.toDataURL('image/png');
-             var xhr = new XMLHttpRequest(); 
-             xhr.onreadystatechange = function() {
-               // request complete  
-               if (xhr.readyState == 4) { 
-                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-               }   
-             }   
-             xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-             xhr.setRequestHeader('Content-Type', 'application/upload'); 
-             xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
     	
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
@@ -324,15 +303,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
                  
         <?php    
             
@@ -408,7 +381,6 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.textAlign="start";
              <?php } ?>   
              
-<<<<<<< HEAD
             var data = canvas<?php echo $i?>.toDataURL('image/png');
 			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
             var xhr = new XMLHttpRequest(); 
@@ -421,19 +393,6 @@ for($i=0;$i<count($arr);$i++){
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-             var data = canvas<?php echo $i?>.toDataURL('image/png');
-             var xhr = new XMLHttpRequest(); 
-             xhr.onreadystatechange = function() {
-               // request complete  
-               if (xhr.readyState == 4) { 
-                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-               }   
-             }   
-             xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-             xhr.setRequestHeader('Content-Type', 'application/upload'); 
-             xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
             $arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
@@ -511,15 +470,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
             $arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
@@ -599,15 +552,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
             $arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
@@ -696,15 +643,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
             $arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
@@ -773,15 +714,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
             $arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
@@ -850,15 +785,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
             $arr[$i]['cod_lubricante'],$arr[$i]['Archivo'],$directorio_empresa.'/imagenes/rotulos/',$_SESSION['id_usuario']);
@@ -925,7 +854,6 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.textAlign="start";
              <?php } ?>
 
-<<<<<<< HEAD
             var data = canvas<?php echo $i?>.toDataURL('image/png');
 			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
             var xhr = new XMLHttpRequest(); 
@@ -938,19 +866,6 @@ for($i=0;$i<count($arr);$i++){
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-             var data = canvas<?php echo $i?>.toDataURL('image/png');
-             var xhr = new XMLHttpRequest(); 
-             xhr.onreadystatechange = function() {
-               // request complete  
-               if (xhr.readyState == 4) { 
-                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-               }   
-             }   
-             xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-             xhr.setRequestHeader('Content-Type', 'application/upload'); 
-             xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
                  	
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
@@ -1034,7 +949,6 @@ for($i=0;$i<count($arr);$i++){
                 contexto<?php echo $i?>.textAlign="start";
                 <?php } ?>
                 
-<<<<<<< HEAD
             var data = canvas<?php echo $i?>.toDataURL('image/png');
 			var params = 'imageData=' + encodeURIComponent(data); // Codifica la data URL
             var xhr = new XMLHttpRequest(); 
@@ -1047,19 +961,6 @@ for($i=0;$i<count($arr);$i++){
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-                var data = canvas<?php echo $i?>.toDataURL('image/png');
-                var xhr = new XMLHttpRequest(); 
-                xhr.onreadystatechange = function() {
-                  // request complete  
-                  if (xhr.readyState == 4) { 
-                  //  window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
-                  }   
-                }   
-                xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-                xhr.setRequestHeader('Content-Type', 'application/upload'); 
-                xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
                     	
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
@@ -1127,15 +1028,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
             
     	
         <?php   
@@ -1204,15 +1099,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data); 
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
             
        <?php 
        $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],
@@ -1294,15 +1183,9 @@ for($i=0;$i<count($arr);$i++){
                // window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
-<<<<<<< HEAD
             xhr.open('POST','/snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
             xhr.send(params);  
-=======
-            xhr.open('POST','snapshot.php?archivo=<?php echo $arr[$i]['Archivo']?>',true);
-            xhr.setRequestHeader('Content-Type', 'application/upload'); 
-            xhr.send(data);   
->>>>>>> parent of a6e179b4 (Ajustes nuevos cartas ingenierosdelubricacion.co)
 			
         <?php 
         $insertar = $dbgestion->insertar_rotulo_figuras($arr[$i]['id_frecuencias'],$arr[$i]['id_aplicacion'],

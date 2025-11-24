@@ -1,4 +1,5 @@
 <?php
+
 class colores extends crearHtml{
     
     public $_titulo = 'ADMINISTRAR TABLA COLORES';
@@ -15,7 +16,7 @@ class colores extends crearHtml{
                 <h1>'.$this->_titulo.'</h1>
                 <p class="description">'.$this->_subTitulo.'</p>
                 <div class="breadcrumb-wrapper hidden-xs">
-                    <span class="label">Estas Aquí:</span>
+                    <span class="label">Estas Aquï¿½:</span>
                     <ol class="breadcrumb">
                         <li class="active">Administrar Colores</li>
                     </ol>
@@ -53,6 +54,13 @@ class colores extends crearHtml{
                                         
                                         '
                                         
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="colortexto">Color Texto:</label>
+                                        '.
+                                        // nuevo campo colortexto (se guardarÃ¡ igual que hexadecimal)
+                                        $this->create_input('color','colortexto','colortexto','',false,'form-control required').
+                                        '
                                     </div>'; 
                                     if(	$_SESSION["tipo_usuario"]<>3){
                                          $html.='<button type="button" id="guardarCurso" class="btn btn-primary">Guardar color</button>';
@@ -112,6 +120,7 @@ class colores extends crearHtml{
         $eliminar = $this->Imagenes($this->PrimaryKey,1);
         $sql = 'SELECT t.`descripcion`,
          CONCAT("<div style=background:", `hexadecimal` ,">&nbsp;</div>") color,
+        CONCAT("<div style=background:", `colortexto` ,">&nbsp;</div>") color_texto,
         t.`fecha_registro`,'.$editar.','.$eliminar.' FROM '.$this->Table.' t
           WHERE t.activo = 1';
         
@@ -127,8 +136,9 @@ class colores extends crearHtml{
                             <div class="panel-body recargaDatos"  style="page-break-after: always;">
                             <div class="table-responsive">';
             $tablaHtml  .='';
-    		$tablaHtml .= $this->print_table($_array_formu, 4, true, 'table table-striped table-bordered',"id='tablaDatos'");
-    		$tablaHtml .=' </div>
+            // actualizo el numero de columnas a 5 (descripcion, color_bg, color_text, fecha_registro, acciones)
+            $tablaHtml .= $this->print_table($_array_formu, 5, true, 'table table-striped table-bordered',"id='tablaDatos'");
+            $tablaHtml .=' </div>
            </div>
                         </div>
                     </div>
@@ -137,7 +147,7 @@ class colores extends crearHtml{
         }else{
             $tablaHtml = '<div class="col-md-8">
                             <div class="alert alert-info alert-dismissable">
-                                <button class="close" aria-hidden="true" data-dismiss="alert" type="button">×</button>
+                                <button class="close" aria-hidden="true" data-dismiss="alert" type="button">ï¿½</button>
                                 <strong>Atenci&oacute;n</strong>
                                 No se encontraron registros.
                             </div>

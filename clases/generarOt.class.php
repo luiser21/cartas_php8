@@ -44,7 +44,7 @@ class generarOt extends crearHtml{
                 <h1>'.$this->_titulo.'</h1>
                 <p class="description">'.$this->_subTitulo.'</p>
                 <div class="breadcrumb-wrapper hidden-xs">
-                    <span class="label">Estas Aquí:</span>
+                    <span class="label">Estas Aquï¿½:</span>
                     <ol class="breadcrumb">
                         <li class="active">Generar Ot</li>
                     </ol>
@@ -201,7 +201,7 @@ class generarOt extends crearHtml{
     /**
      * generarOt::crearOt()
      * @author Javier Ardila
-     *  Recibe información de $this->_datos para ingresar la OT.
+     *  Recibe informaciï¿½n de $this->_datos para ingresar la OT.
      * @return none
      */    
   public function crearOt(){
@@ -260,7 +260,7 @@ VALUES
         $whereEjecutar = " AND  mec.ejecutar_en_parada='SI' ";    
     }
 	if($this->_datos['id_tareas_alto_riesgo'] == "1"){
-        $whereTareaalto = " AND  mec.id_tareas_alto_riesgo is not null ";    
+        $whereTareaalto = " AND (mec.id_tareas_alto_riesgo IS NOT NULL AND mec.id_tareas_alto_riesgo > 0) ";    
     }
 	if(isset($this->_datos['id_rutas']) && !empty($this->_datos['id_rutas'])){
         $whereRuta = " AND  r.id_rutas='".$this->_datos['id_rutas']."'   ";    
@@ -344,7 +344,7 @@ VALUES
     $this->QuerySql($sqlUpdate);
     
     echo '<div class="alert alert-success alert-dismissable">
-                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">ï¿½</button>
                                     <strong>Correcto!</strong> Se ha generado la OT '.$idOt.'.</div>';
     
   }
@@ -365,7 +365,7 @@ VALUES
         $whereEjecutar = " AND  mec.ejecutar_en_parada='NO' ";    
     }
 	if($this->_datos['id_tareas_alto_riesgo'] == "1"){
-        $whereTareaalto = " AND  mec.id_tareas_alto_riesgo is not null ";    
+        $whereTareaalto = " AND (mec.id_tareas_alto_riesgo IS NOT NULL AND mec.id_tareas_alto_riesgo > 0) ";    
     }
 	if(isset($this->_datos['id_rutas']) && !empty($this->_datos['id_rutas'])){
         $whereRuta = " AND  r.id_rutas='".$this->_datos['id_rutas']."'   ";    
@@ -405,7 +405,7 @@ VALUES
             INNER JOIN aplicaciones_lub apl ON apl.id_aplicacion = mec.id_aplicacion
 	    WHERE meca.id_mecanismos not in (select d.id_mecanismos from ot_detalle d inner join ot o on (d.id_ot=o.id_ot) where o.estado=0)		
         ".$whereHoras." ".$whereEjecutar." ".$whereTareaalto." ".$whereSeccion." ".$whereEquipo." ".$whereRuta." ".$wherePlanta;
-		//echo $sql;
+	//	echo $sql;
             return  $this->Consulta($sql);
   }
   
