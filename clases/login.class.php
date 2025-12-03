@@ -90,18 +90,18 @@ class Index extends crearHtml{
     
 	/**
 	 * Index::reseteaContrasena()
-	 * Confirma enlace, resetea contraseña y envia correo con la notifiación.
+	 * Confirma enlace, resetea contraseï¿½a y envia correo con la notifiaciï¿½n.
      * @author David Ardila (david.ardila@gmail.com)
 	 * @return
 	 */
 	function reseteaContrasena($codigoReseteo){
 	   //session_start();
 	   $dominio = $this->getEmpresaUrl();
-	   $sql = "SELECT fecha_recordar,`id_usuario`,`email` FROM cartas_".$dominio.".usuarios WHERE codigo_reseteo = '$codigoReseteo'";
+	   $sql = "SELECT fecha_recordar,`id_usuario`,`email` FROM ingenigs_cartas_".$dominio.".usuarios WHERE codigo_reseteo = '$codigoReseteo'";
        $datos = $this->Consulta( $sql ) ;
        if( count( $datos ) ){
             /*if( $this->validaFecha($datos[0]['fecha_recordar']) == false ){
-                echo 'el tiempo para resetear la contraseña se ha sido exedido';
+                echo 'el tiempo para resetear la contraseï¿½a se ha sido exedido';
             }else{*/
                 $this->creaAleatorio(false ,8);
                 $this->actualizaContrasena($datos[0]['id_usuario']);
@@ -110,7 +110,7 @@ class Index extends crearHtml{
             //}
        }
        else{
-            echo 'No cumple con la validacion de datos, no se a realizado ninguna operación';
+            echo 'No cumple con la validacion de datos, no se a realizado ninguna operaciï¿½n';
        }
 	}
     
@@ -121,7 +121,7 @@ class Index extends crearHtml{
      * @param bool $Cadena con la que se desea realizar el aleatorio
      * @param bool $cantidad de caracteres que se desea genere el aleatorio
      * @return mixed
-     * @version 1.0 - Versión inicial
+     * @version 1.0 - Versiï¿½n inicial
      * @author Javier Ardila david.ardila@gmail.com
      */
     function creaAleatorio($Cadena = false , $cantidad = false){
@@ -144,7 +144,7 @@ class Index extends crearHtml{
 
     /**
 	 * Index::validaFecha()
-	 * Actualiza la contraseña
+	 * Actualiza la contraseï¿½a
      * @author David Ardila (david.ardila@gmail.com)
      * @param mixed $email
 	 * @return bolean
@@ -204,7 +204,7 @@ class Index extends crearHtml{
   </tr>
   <tr>
     <td align="center" style="font-size:14px;">
-        <p><strong>Hola, a continuación enviamos tus nuevos datos para iniciar sesion en nuestro portal.  </strong></p>
+        <p><strong>Hola, a continuaciï¿½n enviamos tus nuevos datos para iniciar sesion en nuestro portal.  </strong></p>
     </td>
   </tr>
   <tr>
@@ -212,7 +212,7 @@ class Index extends crearHtml{
   </tr>
   <tr>
     <td align="center" style="background-color: #671675; font-size:14px; padding:20px; border-radius:6px; color:#FFF;"><strong>Usuario:</strong>'.$email.' <br /> 
-    <strong>Contraseña:</strong>'.$pass.'</td>
+    <strong>Contraseï¿½a:</strong>'.$pass.'</td>
   </tr>
   <tr>
     <td align="center">&nbsp;</td>
@@ -236,7 +236,7 @@ class Index extends crearHtml{
     <td align="center">&nbsp;</td>
   </tr>
   <tr>
-    <td align="center">Todos los Derechos Reservados © 2018 '.$httpHost[1].'.com</td>
+    <td align="center">Todos los Derechos Reservados ï¿½ 2018 '.$httpHost[1].'.com</td>
   </tr>
   <tr>
     <td align="center">&nbsp;</td>
@@ -268,7 +268,7 @@ class Index extends crearHtml{
     function actualizaCodigo(){
         //session_start();
         $dominio = $this->getEmpresaUrl();
-        $sql = "UPDATE cartas_".$dominio.".usuarios SET codigo_reseteo = '{$this->aleatorio}', fecha_recordar = NOW() WHERE email = '{$this->correo}' ";
+        $sql = "UPDATE ingenigs_cartas_".$dominio.".usuarios SET codigo_reseteo = '{$this->aleatorio}', fecha_recordar = NOW() WHERE email = '{$this->correo}' ";
         $this->QuerySql($sql);
     }
 
@@ -291,7 +291,7 @@ class Index extends crearHtml{
     public function verificaCorreo(){
         //session_start();
         $dominio = $this->getEmpresaUrl();
-        $sql = 'SELECT id_usuario,pass FROM cartas_'.$dominio.'.usuarios WHERE email = "'.$this->correo.'" ';			
+        $sql = 'SELECT id_usuario,pass FROM ingenigs_cartas_'.$dominio.'.usuarios WHERE email = "'.$this->correo.'" ';			
 			$datos = $this->Consulta($sql);	
             if( count( $datos ) ){
                 return true;
@@ -302,7 +302,7 @@ class Index extends crearHtml{
     }
 	/**
 	 * Index::confirmaReseteoContrasena()
-	 * Envia correo pidiendo confirmacion de reseteo de contraseña
+	 * Envia correo pidiendo confirmacion de reseteo de contraseï¿½a
      * @author David Ardila (david.ardila@gmail.com)
      * @param mixed $email
 	 * @return
@@ -328,9 +328,9 @@ class Index extends crearHtml{
   </tr>
   <tr>
     <td align="center" style="font-size:14px;">
-        <p><strong>Hola, has enviado una petición para resetear tú contraseña, ingresa a la siguiente url para confirmarlo  </strong></p>
+        <p><strong>Hola, has enviado una peticiï¿½n para resetear tï¿½ contraseï¿½a, ingresa a la siguiente url para confirmarlo  </strong></p>
         <p><strong><a href="'.$urlRecuperar.'">'.$urlRecuperar.'</a>  </strong></p>
-        <p><strong>Si no has solicitado resetear tu  contraseña has caso omiso a este correo  </strong></p>
+        <p><strong>Si no has solicitado resetear tu  contraseï¿½a has caso omiso a este correo  </strong></p>
     </td>
   </tr>
   <tr>
@@ -350,7 +350,7 @@ class Index extends crearHtml{
     <td align="center">&nbsp;</td>
   </tr>
   <tr>
-    <td align="center">Todos los Derechos Reservados © 2018 '.$httpHost[1].'.com</td>
+    <td align="center">Todos los Derechos Reservados ï¿½ 2018 '.$httpHost[1].'.com</td>
   </tr>
   <tr>
     <td align="center">&nbsp;</td>
@@ -433,72 +433,104 @@ class Index extends crearHtml{
      * @return
      */
     function Contenido(){
-        
+
         return '
-      
+
 		<script src="//code.jquery.com/jquery-1.11.3.min.js"></script>
 		<script src="assets/js/src/main.js"></script>
 		<script src="assets/js/src/aplicativo.js"></script>
- <section class="container animated fadeInUp">
-        <div class="row">
-            <div class="col-md-6 col-md-offset-3">
-                <div id="login-wrapper">
-                    <header><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
-                        <div class="brand">
-                            <a href="index.html" class="logo">
-                                <img src="./' . strtoupper( $this->getEmpresaUrl() ) . '/imagenes/LOGOS_SOFTWARE_02.jpg" width="100"/>    
-                            </a>								
-                        </div>
-                        <div class="brand">                         
-								<span style="color:#F63"><strong>'.$this->me.'</strong></span>
-                        </div>
-                    </header>
-                    <div class="panel panel-primary">
-                        <div class="panel-heading">
-                            <h3 class="panel-title">     
-                           INICIAR SESI&Oacute;N
-                        </h3>
-                        </div>
-                        <div class="panel-body">
-                            <p> Ingresa tus datos de acceso.</p>
 
-                            <form class="form-horizontal" id="formCrear" role="form">
-							<input name="uu" type="hidden" value="Auten" />
-                                <div class="form-group">
-                                    <div class="col-md-12">
-                                        <input type="email" class="form-control" id="email" name="email" placeholder="Email">
-                                        <i class="fa fa-user"></i>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <div class="col-md-12">
-                                        <input type="password" class="form-control" id="password" name="password" placeholder="Password">
-                                        <i class="fa fa-lock"></i>
-                                        
-                                        
-                                    </div>
-                                </div>
-                                 <div class="form-group">
-                                    <div class="col-md-12" id="combo_empresas">
-                                        <i class="fa fa-lock"></i>
-                                        
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <div class="col-md-12" align="center">
-                                        <a href="#"  id="recordar" class="help-block">Olvidaste Tu Contrase&ntilde;a?</a>
-                                         <button type="button" id="guardaringreso" class="btn btn-primary btn-block">Ingresar</button>
-                                    </div>
-                                    <div id="resultado" ></div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+		<style>
+		    body { margin: 0; font-family: Arial, sans-serif; background: white; overflow: hidden; }
+		    .login-container { display: flex; justify-content: center; align-items: center;
+		                       height: 100vh; padding: 20px; }
+		    .login-content { max-width: 380px; width: 100%; }
+		    .logo-header { text-align: center; margin-bottom: 25px; }
+		    .logo-header img { max-width: 160px; height: auto; }
+		    .login-form-container { background: white; padding: 30px; border-radius: 12px;
+		                            box-shadow: 0 15px 40px rgba(0,0,0,0.25), 0 5px 15px rgba(0,0,0,0.15);
+		                            border: 1px solid #e0e0e0; }
+		    .login-form-container h2 { color: #4a5568; margin-bottom: 20px; font-size: 24px;
+		                               text-align: center; font-weight: 600; }
+		    .form-group-custom { margin-bottom: 18px; }
+		    .form-group-custom label { display: block; margin-bottom: 6px; color: #555;
+		                               font-weight: 500; font-size: 13px; }
+		    .form-group-custom input { width: 100%; padding: 10px 12px; border: 1px solid #ddd;
+		                               border-radius: 6px; font-size: 13px; transition: all 0.3s;
+		                               box-sizing: border-box; }
+		    .form-group-custom input:focus { outline: none; border-color: #718096;
+		                                      box-shadow: 0 0 0 3px rgba(113,128,150,0.1); }
+		    .btn-login { width: 100%; padding: 11px; background: #718096; color: white; border: none;
+		                 border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer;
+		                 transition: all 0.3s; margin-top: 8px; }
+		    .btn-login:hover { background: #4a5568; transform: translateY(-2px);
+		                       box-shadow: 0 6px 15px rgba(0,0,0,0.25); }
+		    .forgot-password { text-align: center; margin-top: 15px; margin-bottom: 15px; }
+		    .forgot-password a { color: #718096; text-decoration: none; font-size: 12px; }
+		    .forgot-password a:hover { text-decoration: underline; color: #4a5568; }
+		    .logo-footer { text-align: center; margin-top: 10px; }
+		    .logo-footer img { max-width: 115px; height: auto; opacity: 0.6; }
+		    .error-message { color: #e53e3e; text-align: center; margin-bottom: 15px; font-size: 13px; }
+		    @media (max-width: 768px) {
+		        .login-container { padding: 10px; align-items: flex-start; padding-top: 20px; }
+		        .logo-header { margin-bottom: 15px; }
+		        .logo-header img { max-width: 100px; }
+		        .login-form-container { padding: 20px 18px; }
+		        .login-form-container h2 { font-size: 20px; margin-bottom: 15px; }
+		        .form-group-custom { margin-bottom: 12px; }
+		        .form-group-custom label { font-size: 12px; margin-bottom: 4px; }
+		        .form-group-custom input { padding: 8px 10px; font-size: 12px; }
+		        .btn-login { padding: 9px; font-size: 14px; }
+		        .forgot-password { margin-top: 10px; margin-bottom: 10px; }
+		        .forgot-password a { font-size: 11px; }
+		        .logo-footer { margin-top: 8px; }
+		        .logo-footer img { max-width: 70px; }
+		    }
+		</style>
 
-    ';    
+		<div class="login-container">
+		    <div class="login-content">
+		        <div class="logo-header">
+		            <img src="./' . strtoupper( $this->getEmpresaUrl() ) . '/imagenes/LOGOS_SOFTWARE_02.jpg" alt="Logo Empresa">
+		        </div>
+
+		        <div class="login-form-container">
+		            '.($this->me ? '<div class="error-message"><strong>'.$this->me.'</strong></div>' : '').'
+		            <h2>Iniciar SesiÃ³n</h2>
+
+		            <form id="formCrear" role="form">
+		                <input name="uu" type="hidden" value="Auten" />
+
+		                <div class="form-group-custom">
+		                    <label for="email">Email</label>
+		                    <input type="email" class="form-control" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+		                </div>
+
+		                <div class="form-group-custom">
+		                    <label for="password">ContraseÃ±a</label>
+		                    <input type="password" class="form-control" id="password" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
+		                </div>
+
+		                <div class="form-group-custom" id="combo_empresas">
+		                </div>
+
+		                <button type="button" id="guardaringreso" class="btn-login">Ingresar</button>
+
+		                <div class="forgot-password">
+		                    <a href="#" id="recordar">Â¿Olvidaste tu contraseÃ±a?</a>
+		                </div>
+
+		                <div class="logo-footer">
+		                    <img src="./' . strtoupper( $this->getEmpresaUrl() ) . '/imagenes/LOGOS_SOFTWARE_01.jpg" alt="Logo Principal">
+		                </div>
+
+		                <div id="resultado"></div>
+		            </form>
+		        </div>
+		    </div>
+		</div>
+
+    ';
     }
         
    /**
@@ -512,10 +544,10 @@ class Index extends crearHtml{
         session_start();
         $dominio = $this->getEmpresaUrl();
 		
-        $_SESSION["bdatos"] = 'cartas_'.$dominio;
+        $_SESSION["bdatos"] = 'ingenigs_cartas_'.$dominio;
         if($dominio == 'admin'){
             if($_POST['email']=='adminLubricador' && $_POST['password'] == '123456'){
-                $_SESSION["bdatos"] = 'cartas_inicio';   
+                $_SESSION["bdatos"] = 'ingenigs_cartas_inicio';   
                 $_SESSION["tipo_usuario"] =1;
                 $_SESSION["id_usuario"] =1;
                 $_SESSION["nombre"] ='Super Admin';
@@ -745,7 +777,7 @@ function enviarMail($email){
     <td align="center">&nbsp;</td>
   </tr>
   <tr>
-    <td align="center">Todos los Derechos Reservados © 2015 dnamusic.edu.co</td>
+    <td align="center">Todos los Derechos Reservados ï¿½ 2015 dnamusic.edu.co</td>
   </tr>
   <tr>
     <td align="center">&nbsp;</td>

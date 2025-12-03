@@ -66,10 +66,15 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
                                 <form id="formCrear" role="form" action="verOtCsv.php">
                                     <div class="form-group">
                                         <label for="nombre">Ots Generadas:</label>
-                                        '.
-                                        $this->crearSelect('id_ot','id_ot',$arrOts,false,false,false,'class="form-control"')
-                                        .
-                                        $this->create_input('hidden',$this->PrimaryKey,$this->PrimaryKey,false,'0').
+                                        ';
+
+                                        $selectHtml = $this->crearSelect('id_ot','id_ot',$arrOts,false,false,false,'class="form-control"');
+                                        if(isset($_GET['id_ot']) && !empty($_GET['id_ot'])){
+                                            $selectHtml = str_replace('value="'.$_GET['id_ot'].'"', 'value="'.$_GET['id_ot'].'" selected', $selectHtml);
+                                        }
+                                        $html .= $selectHtml;
+
+                                        $html .= $this->create_input('hidden',$this->PrimaryKey,$this->PrimaryKey,false,'0').
                                         $this->create_input('hidden','id_usuario','id_usuario',false,$_SESSION['id_usuario']).
                                         '
                                         
@@ -81,10 +86,10 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
                                      
                                     <div class="form-group" style="display:inline-block; margin-left:10px;">
                                         <label class="radio-inline" style="margin-right:8px;">
-                                            <input type="radio" name="filtro_ot" value="todo" checked> Todo
+                                            <input type="radio" name="filtro_ot" value="todo" '.((isset($_GET['filtro_ot']) && $_GET['filtro_ot'] == 'todo') || !isset($_GET['filtro_ot']) ? 'checked' : '').'> Todo
                                         </label>
                                         <label class="radio-inline">
-                                            <input type="radio" name="filtro_ot" value="pendiente"> Pendiente
+                                            <input type="radio" name="filtro_ot" value="pendiente" '.(isset($_GET['filtro_ot']) && $_GET['filtro_ot'] == 'pendiente' ? 'checked' : '').'> Pendiente
                                         </label>
                                     </div>
                                      
@@ -96,14 +101,22 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 										$id_ot = $_GET['id_ot'];
                                         $filtro = $_GET['filtro_ot'];
 
-										 $arrDetalleOts = $this->traerDetalleOt($idMecanismo,$filtro,$id_ot);   
+										 $arrDetalleOts = $this->traerDetalleOt($idMecanismo,$filtro,$id_ot);
 										// Hacer algo con el valor del idmecanismo, como ejecutar una funci�n
-										$html.=' <div class="panel" id="Resultado" style="display:block"> 
+										$html.=' <div class="panel" id="Resultado" style="display:block">
+											<style>@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}</style>
+											<div id="loadingSpinner" style="text-align:center; padding:50px;">
+												<div style="border:4px solid #f3f3f3;border-top:4px solid #3498db;border-radius:50%;width:50px;height:50px;animation:spin 1s linear infinite;margin:0 auto;"></div>
+												<p style="margin-top:15px; font-size:16px;"><strong>Cargando datos...</strong></p>
+											</div>
+											<div id="contenidoTabla" style="display:none;">
 											<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 											<script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
 											<script>
 												$(document).ready(function() {
 												   $("#tablaDetalle").dataTable();
+												   $("#loadingSpinner").hide();
+												   $("#contenidoTabla").fadeIn(500);
 												});
 											</script>	
 
@@ -226,7 +239,9 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 													</div>
 												</div>
 											</section>
-										</section>  </div> ';
+										</section>
+										</div>
+										</div> ';
 									}else{
 										$html.=' <div class="panel" id="Resultado" style="display:none">RESULTADO</div> ';
 									}
@@ -238,10 +253,10 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
                     
                         </div>
                     </div>
-                </div>              
-            
+                </div>
+
         </section>  ';
-        
+
         return $html;             
         
     }

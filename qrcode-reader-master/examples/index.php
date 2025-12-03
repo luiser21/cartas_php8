@@ -94,7 +94,7 @@ include '../../clases/packege.php';
         // reconstruir query: si faltan filtro_ot o id_ot intentar recuperarlos desde opener/referrer
         var neededKeys = ['ot_detalle','filtro_ot','id_ot'];
         var currentQuery = buildCombinedQuery(neededKeys);
-        return "editarOt.php?" + (currentQuery ? currentQuery + "&" : "") + "mecanismo=" + encodeURIComponent(idPart);
+        return "../../editarOt.php?" + (currentQuery ? currentQuery + "&" : "") + "mecanismo=" + encodeURIComponent(idPart);
       }
 
       // si ot_detalle está presente pero vacío (ot_detalle=) o con otro valor, seguir comportamiento por prefijo

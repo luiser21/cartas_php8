@@ -856,7 +856,7 @@ function fn_crearOt(){
 
 
 function fn_verDetalleOt(){
-    $("#Resultado").html("Cargando...");
+    $("#Resultado").html('<div style="text-align:center; padding:50px;"><style>@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}</style><div style="border:4px solid #f3f3f3;border-top:4px solid #3498db;border-radius:50%;width:50px;height:50px;animation:spin 1s linear infinite;margin:0 auto;"></div><p style="margin-top:15px; font-size:16px;"><strong>Cargando datos...</strong></p></div>');
     var sel = document.getElementsByName('id_ot')[0] || document.getElementById('id_ot');
     var datos = $('#formCrear').serializeArray();
     var idOt = sel ? sel.value : '';
