@@ -171,6 +171,7 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".colores (
   activo tinyint(4) NOT NULL DEFAULT '1',
   fecha_registro timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_usuario int(11) NOT NULL,
+  colortexto varchar(50) DEFAULT NULL,
   PRIMARY KEY (id_colores)
 ) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=latin1;
 
@@ -205,6 +206,7 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".componentes (
   activo tinyint(4) NOT NULL DEFAULT '1',
   fecha_registro timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_usuario int(11) NOT NULL,
+  qr int(11) DEFAULT 1,
   PRIMARY KEY (id_componentes),
   KEY equipo (id_equipos)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -237,6 +239,7 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".equipos (
   fecha_registro timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_usuario int(11) NOT NULL,
   temp_pagina int(4) DEFAULT '0',
+  qr int(11) DEFAULT 1,
   PRIMARY KEY (id_equipos),
   KEY seccion (id_secciones)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -488,6 +491,7 @@ CREATE TABLE cartas_".$this->_datos['descripcion'].".secciones (
   activo tinyint(1) NOT NULL DEFAULT '1',
   fecha_registro timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_usuario int(11) NOT NULL,
+  qr int(11) DEFAULT 1,
   PRIMARY KEY (id_secciones),
   KEY planta (id_planta)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

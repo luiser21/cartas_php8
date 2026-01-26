@@ -258,7 +258,7 @@ class cargarArchivo extends crearHtml{
 				 
 				   	//////COMPONENTE  ------------------------------------------------------------/////
 				    $id_componentes=0;		
-				    $sql="SELECT id_componentes FROM componentes where upper(descripcion)  like  '%".$value['COMPONENTE']."%' and id_equipos=".$id_equipos;
+				    $sql="SELECT id_componentes FROM componentes where (upper(trim(descripcion)) = upper(trim('".utf8_encode($value['COMPONENTE'])."')) or upper(trim(descripcion)) = upper(trim('".$value['COMPONENTE']."'))) and id_equipos=".$id_equipos;
 				   $componentes = $this->Consulta($sql,1);
 				//   var_dump($componentes);
 				//  echo ''.PHP_EOL;
