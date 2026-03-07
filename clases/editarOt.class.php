@@ -261,7 +261,7 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
         
     }
 
-    public function traerDetalleOt($mecanismo=0,$filtro='todo',$id_ot=0){
+    public function traerDetalleOt($mecanismo=0,$filtro='todo',$id_ot=0,$filtrarPorFecha=false){
        
         if (!is_array($this->_datos)) $this->_datos = array();
         $this->_datos['id_ot'] = $id_ot; 
@@ -314,6 +314,7 @@ INNER JOIN metodos me ON mec.id_metodos = me.id_metodos
 INNER JOIN tareas tar ON tar.id_tareas = mec.id_tareas
 INNER JOIN lubricantes lub ON lub.id_lubricantes = otd.id_lubricante
 INNER JOIN frecuencias fre ON otd.id_frecuencias = fre.id_frecuencias
+LEFT JOIN ot ON ot.id_ot = otd.id_ot
 LEFT JOIN tareas_alto_riesgo tarr ON tarr.id_tareas_alto_riesgo=mec.id_tareas_alto_riesgo
 LEFT JOIN procedimientos pro ON pro.id_procedimiento=mec.id_procedimiento
 WHERE 1=1 ";
@@ -361,6 +362,10 @@ WHERE 1=1 ";
         // si no vino id ni mecanismo, y existe id_ot, añadirlo
         if($this->_datos['id_ot'] > 0){
             $conds[] = "otd.id_ot = '".intval($this->_datos['id_ot'])."'";
+        }
+        // filtrar por rango de fechas del OT (solo cuando se solicita explícitamente)
+        if($filtrarPorFecha){
+            $conds[] = "otd.fecha_prog BETWEEN ot.fecha_inicial AND ot.fecha_final";
         }
 
         // aplicar filtro radio: 'pendiente' => editado = 0
