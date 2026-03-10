@@ -95,36 +95,6 @@ class nuevaEmpresa extends crearHtml{
         }
         
         $sqlCrear = "
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".upload_file;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".usuarios_parametros;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".usuarios;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".tpm_paginacion_carta;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".tipo_usuario;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".procedimientos;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".rutas_componentes;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".rutas;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".tareas_alto_riesgo;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".tareas;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".simbologia;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".secciones;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".procedimientos_tareas;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".plantas;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".parametros;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".ot_detalle;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".ot;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".metodos;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".mecanismos;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".mec_met;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".lubricantes;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".frecuencias;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".equipos_imagen;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".equipos;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".empresas;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".componentes;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".colores;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".clasificaciones;
-DROP TABLE IF EXISTS ingenigs_cartas_".$this->_datos['descripcion'].".aplicaciones_lub;
-
 CREATE TABLE ingenigs_cartas_".$this->_datos['descripcion'].".aplicaciones_lub (
   id_aplicacion int(11) NOT NULL AUTO_INCREMENT,
   tipo varchar(10) NOT NULL,
