@@ -121,7 +121,7 @@ for($i=0;$i<count($arr);$i++){
                  contexto<?php echo $i?>.fill(); 
             <?php } ?>
     		  //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $texto[0]?>",95,160);
             //contexto<?php echo $i?>.fillText("<?php echo $texto[1]?>",100,190);
@@ -190,7 +190,7 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.fill();     	 
            	 <?php } ?>
     		 //texto	
-             contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+             contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
              contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             // contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,200);
              <?php if(strlen($texto[0])<=3){ ?>
@@ -277,7 +277,7 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.fill();     
            	 <?php } ?>
     		 //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 48px sans-serif"; 
             <?php if(strlen($texto[0])<=3){ ?>
             contexto<?php echo $i?>.fillText("<?php echo $texto[0]?>",-40,0);
@@ -363,7 +363,7 @@ for($i=0;$i<count($arr);$i++){
               contexto<?php echo $i?>.fill();     	 
          	 <?php } ?>   
     		   //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
              contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             // contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",95,220); 
              <?php if(strlen($texto[0])<=3){ ?>
@@ -443,7 +443,7 @@ for($i=0;$i<count($arr);$i++){
                contexto<?php echo $i?>.fill();          		
        		 <?php } ?> 
     		   //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",85,190);  
             <?php if(strlen($texto[0])<=3){ ?>
@@ -525,7 +525,7 @@ for($i=0;$i<count($arr);$i++){
                 contexto<?php echo $i?>.fill();              		
        		 <?php } ?> 
     		   //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,190); 
             <?php if(strlen($texto[0])<=3){ ?>
@@ -616,7 +616,7 @@ for($i=0;$i<count($arr);$i++){
              contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_int']?>';
              contexto<?php echo $i?>.fill();
              <?php } ?>       	 
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
            // contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",95,190);  
             <?php if(strlen($texto[0])<=3){ ?>
@@ -687,7 +687,7 @@ for($i=0;$i<count($arr);$i++){
               contexto<?php echo $i?>.fill(); 
             <?php } ?> 
     		  //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,200);
             <?php if(strlen($texto[0])<=3){ ?>
@@ -758,7 +758,7 @@ for($i=0;$i<count($arr);$i++){
               contexto<?php echo $i?>.fill(); 
             <?php } ?> 
     		  //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,200);
             <?php if(strlen($texto[0])<=3){ ?>
@@ -836,7 +836,7 @@ for($i=0;$i<count($arr);$i++){
                contexto<?php echo $i?>.fill();   
              <?php } ?>   
     		//TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
              contexto<?php echo $i?>.font = "bold 38px sans-serif"; 
              //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,250); 
              <?php if(strlen($texto[0])<=3){ ?>
@@ -931,7 +931,7 @@ for($i=0;$i<count($arr);$i++){
                     contexto<?php echo $i?>.fill();   
                 <?php } ?> 
             	   //TEXTO
-                contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+                contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
                 contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
                 //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,190);
                 <?php if(strlen($texto[0])<=3){ ?>
@@ -1001,7 +1001,7 @@ for($i=0;$i<count($arr);$i++){
         	 contexto<?php echo $i?>.fillRect (105,115, 140, 140);          		
        		 <?php } ?> 
     		   //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 40px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,190); 
             <?php if(strlen($texto[0])<=3){ ?>
@@ -1072,7 +1072,7 @@ for($i=0;$i<count($arr);$i++){
         	 contexto<?php echo $i?>.fillRect (95,100, 160, 160);          		
        		 <?php } ?> 
 		    //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 45px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,190);
             <?php if(strlen($texto[0])<=3){ ?>
@@ -1156,7 +1156,7 @@ for($i=0;$i<count($arr);$i++){
         	 contexto<?php echo $i?>.fillRect (95,100, 170, 170);          		
        		 <?php } ?> 
 			   //TEXTO
-            contexto<?php echo $i?>.fillStyle = '<?php echo ($arr[$i]['hexa_color_int']=='#ffffff' || $arr[$i]['hexa_color_int']=='#91cfd0' || $arr[$i]['hexa_color_int']=='#86cfe9' || $arr[$i]['hexa_color_int']=='#00b4dd')? '#000000':'#ffffff'?>';
+            contexto<?php echo $i?>.fillStyle = '<?php echo $arr[$i]['hexa_color_texto']?>';
             contexto<?php echo $i?>.font = "bold 50px sans-serif"; 
             //contexto<?php echo $i?>.fillText("<?php echo $arr[$i]['Texto_Fig_Interna']?>",100,190); 
             <?php if(strlen($texto[0])<=3){ ?>
