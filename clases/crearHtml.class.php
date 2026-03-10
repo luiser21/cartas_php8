@@ -1197,7 +1197,7 @@ where e.activo=1 AND SE.activo=1  ';
                     m.cod_lubricante,
                     c.hexadecimal hexa_color_ext,
                     c1.hexadecimal hexa_color_int,
-                    c.colortexto hexa_color_texto
+                    c1.colortexto hexa_color_texto
                     FROM mec_met m
                     inner join lubricantes l on (m.cod_lubricante=l.id_lubricantes)
                     inner join aplicaciones_lub a on (m.id_aplicacion=a.id_aplicacion)
