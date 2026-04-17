@@ -15,8 +15,8 @@ session_start();
 
 </style>
 <?php
-include('clases/sql.php');
-include('clases/crearHtml.class.php');
+include_once('clases/sql.php');
+include_once('clases/crearHtml.class.php');
 
 $dbgestion = new crearHtml(); 
 $arrEmpresas = $dbgestion->generar_informe_empresa();
@@ -28,10 +28,9 @@ $l = 0;
 date_default_timezone_set('America/Bogota');
 
 //var_dump(count($arrEquipos));
-$division=count($arrEquipos)/40;
-//echo '<br/>';
-//var_dump($division);
-$paginas=ceil($division)-1;
+// Estimate index pages: one bookmark per equipo + overhead for sections/plant
+// ~35 entries fit per portrait A4 page at 12pt
+$paginas=max(1, ceil(count($arrEquipos) / 35));
 
 $nombrcampo='CODIGO:';
 /*$httpHost = explode('.',$_SERVER['HTTP_HOST']);
@@ -43,14 +42,13 @@ if($httpHost[0]=='smurfit'){
         */
 
 //exit; 
-if($paginas>=1){
-	for($p=0;$p<$paginas;$p++){ ?>
+if($paginas<1) $paginas=1;
+for($p=0;$p<$paginas;$p++){ ?>
 <page pageset="old"  >
     <!--<bookmark title="Tabla de contenido" level="0" ></bookmark>
      here will be the automatic index -->
 </page>
-<?php }
-}?>
+<?php }?>
 
     <?php
     $l = 0;

@@ -448,8 +448,8 @@ WHERE
         $datos = $this->Consulta($sql,1); 
         $y=0;
         foreach($datos as $value){
-            $datos[$y]['secciones']=utf8_encode($datos[$y]['secciones']);
-            $datos[$y]['Mecanismo']=utf8_encode($datos[$y]['Mecanismo']);
+            $datos[$y]['secciones']=mb_convert_encoding($datos[$y]['secciones'], 'UTF-8', 'ISO-8859-1');
+            $datos[$y]['Mecanismo']=mb_convert_encoding($datos[$y]['Mecanismo'], 'UTF-8', 'ISO-8859-1');
             $datos[$y]['VerProgram']='<div class="fa fa-reorder" 
                 style="cursor:pointer" 
                 title="Ver Programacion" 

@@ -3,8 +3,8 @@
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
 session_start();
-include('clases/sql.php');
-include('clases/crearHtml.class.php');
+include_once('clases/sql.php');
+include_once('clases/crearHtml.class.php');
 $dbgestion = new crearHtml();
 date_default_timezone_set('America/Bogota');
 ini_set('memory_limit', '512M');

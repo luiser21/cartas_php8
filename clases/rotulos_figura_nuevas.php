@@ -6,8 +6,8 @@ error_reporting(-1);
 
 // Motrar todos los errores de PHP
 error_reporting(E_ALL);
-include('clases/sql.php');
-include('clases/crearHtml.class.php');
+include_once('clases/sql.php');
+include_once('clases/crearHtml.class.php');
 var_dump($_POST);
 if(isset($_POST["id_lubricantes"])){
    echo 'hola';
@@ -205,7 +205,7 @@ for($i=0;$i<count($arr);$i++){
 			// Radio de la circunferencia de circunscribe a la estrella:
 			var radio=50;                     
 			 var PP = 25/radio; //Proporcion 
-			//Traslación: se toma como referencia el centro
+			//Traslaciï¿½n: se toma como referencia el centro
 			//y la coordenda del primer vertice (100/p).		 
 			var dif = (centroX-(100/PP));		 
 			// Dibujo de la estrella... al ojo.
@@ -299,7 +299,7 @@ for($i=0;$i<count($arr);$i++){
             var xhr = new XMLHttpRequest(); 
             xhr.onreadystatechange = function() {
               // request complete  
-              if (xhr.readyStñate == 4) { 
+              if (xhr.readyStï¿½ate == 4) { 
                 window.open('http://<?php echo $_SERVER['HTTP_HOST'] ?>/<?php echo $directorio_empresa?>/imagenes/rotulos/'+xhr.responseText,'_blank');
               }   
             }   
@@ -553,5 +553,6 @@ for($i=0;$i<count($arr);$i++){
     <div id="dialog-message" title="Download complete">
       <p>
         <span class="ui-icon ui-icon-circle-check" style="float:left; margin:0 7px 50px 0;" >Generar Rotulos Automaticos</span>
-       </p> 
-    </div>    
+       </p>
+    </div>
+<?php } ?>

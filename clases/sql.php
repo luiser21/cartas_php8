@@ -9,7 +9,7 @@ class sql {
     public $mysqli;
     public $debug;
 
-    function __construct($host = 'localhost', $user = 'ingenigs_cartas_db', $pass = 'c0ntr4s3n42018*', $db = 'ingenigs_cartas_pruebas') {
+    function __construct($host = '127.0.0.1', $user = 'root', $pass = '', $db = 'ingenigs_cartas_compas', $port = 3307) {
         if (isset($_SESSION['bdatos'])) {
             if ($_SERVER['PHP_SELF'] == '/carlub/usuarios.php' || $_SERVER['PHP_SELF'] == '/carlub/parametros.php') {
                 $db = 'ingenigs_carlub_usuarios';
@@ -17,7 +17,7 @@ class sql {
                 $db = $_SESSION['bdatos'];
             }
         }
-        $this->mysqli = new mysqli($host, $user, $pass, $db);
+        $this->mysqli = new mysqli($host, $user, $pass, $db, $port);
         if ($this->mysqli->errno)
             echo 'Error numero: ' . $this->mysqli->errno . ' <hr> Verificar:' . $this->mysqli->error . '<hr>';
     }

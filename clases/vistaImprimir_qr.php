@@ -12,8 +12,8 @@
 
 </style>
 <?php
-include('clases/sql.php');
-include('clases/crearHtml.class.php');
+include_once('clases/sql.php');
+include_once('clases/crearHtml.class.php');
 session_start();
 $PNG_TEMP_DIR = dirname(__FILE__).DIRECTORY_SEPARATOR.'phpqrcode/temp'.DIRECTORY_SEPARATOR;
 $PNG_WEB_DIR = 'phpqrcode/temp/';

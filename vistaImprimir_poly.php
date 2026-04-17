@@ -13,8 +13,8 @@
 
 </style>
 <?php
-//include('clases/sql.php');
-//include('clases/crearHtml.class.php');
+//include_once('clases/sql.php');
+//include_once('clases/crearHtml.class.php');
 //session_start();
 //$dbgestion = new crearHtml(); 
 

@@ -154,7 +154,7 @@ class equipos extends crearHtml{
     function getDatos(){
         $res = $this->Consulta('SELECT * FROM '.$this->Table .' WHERE '.$this->PrimaryKey.' = '.$this->_datos);
         $resultado = $res[0];
-        $resultado = array_map('utf8_encode',$resultado);        
+        $resultado = array_map(fn($v) => mb_convert_encoding($v, 'UTF-8', 'ISO-8859-1'),$resultado);        
         print_r( json_encode( $res[0] ) );
     }
     

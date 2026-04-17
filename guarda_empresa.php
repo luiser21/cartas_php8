@@ -1,7 +1,7 @@
 <?php
 session_start();
-include('clases/sql.php');
-include('clases/crearHtml.class.php');
+include_once('clases/sql.php');
+include_once('clases/crearHtml.class.php');
 $dbgestion = new crearHtml();
 date_default_timezone_set('America/Bogota');
 ini_set('error_reporting', E_ALL);

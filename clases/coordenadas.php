@@ -136,7 +136,7 @@ class ejecutarWork{
                                 INNER JOIN CABLEDTA.UNITMSTR ON UAAKYÑ= UNAKYÑ
                                 INNER JOIN CABLEDTA.SUBSMSTR ON UNAKYÑ= SUAKYÑ
                                 WHERE SUACCT  = '".$cuenta."'";
-        $this->objDB400->ConsultaArray(utf8_encode($Query));
+        $this->objDB400->ConsultaArray(mb_convert_encoding($Query), 'UTF-8', 'ISO-8859-1');
         imprimir($this->objDB400->datos);
         if ($this->objDB400->datos <> array()) {
             if(is_numeric(trim($this->objDB400->datos[0]['UAGLAT'])) && is_numeric(trim($this->objDB400->datos[0]['UAGLON']))){
@@ -544,7 +544,7 @@ ORDER BY O.ORDEN";
 						$aParametros = array("request" =>
 													array(
 														 "aplicacion"=> "AGENDAMIENTO",
-														 "comments"=> utf8_encode($comments),
+														 "comments"=> mb_convert_encoding($comments, 'UTF-8', 'ISO-8859-1'),
 														 "dateCompletedCancelled"=> $fecha_actual,
 														 "rolUsuario"=> "",
 														 "serviceCallNumber"=> $OT,
@@ -569,7 +569,7 @@ ORDER BY O.ORDEN";
 							$aParametros = array("request" =>
 													array(
 														 "aplicacion"=> "AGENDAMIENTO",
-														 "comments"=> utf8_encode($comments),
+														 "comments"=> mb_convert_encoding($comments, 'UTF-8', 'ISO-8859-1'),
 														 "dateCompletedCancelled"=> $fecha_actual,
 														 "rolUsuario"=> "",
 														 "serviceCallNumber"=> $OT,

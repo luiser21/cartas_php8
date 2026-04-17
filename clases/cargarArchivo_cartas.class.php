@@ -258,7 +258,7 @@ class cargarArchivo extends crearHtml{
 				 
 				   	//////COMPONENTE  ------------------------------------------------------------/////
 				    $id_componentes=0;		
-				    $sql="SELECT id_componentes FROM componentes where (upper(trim(descripcion)) = upper(trim('".utf8_encode($value['COMPONENTE'])."')) or upper(trim(descripcion)) = upper(trim('".$value['COMPONENTE']."'))) and id_equipos=".$id_equipos;
+				    $sql="SELECT id_componentes FROM componentes where (upper(trim(descripcion)) = upper(trim('".mb_convert_encoding($value['COMPONENTE'])."')) or upper(trim(descripcion)) = upper(trim('".$value['COMPONENTE']."')), 'UTF-8', 'ISO-8859-1') and id_equipos=".$id_equipos;
 				   $componentes = $this->Consulta($sql,1);
 				//   var_dump($componentes);
 				//  echo ''.PHP_EOL;
@@ -282,7 +282,7 @@ class cargarArchivo extends crearHtml{
 				  // ECHO $id_componentes;
 				   	//////MECANISMO  ------------------------------------------------------------/////
 				    $id_mecanismos=0;		
-				   $sql="SELECT id_mecanismos FROM mecanismos where (upper(descripcion='".utf8_encode($value['MECANISMO'])."') or upper(descripcion='".$value['MECANISMO']."')) and id_componente=".$id_componentes;
+				   $sql="SELECT id_mecanismos FROM mecanismos where (upper(descripcion='".mb_convert_encoding($value['MECANISMO'])."') or upper(descripcion='".$value['MECANISMO']."'), 'UTF-8', 'ISO-8859-1') and id_componente=".$id_componentes;
 				   $mecanismos = $this->Consulta($sql,1);
 				 //   echo '-'.PHP_EOL;
 				 //echo ''.PHP_EOL;
@@ -294,7 +294,7 @@ class cargarArchivo extends crearHtml{
 							$value['QR']=1;
 						}
 					   	$Query="INSERT INTO mecanismos (id_componente,descripcion,consecutivo,activo,qr) VALUES
-						 (".$id_componentes.",'".utf8_encode($value['MECANISMO'])."','".$value['CONSEC_MECA']."',1,".$value['QR'].")";
+						 (".$id_componentes.",'".mb_convert_encoding($value['MECANISMO'])."','".$value['CONSEC_MECA']."',1,".$value['QR'].", 'UTF-8', 'ISO-8859-1')";
 						$this->QuerySql( $Query );
 						
 						$Query="select last_insert_id()";
@@ -307,7 +307,7 @@ class cargarArchivo extends crearHtml{
 				   
 				   	//////METODO  ------------------------------------------------------------/////
 				    $id_metodos=0;		
-				   $sql="SELECT id_metodos FROM metodos where upper(descripcion='".utf8_encode($value['METODO'])."')";
+				   $sql="SELECT id_metodos FROM metodos where upper(descripcion='".mb_convert_encoding($value['METODO'])."', 'UTF-8', 'ISO-8859-1')";
 				   $metodos = $this->Consulta($sql,1);
 				  // echo ''.PHP_EOL;
 				//echo ''.PHP_EOL;
@@ -322,7 +322,7 @@ class cargarArchivo extends crearHtml{
 				   
 				   	//////TAREA  ------------------------------------------------------------/////
 				    $id_tareas=0;		
-				   $sql="SELECT id_tareas FROM tareas where upper(descripcion='".utf8_encode($value['TAREAS'])."')";
+				   $sql="SELECT id_tareas FROM tareas where upper(descripcion='".mb_convert_encoding($value['TAREAS'])."', 'UTF-8', 'ISO-8859-1')";
 				   $tareas = $this->Consulta($sql,1);
 				//   echo ''.PHP_EOL;
 				//echo ''.PHP_EOL;
@@ -406,7 +406,7 @@ class cargarArchivo extends crearHtml{
 				   }
 				     	//////METODO  ------------------------------------------------------------/////
 				    $id_metodos=0;		
-				   $sql="SELECT id_metodos FROM metodos where upper(descripcion='".utf8_encode($value['METODO'])."') or  
+				   $sql="SELECT id_metodos FROM metodos where upper(descripcion='".mb_convert_encoding($value['METODO'])."', 'UTF-8', 'ISO-8859-1') or  
 				   upper(descripcion='".$value['METODO']."')";
 				   $metodos = $this->Consulta($sql,1);
 			       $id_metodos=(isset($metodos[0]['id_metodos']))?$metodos[0]['id_metodos']:0;

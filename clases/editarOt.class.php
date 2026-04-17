@@ -162,25 +162,25 @@ FROM ot WHERE estado = 0 ORDER BY  id_ot DESC";
 																	$k=0;
 																	foreach($arrDetalleOts as $Detalle){
 																		$html .=  '<tr>
-																			<td align="center">'.utf8_encode($Detalle['fecha_prog']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['planta']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['seccion']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['equipo']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['eq_codigo_empresa']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['componente']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['mecanismo']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['metodo']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['frecuencia']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['tareas']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['puntos']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['lubricante']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['cantidad']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['unidad']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['cantidad']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['ejecutar_en_parada']).'</td>
-																			<td align="center">'.utf8_encode($Detalle['tareaaltoriesgo']).'</td>
-																			<td align="center"><a href='.utf8_encode($Detalle['archivo']).' download>'.utf8_encode($Detalle['procedimiento']).'</a></td>
-																			<td align="center">'.utf8_encode($Detalle['editado']).'</td>	
+																			<td align="center">'.mb_convert_encoding($Detalle['fecha_prog'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['planta'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['seccion'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['equipo'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['eq_codigo_empresa'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['componente'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['mecanismo'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['metodo'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['frecuencia'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['tareas'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['puntos'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['lubricante'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['cantidad'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['unidad'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['cantidad'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['ejecutar_en_parada'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center">'.mb_convert_encoding($Detalle['tareaaltoriesgo'], 'UTF-8', 'ISO-8859-1').'</td>
+																			<td align="center"><a href='.mb_convert_encoding($Detalle['archivo']).' download>'.mb_convert_encoding($Detalle['procedimiento'], 'UTF-8', 'ISO-8859-1').'</a></td>
+																			<td align="center">'.mb_convert_encoding($Detalle['editado'], 'UTF-8', 'ISO-8859-1').'</td>	
 																		   <td align="center">'.$this->create_input('text','cantidad_real','cantidad_real',false,$Detalle['cantidad_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
 																			<td align="center">'.$this->create_input('text','minutos_real','minutos_real',false,$Detalle['minutos_ejec_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
 																		   <td align="center">'.$this->create_input('date','fecha_'.$Detalle['id_detalle'],'fecha_'.$Detalle['id_detalle'],"YYYY/MM/DD",$Detalle['fecha_real'],$i,false,'maxlength="10" size="10" disabled="1"').'</td> 
@@ -440,22 +440,22 @@ return $this->Consulta($sql);
                                     foreach($arrDetalleOts as $Detalle){
 									
                                         $html .=  '<tr>
-                                            <td align="center">'.utf8_encode($Detalle['fecha_prog']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['planta']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['seccion']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['equipo']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['componente']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['mecanismo']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['metodo']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['frecuencia']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['tareas']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['puntos']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['lubricante']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['unidad']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['ejecutar_en_parada']).'</td>
-											<td align="center">'.utf8_encode($Detalle['tareaaltoriesgo']).'</td>
-											<td align="center"><a href='.utf8_encode($Detalle['archivo']).' download>'.utf8_encode($Detalle['procedimiento']).'</a></td>
-											<td align="center">'.utf8_encode($Detalle['editado']).'</td>	
+                                            <td align="center">'.mb_convert_encoding($Detalle['fecha_prog'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['planta'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['seccion'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['equipo'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['componente'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['mecanismo'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['metodo'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['frecuencia'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['tareas'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['puntos'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['lubricante'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['unidad'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['ejecutar_en_parada'], 'UTF-8', 'ISO-8859-1').'</td>
+											<td align="center">'.mb_convert_encoding($Detalle['tareaaltoriesgo'], 'UTF-8', 'ISO-8859-1').'</td>
+											<td align="center"><a href='.mb_convert_encoding($Detalle['archivo']).' download>'.mb_convert_encoding($Detalle['procedimiento'], 'UTF-8', 'ISO-8859-1').'</a></td>
+											<td align="center">'.mb_convert_encoding($Detalle['editado'], 'UTF-8', 'ISO-8859-1').'</td>	
 											<td align="center">'.$this->create_input('text','cantidad_real','cantidad_real',false,$Detalle['cantidad_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
                                             <td align="center">'.$this->create_input('text','minutos_real','minutos_real',false,$Detalle['minutos_ejec_real'],$i,false,'maxlength="4" size="4" disabled="1"').'</td>
                                            <td align="center">'.$this->create_input('date','fecha_'.$Detalle['id_detalle'],'fecha_'.$Detalle['id_detalle'],"YYYY/MM/DD",$Detalle['fecha_real'],$i,false,'maxlength="10" size="10" disabled="1"').'</td> 

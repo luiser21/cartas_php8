@@ -27,13 +27,13 @@ class RepararUtf extends crearHtml{
     * 
     * @return Html con contenido de formulario
     */
-   function RepararUtf(){
+   function __construct(){
     
     $sql = 'SELECT descripcion from componentes WHERE  `id_componentes` 
 			IN ( 10, 12 ) ';
     $arrResult = $this->Consulta($sql);
     foreach ($arrResult as $key => $value) {
-    	echo $value['descripcion'] .'utf=>'. utf8_encode($value['descripcion'].'<br>');
+    	echo $value['descripcion'] .'utf=>'. mb_convert_encoding($value['descripcion'].'<br>', 'UTF-8', 'ISO-8859-1');
     }
     
         

@@ -1,7 +1,7 @@
 ﻿<?php 
 session_start();
-include('clases/sql.php');
-include('clases/crearHtml.class.php');
+include_once('clases/sql.php');
+include_once('clases/crearHtml.class.php');
 
 if(isset($_POST["id_lubricantes"])){
 $dbgestion = new crearHtml();

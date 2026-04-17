@@ -77,21 +77,21 @@ return $this->Consulta($sql);
                                     <tbody>';
                                     foreach($arrDetalleOts as $Detalle){
                                         $html .=  '<tr>
-                                            <td align="center">'.utf8_encode($Detalle['fecha_prog']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['seccion']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['equipo']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['e_codigo_empresa']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['componente']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['c_codigo_empresa']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['mecanismo']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['m_codigo_empresa']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['metodo']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['tareas']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['puntos']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['lubricante']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['cantidad']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['unidad']).'</td>
-                                            <td align="center">'.utf8_encode($Detalle['observaciones_ejec']).'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['fecha_prog'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['seccion'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['equipo'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['e_codigo_empresa'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['componente'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['c_codigo_empresa'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['mecanismo'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['m_codigo_empresa'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['metodo'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['tareas'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['puntos'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['lubricante'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['cantidad'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['unidad'], 'UTF-8', 'ISO-8859-1').'</td>
+                                            <td align="center">'.mb_convert_encoding($Detalle['observaciones_ejec'], 'UTF-8', 'ISO-8859-1').'</td>
                                             <td align="center"><input type="checkbox" name="chk" value=""> </td>
                                         </tr>';
                                     }

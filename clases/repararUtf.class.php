@@ -65,13 +65,13 @@ class RepararUtf extends crearHtml{
             if(mb_check_encoding($value['descripcion'],'utf8')){
                 echo 'VALIDO => '.  $value['descripcion'].'<br>';
             }else{
-                echo 'INVALIDO => '.utf8_encode($value['descripcion']).'<br>';
-                echo $sql = "UPDATE ".$v['tabla']." SET descripcion = '".utf8_encode($value['descripcion'])."' WHERE ".$v['campo']." = ".$value[$v['campo']];
+                echo 'INVALIDO => '.mb_convert_encoding($value['descripcion'], 'UTF-8', 'ISO-8859-1').'<br>';
+                echo $sql = "UPDATE ".$v['tabla']." SET descripcion = '".mb_convert_encoding($value['descripcion'], 'UTF-8', 'ISO-8859-1')."' WHERE ".$v['campo']." = ".$value[$v['campo']];
                 echo '<br>';
                 $this->QuerySql($sql);
             }
 
-            //echo $value['descripcion'] .' ( '.mb_detect_encoding($value['descripcion']).' )  utf=> '. utf8_encode($value['descripcion'].' Ecode => '.mb_detect_encoding($value['descripcion']).' ( '.$value['id_componentes'].' )<br>');
+            //echo $value['descripcion'] .' ( '.mb_detect_encoding($value['descripcion']).' )  utf=> '. mb_convert_encoding($value['descripcion'].' Ecode => '.mb_detect_encoding($value['descripcion']).' ( '.$value['id_componentes'].' )<br>', 'UTF-8', 'ISO-8859-1');
         }
     }
     
